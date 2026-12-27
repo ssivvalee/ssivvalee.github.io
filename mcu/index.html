@@ -756,7 +756,7 @@ main{position:relative;z-index:1}
     </div>
 
     <div class="gSec">
-      <h3 class="gH"><span class="gNo">10</span>Multi-verse Saga 흐름 — Phase 1~6</h3>
+      <h3 class="gH"><span class="gNo">10</span>멀티버스 사가 흐름 — Phase 1~6</h3>
       <div class="gTableWrap"><table class="gTable">
         <tr><th>구간</th><th>영화</th><th>드라마(디즈니+)</th></tr>
         <tr><td><b>Phase 1</b><br>2008–2012</td><td>아이언맨 · 인크레더블 헐크 · 아이언맨 2 · 토르: 천둥의 신 · 캡틴 아메리카: 퍼스트 어벤져 · 어벤져스</td><td>—</td></tr>
@@ -1207,8 +1207,10 @@ function renderEvent(){
   html += evStoryHtml(ev);
   html += evNoteHtml(ev);
   html += evLinksHtml(ev);
-  html += sectionTitle('등장 캐릭터 · ' + ev.people.length);
-  html += `<div class="chips">${ev.people.map(chipHtml).join('')}</div>`;
+  if (ev.people.length){
+    html += sectionTitle('등장 캐릭터 · ' + ev.people.length);
+    html += `<div class="chips">${ev.people.map(chipHtml).join('')}</div>`;
+  }
   if (rels.length){
     html += sectionTitle('엮인 관계 · ' + rels.length);
     html += rels.map(e => {
@@ -1321,7 +1323,7 @@ function renderEvents(){
     return `<article class="evCard" data-ev="${ev.id}" tabindex="0" role="button" aria-label="${esc(ev.title)} 작품 보기">
       <div class="evHead"><span class="evNo">${String(n).padStart(2,'0')}</span><h3 class="evTitle">${esc(ev.title)}</h3><span class="evEra">${esc(ev.year)} · ${esc(ev.era)}</span></div>
       <p class="evSum">${esc(ev.sum)}</p>
-      <div class="evMeta"><span>👥 ${ev.people.length}명 등장</span><span>🔗 관계 ${relCount}</span>${wl}<span class="evMore">배경·핵심 사건·연결 ▸</span></div>
+      <div class="evMeta">${ev.people.length ? `<span>👥 ${ev.people.length}명 등장</span>` : ''}<span>🔗 관계 ${relCount}</span>${wl}<span class="evMore">배경·핵심 사건·연결 ▸</span></div>
     </article>`;
   }).join('');
 }
