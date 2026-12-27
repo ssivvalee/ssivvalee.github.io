@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="음악가 계보 — 바로크부터 20세기까지 교과서에 나오는 작곡가 57명, 스승·제자·영향 관계, 34가지 음악사 장면을 한 파일로. 오프라인에서도 열립니다.">
+<title>음악가 계보</title>
+<style>
+:root{
+  --bg:#080b12; --panel:#121826; --panel2:#0f1521; --card:#151d2e; --card2:#1b2539;
+  --line:#26314a; --line2:#3a4a6b; --text:#f3eee2; --muted:#a7b2c8; --dim:#7c88a0;
+  --gold:#e8c778; --gold2:#f7e3ae; --jade:#5fbfa8; --red:#e07a6a;
+  --tc:#e8c778; --cc:#e8c778;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Nanum Myeongjo","AppleMyungjo",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);line-height:1.45;
+  background:
+    radial-gradient(1000px 520px at 78% -8%, rgba(46,74,120,.32), transparent 60%),
+    radial-gradient(820px 520px at -10% 18%, rgba(96,64,120,.20), transparent 62%),
+    radial-gradient(900px 600px at 50% 108%, rgba(150,105,50,.12), transparent 65%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(1.3px 1.3px at 22px 34px, rgba(255,255,255,.5), transparent 100%),
+    radial-gradient(1px 1px at 140px 88px, rgba(255,255,255,.35), transparent 100%),
+    radial-gradient(1.2px 1.2px at 280px 190px, rgba(255,240,200,.45), transparent 100%),
+    radial-gradient(1px 1px at 420px 60px, rgba(255,255,255,.3), transparent 100%),
+    radial-gradient(1.5px 1.5px at 520px 300px, rgba(200,220,255,.4), transparent 100%),
+    radial-gradient(1px 1px at 90px 330px, rgba(255,255,255,.3), transparent 100%),
+    radial-gradient(1.1px 1.1px at 360px 420px, rgba(255,255,255,.26), transparent 100%),
+    radial-gradient(1px 1px at 600px 140px, rgba(255,255,255,.3), transparent 100%);
+  background-size:640px 520px;background-repeat:repeat;
+}
+body.noScroll{overflow:hidden}
+a{color:var(--gold)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── 상단 바 ── */
+header.top{
+  position:sticky;top:0;z-index:70;
+  background:linear-gradient(180deg, rgba(8,11,18,.985), rgba(8,11,18,.94));
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 22px rgba(0,0,0,.35);
+  padding-top:env(safe-area-inset-top);
+}
+.inner{max-width:1500px;margin:0 auto;padding:8px 14px 0}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:0}
+.mark{
+  width:35px;height:35px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(circle at 32% 26%, #fff2c8, #e8c778 45%, #a3781f 85%);
+  color:#231a06;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1;
+  box-shadow:0 0 20px rgba(232,199,120,.32), inset 0 0 0 1px rgba(255,255,255,.4);
+}
+.brandTxt{min-width:0}
+h1{
+  margin:0;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.005em;line-height:1.2;
+  background:linear-gradient(92deg,#fff4d6 10%,#e8c778 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;
+}
+.sub{margin:1px 0 0;font-size:10.5px;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.searchWrap{position:relative;flex:1 1 240px;min-width:150px}
+.searchIcon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.65;pointer-events:none}
+#q{
+  width:100%;padding:10px 36px 10px 33px;border-radius:12px;border:1px solid var(--line2);
+  background:#0b1220;color:var(--text);font-size:15px;outline:none;transition:border-color .15s, box-shadow .15s;
+  min-height:42px;
+}
+#q::placeholder{color:#79859e}
+#q:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,199,120,.18)}
+#q::-webkit-search-cancel-button{display:none}
+#qclear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
+  border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;
+}
+.results{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:85;background:#0c1424;
+  border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 46px rgba(0,0,0,.6);
+  max-height:62vh;overflow:auto;padding:6px;overscroll-behavior:contain;
+}
+.resItem{
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:10px;border:0;
+  background:transparent;color:var(--text);text-align:left;cursor:pointer;font-size:14.5px;
+}
+.resItem:hover,.resItem.sel{background:#1a2438}
+.resItem .e{font-size:21px;width:30px;text-align:center;flex:0 0 auto}
+.resItem .rtxt{display:flex;flex-direction:column;min-width:0}
+.resItem .rname{font-weight:700}
+.resItem .rname small{color:var(--muted);font-weight:500;font-size:11.5px}
+.resItem .rsub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noRes{padding:12px 10px;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;margin-top:7px}
+.tab{
+  flex:1;padding:9px 6px 8px;border:0;background:transparent;color:var(--muted);
+  font-size:14.5px;font-weight:700;letter-spacing:.01em;border-bottom:2.5px solid transparent;cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s;border-radius:8px 8px 0 0;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.tab.on{color:var(--gold2);border-bottom-color:var(--gold);background:linear-gradient(180deg,transparent,rgba(232,199,120,.07))}
+
+main{position:relative;z-index:1}
+
+/* ── 시대 필터 ── */
+.eraBar{
+  max-width:1500px;margin:0 auto;padding:8px 14px 0;display:flex;gap:6px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.eraBar::-webkit-scrollbar{display:none}
+.eraBtn{
+  font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  background:#0f1622;color:var(--muted);white-space:nowrap;cursor:pointer;min-height:32px;flex:0 0 auto;
+}
+.eraBtn.on{background:linear-gradient(180deg,#3a2f12,#2a2208);border-color:var(--gold);color:var(--gold2);font-weight:700}
+
+/* ── 계보도 ── */
+.toolbar{
+  max-width:1500px;margin:0 auto;padding:8px 14px 2px;display:flex;align-items:center;gap:8px;
+}
+.legend{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;padding-bottom:2px;scrollbar-width:none}
+.legend::-webkit-scrollbar{display:none}
+.lg{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);
+  background:#0f1622;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;flex:0 0 auto;
+}
+.lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.toolBtns{display:flex;gap:6px;flex:0 0 auto}
+.tbtn{
+  font-size:11.5px;color:var(--muted);background:#0f1622;border:1px solid var(--line);
+  border-radius:9px;padding:6px 9px;cursor:pointer;white-space:nowrap;min-height:32px;
+}
+.tbtn:hover{color:var(--text);border-color:var(--line2)}
+.hint{max-width:1500px;margin:0 auto;padding:2px 16px 0;font-size:11px;color:var(--dim);line-height:1.5}
+.hint b{color:var(--muted);font-weight:600}
+.boardWrap{max-width:1500px;margin:0 auto}
+.board{
+  display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:8px 14px 22px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-color:var(--line2) transparent;
+}
+.board::-webkit-scrollbar{height:8px}
+.board::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
+.board.solo{display:block;padding:8px 14px 22px}
+.board.solo .col{flex:1 1 100%;max-width:760px;margin:0 auto}
+.col{
+  flex:0 0 min(86vw, 344px);min-width:0;scroll-snap-align:start;
+  display:flex;flex-direction:column;gap:8px;
+}
+.colHead{
+  display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:14px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--cc) 20%, #0f1622), #0f1622 72%);
+  border:1px solid color-mix(in srgb, var(--cc) 48%, var(--line));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.colIcon{font-size:19px;flex:0 0 auto;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--cc) 55%, transparent))}
+.colTw{min-width:0;flex:1 1 auto}
+.colTitle{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.01em;line-height:1.2;color:#fff6e2}
+.colSub{font-size:10.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.colCount{font-size:10.5px;background:#0a1120;border:1px solid var(--line);padding:2px 7px;border-radius:999px;color:var(--muted);flex:0 0 auto}
+.foldBtn{
+  font-size:11px;border:1px solid var(--line);background:#0a1120;color:var(--muted);
+  border-radius:8px;padding:5px 8px;cursor:pointer;flex:0 0 auto;min-height:30px;
+}
+.foldBtn:hover{color:var(--text);border-color:var(--line2)}
+.col.collapsed .colBody{display:none}
+.col.collapsed{flex-basis:min(86vw, 344px)}
+.colBody{display:flex;flex-direction:column;gap:7px}
+
+.card{
+  position:relative;display:grid;grid-template-columns:42px 1fr;column-gap:9px;align-items:start;
+  padding:9px 11px 9px 10px;border-radius:14px;cursor:pointer;
+  background:linear-gradient(155deg, var(--card2), var(--card) 62%);
+  border:1px solid var(--line);border-left:4px solid var(--tc);
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+  transition:transform .16s ease, border-color .16s ease, box-shadow .2s ease;
+  animation:rise .45s both;animation-delay:calc(var(--i) * 1ms);
+  -webkit-tap-highlight-color:transparent;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card:hover{border-color:var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.42)}
+.card:active{transform:scale(.988)}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{
+  0%,55%{box-shadow:0 0 0 2px var(--gold), 0 0 28px rgba(232,199,120,.55)}
+  100%{box-shadow:0 4px 14px rgba(0,0,0,.28)}
+}
+.card .em{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px;line-height:1;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 38%, #1b2539), #0b1220 78%);
+  border:1px solid color-mix(in srgb, var(--tc) 45%, transparent);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.35);
+  -webkit-user-select:none;user-select:none;
+}
+.cbody{min-width:0;display:flex;flex-direction:column;gap:1px}
+.card .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.25}
+.card .nmk{font-weight:700;font-size:15.5px;letter-spacing:-.01em;color:#fff8ea}
+.card .subn{font-weight:500;font-size:11px;color:var(--muted)}
+.badge{
+  font-size:9.5px;font-weight:700;padding:1.5px 6px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb, var(--tc) 20%, transparent);color:var(--tc);
+  border:1px solid color-mix(in srgb, var(--tc) 42%, transparent);letter-spacing:.02em;
+}
+.card .life{font-size:10.5px;color:var(--dim);letter-spacing:.01em}
+.card .sym{font-size:11px;color:var(--gold);opacity:.9;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .dom{font-size:11.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kidsBtn{
+  align-self:flex-start;margin-top:3px;font-size:11px;color:var(--muted);background:#0b1220;
+  border:1px solid var(--line);border-radius:8px;padding:3px 8px;cursor:pointer;line-height:1.3;
+}
+.kidsBtn:hover{color:var(--gold2);border-color:var(--line2)}
+.card .kids{
+  grid-column:1/-1;display:none;flex-wrap:wrap;gap:5px;padding-top:6px;margin-top:5px;
+  border-top:1px dashed var(--line);
+}
+.card.open .kids{display:flex}
+
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line2);background:#0e1728;color:var(--text);
+  cursor:pointer;transition:border-color .14s, background .14s;max-width:100%;
+}
+.chip:hover{border-color:var(--gold);background:#17223a}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.chip .csub{color:var(--muted);font-size:.88em}
+.chip.kid{font-size:11.5px;padding:3px 8px}
+.chip.evChip{white-space:normal;text-align:left;border-radius:10px;border-color:#5c4a26;background:#221a0e;color:#f4dfb8}
+.chip.evChip:hover{border-color:var(--gold)}
+.chip .eraDot{font-size:11px}
+
+/* ── 상세 시트 ── */
+.overlay{position:fixed;inset:0;background:rgba(3,6,13,.78);z-index:90;opacity:0;transition:opacity .2s ease}
+.overlay.show{opacity:1}
+.sheet{
+  position:fixed;z-index:100;left:0;right:0;bottom:0;margin:0 auto;width:min(700px,100%);
+  max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  background:linear-gradient(170deg,#1c2740,#0f1622 46%);
+  border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:0 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 60px rgba(0,0,0,.65);
+  transform:translateY(26px);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+}
+.sheet.show{transform:none;opacity:1}
+@media(min-width:760px){
+  .sheet{bottom:16px;border-radius:22px;border-bottom:1px solid var(--line2);max-height:86vh}
+}
+.sheetGrab{width:44px;height:4px;border-radius:99px;background:#5a6b92;margin:9px auto 5px}
+.sheetHead{display:flex;align-items:flex-start;gap:11px;padding-top:4px}
+.backBtn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#0f1622;color:var(--gold2);
+  font-size:15px;cursor:pointer;flex:0 0 auto;margin-top:14px;
+}
+.sheetEm{
+  width:62px;height:62px;border-radius:17px;display:grid;place-items:center;font-size:34px;line-height:1;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 42%, #1b2539), #0b1220 80%);
+  border:1px solid color-mix(in srgb, var(--tc) 50%, transparent);
+  box-shadow:inset 0 0 18px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+}
+.sheetTitleWrap{flex:1 1 auto;min-width:0}
+.sheetName{font-family:var(--serif);font-size:23px;font-weight:700;margin:2px 0 0;line-height:1.18;letter-spacing:-.005em;color:#fff7e6;overflow-wrap:anywhere}
+.sheetName small{font-size:.55em;color:var(--muted);font-weight:500;font-family:var(--sans)}
+.sheetSub{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+.sheetBadges{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.sheetTop{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 2px}
+.fact{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;background:#0e1728;
+  border:1px solid var(--line);padding:5px 9px;border-radius:10px;line-height:1.35;max-width:100%;
+}
+.fact b{color:var(--gold2);font-weight:600;font-size:10.5px;letter-spacing:.04em}
+.blurb{font-size:14px;line-height:1.55;margin:10px 0 2px;color:#eae3d1}
+.secTitle{
+  font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:17px 0 8px;
+  display:flex;align-items:center;gap:9px;text-transform:uppercase;
+}
+.secTitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.famRow{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
+.famLabel{flex:0 0 76px;font-size:11px;color:var(--gold);padding-top:5px;letter-spacing:.02em;line-height:1.3}
+.famRow .chips{flex:1 1 auto;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.empty{font-size:12px;color:var(--dim);padding-top:4px}
+.relCard{
+  border:1px solid var(--line);border-radius:12px;background:#0c1424;padding:8px 10px;margin-bottom:6px;
+}
+.relTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.relCard .desc{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#c3cfe4}
+.tag{
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;
+  background:#1a2740;color:#bcd0f5;border:1px solid var(--line2);letter-spacing:.01em;
+}
+.tag.story{background:#3a2c17;color:#ffd59c;border-color:#6b4a26}
+.lnk{
+  border:0;background:transparent;color:var(--gold);font-size:11.5px;cursor:pointer;padding:0 2px;
+  text-decoration:underline;text-underline-offset:2px;
+}
+.note{
+  font-size:12.5px;line-height:1.6;color:#bcc8de;background:#0c1424;
+  border-left:3px solid var(--line2);border-radius:0 10px 10px 0;padding:8px 10px;margin:0;
+}
+.sheetActions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line2);background:#121826;color:var(--text);font-size:13px;font-weight:600;
+  padding:9px 14px;border-radius:11px;cursor:pointer;min-height:42px;
+}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(92deg,#e8c778,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.btn.gold:hover{filter:brightness(1.06)}
+.evTopLine{display:flex;align-items:center;gap:7px;margin-top:3px;flex-wrap:wrap}
+.evNo{font-family:Georgia,serif;color:var(--gold);font-size:12px;letter-spacing:.05em}
+.evEra{
+  font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);
+  color:var(--muted);background:#0e1728;white-space:nowrap;
+}
+.evSheetTitle{font-size:21px;margin-top:4px}
+.evYear{font-size:11.5px;color:var(--gold2);font-weight:600;letter-spacing:.02em}
+.closeBtn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f1622;
+  color:var(--text);font-size:15px;cursor:pointer;flex:0 0 auto;margin-left:4px;
+}
+.closeBtn:hover{border-color:var(--line2)}
+
+/* ── 사건 탭 ── */
+.eventsHead{max-width:900px;margin:0 auto;padding:12px 14px 0}
+.paneTitle{font-family:var(--serif);font-size:21px;margin:0 0 9px;color:var(--gold2);letter-spacing:.01em}
+.paneLead{font-size:12.5px;color:var(--muted);margin:-3px 0 10px;line-height:1.55}
+.eventsFilter{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.eventsFilter::-webkit-scrollbar{display:none}
+.events{max-width:900px;margin:0 auto;padding:10px 14px 34px;display:flex;flex-direction:column;gap:10px}
+.evCard{
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;
+  background:linear-gradient(155deg,#1a2438,#101a2c 65%);
+  transition:border-color .16s, transform .16s, box-shadow .2s;
+  animation:rise .4s both;-webkit-tap-highlight-color:transparent;
+}
+.evCard:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line));transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.evHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.evTitle{font-family:var(--serif);font-weight:700;font-size:16.5px;margin:0;line-height:1.3;color:#fff7e6;flex:1 1 auto;min-width:0}
+.evHead .evEra{margin-left:auto}
+.evSum{font-size:12.8px;color:#cbd5e8;margin:6px 0 8px;line-height:1.55}
+.evMeta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--dim);flex-wrap:wrap}
+.evMore{margin-left:auto;color:var(--gold)}
+
+/* ── 사건 상세 이야기 ── */
+.evStory{margin:12px 0 2px;display:flex;flex-direction:column;gap:8px}
+.evBlock{
+  position:relative;border:1px solid var(--line);border-left:3px solid var(--ac,#e8c778);
+  border-radius:12px;background:linear-gradient(160deg,#111a2b,#0c1424 72%);
+  padding:10px 12px 11px;
+}
+.evBlock.bg{--ac:#e8c778}
+.evBlock.flow{--ac:#86acef}
+.evBlock.result{--ac:#5fbfa8}
+.evBlockHead{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.evStep{
+  width:19px;height:19px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  font-family:Georgia,serif;font-size:11px;font-weight:700;line-height:1;color:#10131c;background:var(--ac);
+}
+.evBlockTitle{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--ac)}
+.evBlock p{margin:0;font-size:13.6px;line-height:1.68;color:#e9e3d4;word-break:keep-all;overflow-wrap:anywhere}
+.evLinks{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.extLink{
+  display:flex;align-items:center;gap:9px;padding:10px 12px;min-height:46px;
+  border:1px solid var(--line2);border-radius:12px;background:#0e1728;
+  color:var(--text);text-decoration:none;transition:border-color .14s, background .14s, transform .14s;
+  -webkit-tap-highlight-color:transparent;
+}
+.extLink:hover,.extLink:focus-visible{border-color:var(--gold);background:#16223a}
+.extLink:active{transform:scale(.99)}
+.extIcon{font-size:17px;flex:0 0 auto;line-height:1}
+.extTxt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;gap:1px}
+.extSrc{font-size:10.5px;color:var(--gold);font-weight:700;letter-spacing:.03em}
+.extName{font-size:13.2px;color:#eef0f6;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.extArrow{color:var(--gold);font-size:14px;flex:0 0 auto}
+.evSrcNote{margin:7px 0 0;font-size:11px;color:var(--dim);line-height:1.5}
+
+/* ── 관계 지도 ── */
+.graphBar{
+  max-width:1200px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:11px;overflow:hidden;background:#0c1424}
+.seg button{
+  border:0;background:transparent;color:var(--muted);padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;
+}
+.seg button.on{background:linear-gradient(180deg,#2b3f6b,#1b2b4d);color:var(--gold2)}
+.gctrl{margin-left:auto;display:flex;gap:6px}
+.gctrl button{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#0f1622;
+  color:var(--text);font-size:17px;cursor:pointer;line-height:1;
+}
+.gctrl button#zoomFit{width:auto;padding:0 11px;font-size:12px}
+.gctrl button:hover{border-color:var(--line2)}
+.relBar{max-width:1200px;margin:0 auto;padding:0 14px 6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.relBar::-webkit-scrollbar{display:none}
+.relBtn{
+  font-size:11.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#0f1622;
+  color:var(--muted);white-space:nowrap;cursor:pointer;min-height:30px;flex:0 0 auto;
+}
+.relBtn.on{background:linear-gradient(180deg,#3a2f12,#2a2208);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.graphWrap{max-width:1200px;margin:0 auto;padding:0 10px}
+#graph{
+  display:block;width:100%;height:min(62vh, 600px);min-height:330px;
+  background:radial-gradient(circle at 50% 45%, #16203a, #090e1b 74%);
+  border:1px solid var(--line);border-radius:18px;
+  touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#graph:active{cursor:grabbing}
+#graph text{
+  font-family:var(--sans);pointer-events:none;-webkit-user-select:none;user-select:none;
+}
+.g-node{cursor:pointer}
+.g-edge-label{cursor:pointer}
+.gHint{margin-left:auto;font-size:10.5px;color:var(--dim);line-height:1.4}
+.graphInfo{
+  max-width:1200px;margin:10px auto 0;padding:0 14px;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted);min-height:36px;
+}
+.graphInfo .who{color:var(--gold2);font-weight:700;font-size:15px}
+.graphInfo .whoSub{color:var(--muted)}
+.pairDash{color:var(--dim)}
+.pairLines{flex-basis:100%;display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.pairLine{font-size:12.5px;color:#cbd6ea;display:flex;flex-wrap:wrap;align-items:center;gap:5px;line-height:1.45}
+.pairDesc{color:var(--muted)}
+.miniBtn{
+  border:1px solid var(--line2);background:#0f1622;color:var(--text);font-size:11.5px;
+  padding:5px 9px;border-radius:9px;cursor:pointer;min-height:30px;white-space:nowrap;
+}
+.miniBtn:hover{border-color:var(--gold)}
+.miniBtn.gold{background:linear-gradient(92deg,#e8c778,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.graphList{max-width:1200px;margin:8px auto 34px;padding:0 14px;display:flex;flex-direction:column;gap:6px}
+.relHead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);padding:3px 3px 2px}
+.relHead b{color:var(--gold2)}
+.relHeadHint{color:var(--dim)}
+.relRow{
+  display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:12px;background:#0d1626;cursor:pointer;transition:border-color .14s, background .14s;
+}
+.relRow:hover{border-color:var(--line2);background:#111c31}
+.relRow.storyRow{border-left:3px solid #8a6535}
+.relRow .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rowArrow{margin-left:auto;font-size:17px;opacity:.85}
+.relRow .desc{margin:0;font-size:12.5px;color:#bcc8de;line-height:1.45}
+
+/* ── 꼬리말 ── */
+.foot{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:10px 16px 30px;border-top:1px solid rgba(255,255,255,.05)}
+.foot p{margin:8px 0 0;font-size:11px;color:var(--dim);line-height:1.6;text-align:center}
+
+/* ── 반응형 ── */
+@media (max-width:640px){
+  .inner{padding:7px 10px 0}
+  h1{font-size:15.5px}
+  .sub{font-size:9.5px}
+  .mark{width:31px;height:31px;font-size:16px}
+  .searchWrap{flex:1 1 100%;order:3}
+  .bar{gap:8px}
+  .tabs{margin-top:4px}
+  .tab{font-size:13.5px;padding:8px 4px 7px}
+  .eraBar{padding:8px 10px 0}
+  .toolbar{padding:8px 10px 2px}
+  .hint{padding:2px 12px 0}
+  .board{padding:8px 10px 20px;gap:10px}
+  .col{flex-basis:min(88vw, 344px)}
+  .legend .lg{font-size:10.5px}
+  .sheet{padding:0 13px calc(16px + env(safe-area-inset-bottom))}
+  .sheetName{font-size:20px}
+  .sheetEm{width:54px;height:54px;font-size:29px}
+  .famLabel{flex-basis:64px;font-size:10.5px}
+  #graph{height:min(58vh, 520px);min-height:320px}
+  .gHint{flex-basis:100%;margin-left:0}
+  .graphList{padding:0 10px}
+  .evCard{padding:11px 12px}
+  .evTitle{font-size:15.5px}
+  .evBlock{padding:9px 11px 10px}
+  .evBlock p{font-size:13.2px;line-height:1.66}
+}
+@media (min-width:1240px){
+  .col{flex:1 1 220px;max-width:360px}
+  .board{overflow-x:visible}
+  .boardWrap{padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px;color:#f3eee2;background:#121826">이 페이지는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<header class="top">
+  <div class="inner">
+    <div class="bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">樂</span>
+        <div class="brandTxt">
+          <h1>음악가 계보</h1>
+          <p class="sub" id="statLine">바로크부터 20세기까지 57명</p>
+        </div>
+      </div>
+      <div class="searchWrap">
+        <span class="searchIcon" aria-hidden="true">🔍</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="검색 — 바흐, 베토벤, 쇼팽, 사계…" aria-label="음악가 이름·시대·대표곡 검색">
+        <button id="qclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        <div id="results" class="results" hidden role="listbox" aria-label="검색 결과"></div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab on" data-tab="board" role="tab" aria-selected="true" type="button">🎼 인물</button>
+      <button class="tab" data-tab="graph" role="tab" aria-selected="false" type="button">🕸 관계 지도</button>
+      <button class="tab" data-tab="events" role="tab" aria-selected="false" type="button">📜 사건</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tab-board" class="tabpane" role="tabpanel" aria-label="시대별 음악가">
+    <div class="eraBar" id="eraBar" role="group" aria-label="시대 필터"></div>
+    <div class="toolbar">
+      <div class="legend" aria-label="역할 색 안내">
+        <span class="lg"><i style="background:#7fb0e8"></i>작곡가</span>
+        <span class="lg"><i style="background:#f39244"></i>오페라 작곡가</span>
+        <span class="lg"><i style="background:#b896ff"></i>연주자·거장</span>
+        <span class="lg"><i style="background:#35bfae"></i>교회 음악</span>
+      </div>
+      <div class="toolBtns">
+        <button id="expandAll" class="tbtn" type="button">시대 모두 펼치기</button>
+        <button id="collapseAll" class="tbtn" type="button">시대 모두 접기</button>
+      </div>
+    </div>
+    <p class="hint">카드를 누르면 상세 · 위의 <b>시대</b>를 누르면 그 시대만 보기 · 이름·시대·대표곡으로 검색</p>
+    <div class="boardWrap">
+      <div id="board" class="board" aria-label="시대별 음악가"></div>
+    </div>
+  </section>
+
+  <section id="tab-graph" class="tabpane" role="tabpanel" aria-label="관계 지도" hidden>
+    <div class="graphBar">
+      <div class="seg" role="group" aria-label="지도 방식">
+        <button id="modeEgo" class="on" type="button">인물 중심</button>
+        <button id="modeAll" type="button">전체 지도</button>
+      </div>
+      <div class="gctrl">
+        <button id="zoomOut" type="button" aria-label="축소">－</button>
+        <button id="zoomIn" type="button" aria-label="확대">＋</button>
+        <button id="zoomFit" type="button">맞춤</button>
+      </div>
+    </div>
+    <div class="relBar" id="relBar" role="group" aria-label="관계 유형 필터"></div>
+    <div class="graphWrap">
+      <svg id="graph" role="img" aria-label="인물 관계 그래프" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div id="graphInfo" class="graphInfo"></div>
+    <div id="graphList" class="graphList"></div>
+  </section>
+
+  <section id="tab-events" class="tabpane" role="tabpanel" aria-label="주요 사건" hidden>
+    <div class="eventsHead">
+      <h2 class="paneTitle">음악사 주요 장면 타임라인</h2>
+      <p class="paneLead">1607년 오페라 '오르페오'부터 1936년 '피터와 늑대'까지, 꼭 알아야 할 34가지 장면. 작품을 누르면 배경·원인, 전개, 결과·영향과 참여 인물, 함께 볼 자료 링크가 나옵니다. 작곡 연도는 판본·초연 연도를 기준으로 적었습니다.</p>
+      <div id="eventsFilter" class="eventsFilter" role="group" aria-label="시대별 필터"></div>
+    </div>
+    <div id="events" class="events"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>교과서에 나오는 음악가들의 작품과 관계를 정리 · 연도와 일화는 널리 알려진 사실 위주로 적고, 전설·전승은 ‘더 알아보기’에 표시<br>외부 라이브러리 없이 한 파일로 동작 — 오프라인에서도 열립니다. <br>작품의 ‘더 알아보기’ 링크(위키백과)는 인터넷이 있을 때 열립니다.</p>
+</footer>
+
+<div id="overlay" class="overlay" hidden></div>
+<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="상세 정보" hidden></aside>
+
+<script>
+'use strict';
+// ─────────────────────────────────────────────────────────────
+//  한국사 인물 관계도 — 데이터
+//  필드: id, ko, sub?, hanja?, life, type, col, sym, symName, role, blurb, note?, tags[], parents[], consorts[]
+//  type: myth | king | queen | general | scholar | monk | artist | scientist | activist
+//  col : ancient | northsouth | goryeo | joseon1 | joseon2 | modern
+// ─────────────────────────────────────────────────────────────
+const TYPES = {"composer": {"label": "작곡가", "color": "#7fb0e8"}, "opera": {"label": "오페라 작곡가", "color": "#f39244"}, "virtuoso": {"label": "연주자·거장", "color": "#b896ff"}, "sacred": {"label": "교회 음악", "color": "#35bfae"}};
+const COLS = [{"key": "baroque", "title": "바로크", "sub": "오페라와 협주곡이 자리 잡은 시대", "period": "1600~1750년", "color": "#e9c86e", "icon": "🎻"}, {"key": "classical", "title": "고전파", "sub": "교향곡과 소나타 형식이 완성된 시대", "period": "1750~1820년", "color": "#7fb0e8", "icon": "🎼"}, {"key": "romantic", "title": "낭만파", "sub": "감정과 이야기를 음악에 담은 시대", "period": "1820~1900년", "color": "#f39244", "icon": "🌹"}, {"key": "national", "title": "국민악파", "sub": "나라의 민요와 전설을 담은 음악", "period": "19세기", "color": "#8ed18a", "icon": "🏔️"}, {"key": "modern", "title": "인상주의·20세기", "sub": "새로운 색깔과 리듬의 음악", "period": "1870~1950년", "color": "#63c9ea", "icon": "🌊"}];
+const EV_ERAS = ["전체", "바로크", "고전파", "낭만파", "국민악파", "20세기"];
+const REL_CATS = [{"key": "all", "label": "전체"}, {"key": "family", "label": "가족·혼인"}, {"key": "mentor", "label": "스승·제자"}, {"key": "influence", "label": "영향·계승"}, {"key": "rival", "label": "경쟁·대립"}, {"key": "friend", "label": "교류·우정"}];
+const P = [{"id": "monteverdi", "ko": "몬테베르디", "sub": "Claudio Monteverdi", "life": "1567~1643", "type": "opera", "col": "baroque", "sym": "🎭", "symName": "오르페오", "role": "오페라를 처음 꽃피운 작곡가", "blurb": "1607년 오페라 '오르페오'를 발표해 오페라 역사의 출발점을 열었다.", "note": "'오르페오'는 오늘날 많이 연주되는 가장 오래된 오페라로 꼽힌다.", "tags": ["바로크", "오페라", "오르페오", "마드리갈"], "parents": [], "consorts": []}, {"id": "frescobaldi", "ko": "프레스코발디", "sub": "Girolamo Frescobaldi", "life": "1583~1643", "type": "sacred", "col": "baroque", "sym": "⛪", "symName": "오르간", "role": "바로크 오르간 음악의 거장", "blurb": "성 베드로 대성당의 오르간 연주자로, 바로크 오르간 음악의 기초를 세웠다.", "note": "건반 악기를 위한 토카타와 리체르카레를 많이 남겼다.", "tags": ["바로크", "오르간", "건반", "교회음악"], "parents": [], "consorts": []}, {"id": "corelli", "ko": "코렐리", "sub": "Arcangelo Corelli", "life": "1653~1713", "type": "composer", "col": "baroque", "sym": "🎻", "symName": "합주 협주곡", "role": "합주 협주곡을 세운 작곡가", "blurb": "바이올린과 합주단을 위한 합주 협주곡을 정리해 바로크 기악 음악의 바탕을 놓았다.", "note": "그의 합주 협주곡(작품 6)은 오늘날에도 자주 연주된다.", "tags": ["바로크", "협주곡", "바이올린", "코렐리"], "parents": [], "consorts": []}, {"id": "purcell", "ko": "퍼셀", "sub": "Henry Purcell", "life": "1659~1695", "type": "opera", "col": "baroque", "sym": "🎭", "symName": "디도와 아에네아스", "role": "영국 바로크 오페라의 작곡가", "blurb": "영국 웨스트민스터 사원의 오르간 연주자이자 궁정 음악가로, 오페라 '디도와 아에네아스'를 남겼다.", "note": "'디도와 아에네아스'(1689년경)의 아리아 '나를 기억해 주오'는 널리 알려져 있다.", "tags": ["바로크", "영국", "오페라", "퍼셀"], "parents": [], "consorts": []}, {"id": "vivaldi", "ko": "비발디", "sub": "Antonio Vivaldi", "life": "1678~1741", "type": "composer", "col": "baroque", "sym": "🌦️", "symName": "사계", "role": "바이올린 협주곡을 꽃피운 작곡가", "blurb": "바이올린 협주곡집 '사계'로 봄·여름·가을·겨울을 음악으로 그려 바로크 협주곡의 대표가 되었다.", "note": "'사계'는 1725년 출판된 협주곡집 '화성의 시험'에 들어 있다. 베네치아의 여자 고아원에서 음악을 가르쳤다.", "tags": ["바로크", "사계", "협주곡", "바이올린"], "parents": [], "consorts": []}, {"id": "telemann", "ko": "텔레만", "sub": "Georg Philipp Telemann", "life": "1681~1767", "type": "composer", "col": "baroque", "sym": "🎼", "symName": "타펠무지크", "role": "바로크 시대 가장 많은 곡을 쓴 작곡가", "blurb": "수많은 칸타타와 협주곡, '타펠무지크'를 남긴 바로크 독일의 대표 작곡가다.", "note": "바흐보다 더 유명했던 시절도 있다.", "tags": ["바로크", "독일", "칸타타", "텔레만"], "parents": [], "consorts": []}, {"id": "rameau", "ko": "라모", "sub": "Jean-Philippe Rameau", "life": "1683~1764", "type": "opera", "col": "baroque", "sym": "📖", "symName": "화성론", "role": "화성 이론을 정리한 프랑스 작곡가", "blurb": "1722년 '화성론'을 써서 근대 화성 이론의 기초를 놓았고, 오페라와 발레 음악도 많이 썼다.", "note": "프랑스 바로크 오페라의 대표 작곡가로 꼽힌다.", "tags": ["바로크", "프랑스", "화성", "오페라"], "parents": [], "consorts": []}, {"id": "bach", "ko": "바흐", "sub": "Johann Sebastian Bach", "life": "1685~1750", "type": "sacred", "col": "baroque", "sym": "🎹", "symName": "브란덴부르크", "role": "바로크 음악을 집대성한 작곡가", "blurb": "브란덴부르크 협주곡, 평균율 클라비어곡집, 마태수난곡 등 바로크 음악의 최고봉을 남겼다.", "note": "생전에는 교회 음악가로 일했고, 작품은 그의 사후 멘델스존이 다시 소개하며 세상에 널리 알려졌다.", "tags": ["바로크", "브란덴부르크", "평균율", "마태수난곡", "오르간"], "parents": [], "consorts": []}, {"id": "handel", "ko": "헨델", "sub": "George Frideric Handel", "life": "1685~1759", "type": "opera", "col": "baroque", "sym": "👑", "symName": "메시아", "role": "오라토리오 '메시아'의 작곡가", "blurb": "오페라와 오라토리오를 많이 썼고, '메시아'의 '할렐루야' 합창으로 유명하다.", "note": "'메시아'는 1742년 더블린에서 초연되었다. 헨델은 바흐와 같은 해에 태어났다.", "tags": ["바로크", "메시아", "오라토리오", "수상음악"], "parents": [], "consorts": []}, {"id": "scarlatti", "ko": "D. 스카를라티", "sub": "Domenico Scarlatti", "life": "1685~1757", "type": "composer", "col": "baroque", "sym": "⌨️", "symName": "건반 소나타", "role": "건반 소나타를 550여 곡 남긴 작곡가", "blurb": "하프시코드를 위한 건반 소나타를 500곡 넘게 써서 바로크 건반 음악을 풍부하게 했다.", "note": "바흐, 헨델과 1685년에 태어났다.", "tags": ["바로크", "건반", "소나타", "하프시코드"], "parents": [], "consorts": []}, {"id": "gluck", "ko": "글루크", "sub": "Christoph Willibald Gluck", "life": "1714~1787", "type": "opera", "col": "classical", "sym": "🎭", "symName": "오페라 개혁", "role": "오페라를 새롭게 바꾼 작곡가", "blurb": "오페라에서 화려한 장식보다 이야기와 감정을 우선하는 '오페라 개혁'을 펼쳤다.", "note": "1762년 '오르페오와 에우리디체'로 새로운 오페라 양식을 보여 주었다.", "tags": ["고전파", "오페라", "개혁", "글루크"], "parents": [], "consorts": []}, {"id": "cpebach", "ko": "C.P.E. 바흐", "sub": "Carl Philipp Emanuel Bach", "life": "1714~1788", "type": "composer", "col": "classical", "sym": "🎹", "symName": "감정과다 양식", "role": "바흐의 아들, 고전파 건반 음악의 선구", "blurb": "J.S. 바흐의 둘째 아들로, 감정을 자유롭게 표현하는 '감정과다 양식'의 건반 음악을 남겼다.", "note": "하이든과 베토벤이 그의 음악에서 영향을 받았다고 본다.", "tags": ["고전파", "바흐", "건반", "감정과다"], "parents": ["bach"], "consorts": []}, {"id": "haydn", "ko": "하이든", "sub": "Joseph Haydn", "life": "1732~1809", "type": "composer", "col": "classical", "sym": "🎻", "symName": "교향곡의 아버지", "role": "교향곡과 현악 4중주를 완성한 작곡가", "blurb": "교향곡 104곡과 현악 4중주를 남겨 '교향곡의 아버지'로 불린다.", "note": "'놀람', '군대', '런던' 교향곡과 오라토리오 '천지창조'(1798)가 유명하다.", "tags": ["고전파", "교향곡", "현악4중주", "천지창조", "하이든"], "parents": [], "consorts": []}, {"id": "boccherini", "ko": "보케리니", "sub": "Luigi Boccherini", "life": "1743~1805", "type": "composer", "col": "classical", "sym": "🎻", "symName": "미뉴에트", "role": "현악 5중주를 많이 쓴 작곡가", "blurb": "첼로 연주자이자 작곡가로, 우아한 현악 5중주 '미뉴에트'가 널리 알려져 있다.", "note": "'미뉴에트'는 작품 11의 5번(1771년경)에 들어 있다.", "tags": ["고전파", "실내악", "첼로", "미뉴에트"], "parents": [], "consorts": []}, {"id": "salieri", "ko": "살리에리", "sub": "Antonio Salieri", "life": "1750~1825", "type": "opera", "col": "classical", "sym": "🎓", "symName": "스승", "role": "오페라 작곡가이자 뛰어난 음악 스승", "blurb": "빈 궁정의 오페라 작곡가로 이름을 떨쳤고, 베토벤·슈베르트·리스트에게 음악을 가르쳤다.", "note": "모차르트를 질투했다는 이야기는 영화 '아마데우스'로 유명하지만 실제로는 과장된 것으로 본다.", "tags": ["고전파", "오페라", "교육자", "살리에리"], "parents": [], "consorts": []}, {"id": "clementi", "ko": "클레멘티", "sub": "Muzio Clementi", "life": "1752~1832", "type": "virtuoso", "col": "classical", "sym": "🎹", "symName": "피아노 소나티네", "role": "피아노 음악과 연습곡을 남긴 작곡가", "blurb": "피아노 연습곡과 소나티네로 피아노 연주 교육에 큰 영향을 주었다.", "note": "1781년 빈에서 모차르트와 피아노 연주 대결을 벌인 것으로 유명하다.", "tags": ["고전파", "피아노", "소나티네", "클레멘티"], "parents": [], "consorts": []}, {"id": "mozart", "ko": "모차르트", "sub": "Wolfgang Amadeus Mozart", "life": "1756~1791", "type": "composer", "col": "classical", "sym": "🎼", "symName": "마술피리", "role": "고전파를 대표하는 천재 작곡가", "blurb": "어릴 때부터 천재로 불렸고, 교향곡·오페라·피아노곡 등 600곡 넘게 남겼다.", "note": "오페라 '피가로의 결혼'(1786), '마술피리'(1791), 교향곡 40·41번(1788)이 유명하다.", "tags": ["고전파", "천재", "피가로의결혼", "마술피리", "교향곡"], "parents": [], "consorts": []}, {"id": "beethoven", "ko": "베토벤", "sub": "Ludwig van Beethoven", "life": "1770~1827", "type": "composer", "col": "classical", "sym": "🎹", "symName": "운명", "role": "고전파를 완성하고 낭만파를 연 작곡가", "blurb": "청력을 점점 잃으면서도 교향곡 9번과 '운명' 등 위대한 곡을 썼다.", "note": "교향곡 3번 '영웅'(1805), 5번 '운명'(1808), 9번 '합창'(1824 초연)이 유명하다. 고전파의 완성자이자 낭만파의 문을 연 인물이다.", "tags": ["고전파", "낭만파", "운명", "합창교향곡", "영웅", "청력"], "parents": [], "consorts": []}, {"id": "paganini", "ko": "파가니니", "sub": "Niccolò Paganini", "life": "1782~1840", "type": "virtuoso", "col": "romantic", "sym": "🎻", "symName": "24개 카프리스", "role": "바이올린의 악마로 불린 연주가", "blurb": "믿기 어려울 만큼 빠르고 어려운 연주로 사람들을 놀라게 한 바이올린 거장이다.", "note": "24개의 카프리스(1820년 출판)는 오늘날 바이올린의 기술을 보여 주는 대표 작품이다.", "tags": ["낭만파", "바이올린", "카프리스", "연주가"], "parents": [], "consorts": []}, {"id": "rossini", "ko": "로시니", "sub": "Gioachino Rossini", "life": "1792~1868", "type": "opera", "col": "romantic", "sym": "🎭", "symName": "세비야의 이발사", "role": "오페라 부파의 거장", "blurb": "재치 있고 빠른 선율의 이탈리아 오페라로 큰 인기를 얻었다.", "note": "'세비야의 이발사'(1816), '빌헬름 텔'(1829)이 유명하다. 37살에 오페라를 그만두었다.", "tags": ["낭만파", "오페라", "오페라부파", "세비야의이발사"], "parents": [], "consorts": []}, {"id": "schubert", "ko": "슈베르트", "sub": "Franz Schubert", "life": "1797~1828", "type": "composer", "col": "romantic", "sym": "🎵", "symName": "가곡", "role": "가곡을 꽃피운 '가곡의 왕'", "blurb": "600곡이 넘는 가곡을 남겨 '가곡의 왕'으로 불린다.", "note": "'마왕'(1815), '겨울 나그네'(1827), '미완성 교향곡'(1822)이 유명하다. 31살에 세상을 떠났다.", "tags": ["낭만파", "가곡", "마왕", "겨울나그네", "미완성"], "parents": [], "consorts": []}, {"id": "donizetti", "ko": "도니체티", "sub": "Gaetano Donizetti", "life": "1797~1848", "type": "opera", "col": "romantic", "sym": "🎭", "symName": "사랑의 묘약", "role": "벨칸토 오페라의 작곡가", "blurb": "아름다운 노래(벨칸토)를 강조하는 이탈리아 오페라를 많이 썼다.", "note": "'사랑의 묘약'(1832), '람메르무어의 루치아'(1835)가 유명하다.", "tags": ["낭만파", "오페라", "벨칸토", "사랑의묘약"], "parents": [], "consorts": []}, {"id": "bellini", "ko": "벨리니", "sub": "Vincenzo Bellini", "life": "1801~1835", "type": "opera", "col": "romantic", "sym": "🎭", "symName": "노르마", "role": "벨칸토 오페라의 작곡가", "blurb": "길고 우아한 선율의 오페라 '노르마'로 벨칸토 오페라의 정수를 보여 주었다.", "note": "'노르마'(1831)의 아리아 '정결한 여신'이 유명하다. 34살에 세상을 떠났다.", "tags": ["낭만파", "오페라", "벨칸토", "노르마"], "parents": [], "consorts": []}, {"id": "berlioz", "ko": "베를리오즈", "sub": "Hector Berlioz", "life": "1803~1869", "type": "composer", "col": "romantic", "sym": "🎻", "symName": "환상교향곡", "role": "표제 음악을 개척한 작곡가", "blurb": "이야기가 있는 '표제 음악'을 개척하고, 큰 관현악단을 자유롭게 활용했다.", "note": "'환상 교향곡'(1830)은 사랑에 빠진 예술가의 이야기를 음악으로 그린 작품이다.", "tags": ["낭만파", "표제음악", "환상교향곡", "관현악"], "parents": [], "consorts": []}, {"id": "mendelssohn", "ko": "멘델스존", "sub": "Felix Mendelssohn", "life": "1809~1847", "type": "composer", "col": "romantic", "sym": "🌙", "symName": "한여름 밤의 꿈", "role": "바흐를 다시 세상에 알린 작곡가", "blurb": "우아하고 정갈한 음악을 많이 썼고, 잊혀 있던 바흐의 '마태수난곡'을 100년 만에 다시 연주해 바흐를 널리 알렸다.", "note": "'한여름 밤의 꿈' 서곡(1826)과 '결혼행진곡'(1842)이 유명하다.", "tags": ["낭만파", "한여름밤의꿈", "결혼행진곡", "바흐"], "parents": [], "consorts": []}, {"id": "chopin", "ko": "쇼팽", "sub": "Frédéric Chopin", "life": "1810~1849", "type": "virtuoso", "col": "romantic", "sym": "🎹", "symName": "녹턴", "role": "피아노 음악의 시인", "blurb": "거의 피아노 곡만 썼으며, 섬세하고 서정적인 음악으로 '피아노의 시인'이라 불린다.", "note": "녹턴, 왈츠, 폴로네즈, '혁명' 에튀드(1831년경)가 유명하다. 폴란드에서 태어나 프랑스에서 활동했다.", "tags": ["낭만파", "피아노", "녹턴", "폴로네즈", "혁명"], "parents": [], "consorts": []}, {"id": "schumann", "ko": "슈만", "sub": "Robert Schumann", "life": "1810~1856", "type": "composer", "col": "romantic", "sym": "🎹", "symName": "어린이 정경", "role": "낭만파의 대표 작곡가·음악 평론가", "blurb": "피아노곡과 가곡, 교향곡을 많이 썼고, 음악 잡지를 만들어 새로운 음악가를 소개했다.", "note": "'카니발'(1835), '어린이 정경'(1838), 피아노 협주곡(1845)이 유명하다.", "tags": ["낭만파", "피아노", "가곡", "어린이정경", "슈만"], "parents": [], "consorts": ["clara"]}, {"id": "clara", "ko": "클라라 슈만", "sub": "Clara Schumann", "life": "1819~1896", "type": "virtuoso", "col": "romantic", "sym": "🎹", "symName": "피아니스트", "role": "시대를 대표한 피아니스트·작곡가", "blurb": "어릴 때부터 천재 피아니스트로 이름을 떨쳤고, 작곡가로도 피아노 협주곡 등을 남겼다.", "note": "슈만의 아내이며, 브람스의 평생 친구이자 음악적 조언자였다.", "tags": ["낭만파", "피아니스트", "여성작곡가", "클라라", "브람스"], "parents": [], "consorts": ["schumann"]}, {"id": "liszt", "ko": "리스트", "sub": "Franz Liszt", "life": "1811~1886", "type": "virtuoso", "col": "romantic", "sym": "🎹", "symName": "라 캄파넬라", "role": "피아노의 왕이라 불린 거장", "blurb": "믿기 어려운 피아노 연주 실력으로 '피아노의 왕'이라 불렸고, 교향시라는 새 장르를 만들었다.", "note": "'헝가리 랩소디', '라 캄파넬라'가 유명하다. 베토벤 교향곡을 피아노로 편곡하기도 했다.", "tags": ["낭만파", "피아노", "교향시", "헝가리랩소디", "라캄파넬라"], "parents": [], "consorts": []}, {"id": "wagner", "ko": "바그너", "sub": "Richard Wagner", "life": "1813~1883", "type": "opera", "col": "romantic", "sym": "🎭", "symName": "니벨룽의 반지", "role": "음악극을 만든 오페라 작곡가", "blurb": "음악과 이야기, 무대를 하나로 묶은 '음악극'을 만들어 오페라의 새로운 길을 열었다.", "note": "'니벨룽의 반지'(1876 전곡 초연), '트리스탄과 이졸데'(1865), '로엔그린'이 유명하다.", "tags": ["낭만파", "오페라", "음악극", "니벨룽의반지", "트리스탄"], "parents": [], "consorts": []}, {"id": "verdi", "ko": "베르디", "sub": "Giuseppe Verdi", "life": "1813~1901", "type": "opera", "col": "romantic", "sym": "🎭", "symName": "라 트라비아타", "role": "이탈리아 오페라의 거장", "blurb": "강한 극적 힘과 아름다운 선율의 오페라를 많이 썼고, 이탈리아 통일의 상징이 되기도 했다.", "note": "'리골레토'(1851), '라 트라비아타'(1853), '아이다'(1871), '오텔로'(1887)가 유명하다.", "tags": ["낭만파", "오페라", "이탈리아", "라트라비아타", "아이다"], "parents": [], "consorts": []}, {"id": "offenbach", "ko": "오펜바흐", "sub": "Jacques Offenbach", "life": "1819~1880", "type": "opera", "col": "romantic", "sym": "🎭", "symName": "오페레타", "role": "오페레타를 만든 작곡가", "blurb": "짧고 재치 있는 오페레타를 많이 만들어 '오페레타의 아버지'로 불린다.", "note": "'천국과 지옥'(1858)의 '지옥의 갈롭', '호프만의 이야기'(1881 초연)가 유명하다.", "tags": ["낭만파", "오페레타", "프랑스", "천국과지옥"], "parents": [], "consorts": []}, {"id": "bruckner", "ko": "브루크너", "sub": "Anton Bruckner", "life": "1824~1896", "type": "composer", "col": "romantic", "sym": "🎼", "symName": "교향곡", "role": "웅장한 교향곡을 쓴 작곡가", "blurb": "오르간 연주자이자 작곡가로, 웅장하고 장엄한 교향곡 9곡을 남겼다.", "note": "바흐와 바그너를 깊이 존경했다.", "tags": ["낭만파", "교향곡", "오르간", "브루크너"], "parents": [], "consorts": []}, {"id": "strauss2", "ko": "요한 슈트라우스 2세", "sub": "Johann Strauss II", "life": "1825~1899", "type": "composer", "col": "romantic", "sym": "🎻", "symName": "아름답고 푸른 도나우", "role": "왈츠의 왕이라 불린 작곡가", "blurb": "우아한 왈츠를 많이 만들어 '왈츠의 왕'으로 불린다.", "note": "'푸른 도나우'(1867), '라데츠키 행진곡'(1848)이 유명하다.", "tags": ["낭만파", "왈츠", "푸른도나우", "라데츠키"], "parents": [], "consorts": []}, {"id": "brahms", "ko": "브람스", "sub": "Johannes Brahms", "life": "1833~1897", "type": "composer", "col": "romantic", "sym": "🎼", "symName": "교향곡 1번", "role": "고전적 형식 위에 낭만을 담은 작곡가", "blurb": "교향곡·협주곡·실내악·가곡을 많이 썼고, 엄격한 형식 속에 깊은 감정을 담았다.", "note": "교향곡 1~4번, '대학축전 서곡'(1880), '요람을 떠나며'(1868)가 유명하다.", "tags": ["낭만파", "교향곡", "실내악", "브람스", "요람을떠나며"], "parents": [], "consorts": []}, {"id": "saintsaens", "ko": "생상스", "sub": "Camille Saint-Saëns", "life": "1835~1921", "type": "composer", "col": "romantic", "sym": "🎹", "symName": "동물의 사육제", "role": "프랑스 낭만파의 대표 작곡가", "blurb": "피아니스트·오르간 연주자이자 작곡가로, 재치 있는 '동물의 사육제'를 남겼다.", "note": "'동물의 사육제'(1886), 교향시 '죽음의 무도'(1874)가 유명하다.", "tags": ["낭만파", "프랑스", "동물의사육제", "죽음의무도"], "parents": [], "consorts": []}, {"id": "puccini", "ko": "푸치니", "sub": "Giacomo Puccini", "life": "1858~1924", "type": "opera", "col": "romantic", "sym": "🎭", "symName": "나비부인", "role": "베르디 이후 이탈리아 오페라의 대표", "blurb": "감동적인 이야기와 아름다운 아리아로 사랑받는 오페라를 많이 썼다.", "note": "'라 보엠'(1896), '토스카'(1900), '나비부인'(1904), '투란도트'가 유명하다.", "tags": ["낭만파", "오페라", "라보엠", "나비부인", "투란도트"], "parents": [], "consorts": []}, {"id": "mahler", "ko": "말러", "sub": "Gustav Mahler", "life": "1860~1911", "type": "composer", "col": "romantic", "sym": "🎼", "symName": "대지의 노래", "role": "교향곡에 세상을 담은 작곡가·지휘자", "blurb": "지휘자로도 뛰어났고, 교향곡 9곡과 '대지의 노래'로 낭만파 교향곡의 마지막을 장식했다.", "note": "교향곡 1번(1889 초연), 5번, '대지의 노래'(1909)가 유명하다.", "tags": ["낭만파", "교향곡", "지휘자", "대지의노래"], "parents": [], "consorts": []}, {"id": "glininka", "ko": "글린카", "sub": "Mikhail Glinka", "life": "1804~1857", "type": "opera", "col": "national", "sym": "🏔️", "symName": "러시아 음악", "role": "러시아 국민 음악의 선구", "blurb": "러시아 민요와 전설을 바탕으로 오페라를 써서 러시아 국민 음악의 길을 열었다.", "note": "'루슬란과 루드밀라'(1842)가 대표작이다.", "tags": ["국민악파", "러시아", "오페라", "글린카"], "parents": [], "consorts": []}, {"id": "smetana", "ko": "스메타나", "sub": "Bedřich Smetana", "life": "1824~1884", "type": "composer", "col": "national", "sym": "🏞️", "symName": "나의 조국", "role": "체코 국민 음악의 아버지", "blurb": "체코의 강과 숲을 노래한 교향시 '나의 조국'으로 체코 국민 음악을 이끌었다.", "note": "'나의 조국' 중 '몰다우'(1874)가 특히 유명하다. 청력을 잃고도 작곡을 이어 갔다.", "tags": ["국민악파", "체코", "나의조국", "몰다우"], "parents": [], "consorts": []}, {"id": "borodin", "ko": "보로딘", "sub": "Alexander Borodin", "life": "1833~1887", "type": "opera", "col": "national", "sym": "🏇", "symName": "이고르 공", "role": "과학자이자 러시아 국민악파 작곡가", "blurb": "화학자이면서 틈틈이 작곡해 오페라 '이고르 공'과 현악 4중주를 남겼다.", "note": "러시아 다섯 명의 국민악파 작곡가 모임의 한 사람이다.", "tags": ["국민악파", "러시아", "이고르공", "현악4중주"], "parents": [], "consorts": []}, {"id": "mussorgsky", "ko": "무소르그스키", "sub": "Modest Mussorgsky", "life": "1839~1881", "type": "opera", "col": "national", "sym": "🖼️", "symName": "전람회의 그림", "role": "러시아 국민악파의 대표 작곡가", "blurb": "러시아 말의 리듬과 민요를 살려 오페라 '보리스 고두노프'와 피아노곡 '전람회의 그림'을 썼다.", "note": "'전람회의 그림'은 화가 하르트만의 그림을 보고 만든 곡으로, 1874년에 지었다.", "tags": ["국민악파", "러시아", "전람회의그림", "보리스고두노프"], "parents": [], "consorts": []}, {"id": "rimsky", "ko": "림스키코르사코프", "sub": "Nikolai Rimsky-Korsakov", "life": "1844~1908", "type": "composer", "col": "national", "sym": "✈️", "symName": "왕벌의 비행", "role": "관현악과 오페라에 뛰어난 작곡가·스승", "blurb": "화려한 관현악 기법으로 '셰헤라자드'와 '왕벌의 비행'을 남겼고, 많은 제자를 길렀다.", "note": "'셰헤라자드'(1888), '스페인 카프리치오'(1887), '왕벌의 비행'(1900)이 유명하다.", "tags": ["국민악파", "러시아", "셰헤라자드", "왕벌의비행", "관현악"], "parents": [], "consorts": []}, {"id": "tchaikovsky", "ko": "차이콥스키", "sub": "Pyotr Tchaikovsky", "life": "1840~1893", "type": "composer", "col": "national", "sym": "🦢", "symName": "백조의 호수", "role": "발레 음악을 꽃피운 러시아 작곡가", "blurb": "아름다운 선율과 화려한 관현악으로 발레 음악과 교향곡을 많이 남겼다.", "note": "발레 '백조의 호수'(1877), '잠자는 숲속의 미녀'(1890), '호두까기 인형'(1892)과 '1812 서곡'(1880)이 유명하다.", "tags": ["국민악파", "러시아", "백조의호수", "호두까기인형", "1812서곡"], "parents": [], "consorts": []}, {"id": "dvorak", "ko": "드보르자크", "sub": "Antonín Dvořák", "life": "1841~1904", "type": "composer", "col": "national", "sym": "🌎", "symName": "신세계 교향곡", "role": "체코 국민 음악을 세계에 알린 작곡가", "blurb": "체코의 민요와 리듬을 담은 음악으로 세계적인 사랑을 받았다.", "note": "교향곡 9번 '신세계로부터'(1893), '슬라브 무곡', 첼로 협주곡이 유명하다.", "tags": ["국민악파", "체코", "신세계교향곡", "슬라브무곡"], "parents": [], "consorts": []}, {"id": "grieg", "ko": "그리그", "sub": "Edvard Grieg", "life": "1843~1907", "type": "composer", "col": "national", "sym": "🏔️", "symName": "페르 귄트", "role": "노르웨이 국민 음악의 작곡가", "blurb": "노르웨이 민요의 특징을 살린 섬세한 음악을 남겼다.", "note": "연극 '페르 귄트'를 위한 모음곡(1875)과 피아노 협주곡이 유명하다.", "tags": ["국민악파", "노르웨이", "페르귄트", "그리그"], "parents": [], "consorts": []}, {"id": "sibelius", "ko": "시벨리우스", "sub": "Jean Sibelius", "life": "1865~1957", "type": "composer", "col": "national", "sym": "❄️", "symName": "핀란디아", "role": "핀란드 국민 음악의 작곡가", "blurb": "핀란드의 자연과 독립 정신을 노래한 교향시 '핀란디아'로 유명하다.", "note": "'핀란디아'(1899)는 핀란드 사람들에게 큰 사랑을 받았다.", "tags": ["국민악파", "핀란드", "핀란디아", "교향시"], "parents": [], "consorts": []}, {"id": "debussy", "ko": "드뷔시", "sub": "Claude Debussy", "life": "1862~1918", "type": "composer", "col": "modern", "sym": "🌊", "symName": "달빛", "role": "인상주의 음악을 대표하는 작곡가", "blurb": "빛과 물결처럼 흐릿하고 반짝이는 소리를 음악으로 그린 인상주의 음악의 대표 작곡가다.", "note": "'목신의 오후 전주곡'(1894), '달빛'(1905년경), '바다'(1905)가 유명하다.", "tags": ["인상주의", "프랑스", "달빛", "목신의오후", "바다"], "parents": [], "consorts": []}, {"id": "satie", "ko": "사티", "sub": "Erik Satie", "life": "1866~1925", "type": "composer", "col": "modern", "sym": "🌙", "symName": "짐노페디", "role": "인상주의의 길을 연 작곡가", "blurb": "단순하고 신비한 분위기의 '짐노페디'를 남겨 드뷔시와 라벨에게 영향을 주었다.", "note": "'짐노페디'(1888)는 지금도 많은 사람이 듣는 음악이다.", "tags": ["인상주의", "프랑스", "짐노페디", "사티"], "parents": [], "consorts": []}, {"id": "ravel", "ko": "라벨", "sub": "Maurice Ravel", "life": "1875~1937", "type": "composer", "col": "modern", "sym": "🥁", "symName": "볼레로", "role": "인상주의를 이어 간 프랑스 작곡가", "blurb": "정교한 관현악과 반복되는 리듬을 즐겨 쓴 프랑스 작곡가다.", "note": "'볼레로'(1928), '물의 유희'(1901), '거울'이 유명하다.", "tags": ["인상주의", "프랑스", "볼레로", "물의유희"], "parents": [], "consorts": []}, {"id": "rachmaninoff", "ko": "라흐마니노프", "sub": "Sergei Rachmaninoff", "life": "1873~1943", "type": "virtuoso", "col": "modern", "sym": "🎹", "symName": "피아노 협주곡 2번", "role": "피아니스트·작곡가", "blurb": "큰 손과 뛰어난 기교로 유명한 피아니스트이자 작곡가로, 풍성한 선율의 음악을 썼다.", "note": "피아노 협주곡 2번(1901), 3번(1909), '보칼리즈'가 유명하다.", "tags": ["20세기", "피아노", "피아노협주곡2번", "라흐마니노프"], "parents": [], "consorts": []}, {"id": "schoenberg", "ko": "쇤베르크", "sub": "Arnold Schoenberg", "life": "1874~1951", "type": "composer", "col": "modern", "sym": "🎲", "symName": "12음 기법", "role": "무조성·12음 기법을 만든 작곡가", "blurb": "전통적인 조성(음계의 중심)을 벗어나 12개의 음을 모두 똑같이 쓰는 12음 기법을 만들었다.", "note": "'달에 홀린 피에로'(1912)가 대표작이다.", "tags": ["20세기", "12음", "무조성", "쇤베르크"], "parents": [], "consorts": []}, {"id": "bartok", "ko": "바르톡", "sub": "Béla Bartók", "life": "1881~1945", "type": "composer", "col": "modern", "sym": "🌾", "symName": "민요", "role": "민요를 채집해 새 음악을 만든 작곡가", "blurb": "헝가리와 이웃 나라의 민요를 직접 채집해 그것을 바탕으로 새로운 음악을 만들었다.", "note": "'관현악을 위한 협주곡'(1943)과 현악 4중주가 유명하다.", "tags": ["20세기", "민요", "헝가리", "바르톡"], "parents": [], "consorts": []}, {"id": "stravinsky", "ko": "스트라빈스키", "sub": "Igor Stravinsky", "life": "1882~1971", "type": "composer", "col": "modern", "sym": "💥", "symName": "봄의 제전", "role": "20세기 음악을 바꾼 러시아 작곡가", "blurb": "격렬한 리듬과 불협화음으로 20세기 음악의 판도를 바꾼 작곡가다.", "note": "발레 '불의 새'(1910), '페트루슈카'(1911), '봄의 제전'(1913)이 유명하다.", "tags": ["20세기", "발레", "봄의제전", "불의새", "스트라빈스키"], "parents": [], "consorts": []}, {"id": "prokofiev", "ko": "프로코피예프", "sub": "Sergei Prokofiev", "life": "1891~1953", "type": "composer", "col": "modern", "sym": "🐺", "symName": "피터와 늑대", "role": "러시아·소련의 작곡가", "blurb": "재치 있는 리듬과 선율로 교향곡·발레·어린이 음악을 많이 썼다.", "note": "'피터와 늑대'(1936), 발레 '로미오와 줄리엣', 교향곡 5번(1944)이 유명하다.", "tags": ["20세기", "러시아", "피터와늑대", "로미오와줄리엣"], "parents": [], "consorts": []}, {"id": "gershwin", "ko": "거슈윈", "sub": "George Gershwin", "life": "1898~1937", "type": "composer", "col": "modern", "sym": "🎷", "symName": "랩소디 인 블루", "role": "재즈와 클래식을 섞은 미국 작곡가", "blurb": "재즈의 리듬과 클래식 음악을 섞어 미국다운 음악을 만들었다.", "note": "'랩소디 인 블루'(1924), 오페라 '포기와 베스'(1935)가 유명하다.", "tags": ["20세기", "미국", "재즈", "랩소디인블루", "포기와베스"], "parents": [], "consorts": []}, {"id": "shostakovich", "ko": "쇼스타코비치", "sub": "Dmitri Shostakovich", "life": "1906~1975", "type": "composer", "col": "modern", "sym": "🎼", "symName": "교향곡 5번", "role": "소련의 대표 교향곡 작곡가", "blurb": "시대의 어려움 속에서도 교향곡 15곡과 현악 4중주 15곡을 남긴 소련의 대표 작곡가다.", "note": "교향곡 5번(1937), 7번 '레닌그라드'(1941)가 유명하다.", "tags": ["20세기", "러시아", "교향곡", "쇼스타코비치"], "parents": [], "consorts": []}];
+const STORY = [{"a": "frescobaldi", "b": "corelli", "label": "오르간 음악의 영향", "cat": "influence", "desc": "프레스코발디의 오르간 음악이 바로크 기악 음악의 바탕이 되어 코렐리에게 이어졌다."}, {"a": "corelli", "b": "vivaldi", "label": "협주곡의 계보", "cat": "influence", "desc": "코렐리가 합주 협주곡을 세운 뒤 비발디가 바이올린 협주곡으로 발전시켰다."}, {"a": "monteverdi", "b": "purcell", "label": "오페라의 길", "cat": "influence", "desc": "몬테베르디가 연 오페라의 길을 퍼셀이 영국에서 이어갔다."}, {"a": "purcell", "b": "handel", "label": "영국 음악의 계승", "cat": "influence", "desc": "헨델이 영국에 자리 잡으며 퍼셀이 남긴 영국 음악의 전통을 이어받았다."}, {"a": "vivaldi", "b": "bach", "label": "협주곡을 편곡", "cat": "influence", "desc": "바흐가 비발디의 협주곡을 건반 악기용으로 편곡하며 이탈리아 협주곡 양식을 이어받았다."}, {"a": "telemann", "b": "cpebach", "label": "대부와 대자", "cat": "family", "desc": "텔레만은 J.S. 바흐의 아들 C.P.E. 바흐의 대부(代父)였다."}, {"a": "telemann", "b": "handel", "label": "같은 시대의 거장", "cat": "friend", "desc": "텔레만과 헨델은 같은 시대에 활동하며 서로 존경했다."}, {"a": "bach", "b": "handel", "label": "같은 해 태어난 두 거장", "cat": "friend", "desc": "바흐와 헨델은 1685년에 태어났지만, 한 번도 만난 적이 없다."}, {"a": "bach", "b": "scarlatti", "label": "1685년 동갑내기", "cat": "friend", "desc": "바흐, 헨델, D. 스카를라티가 모두 1685년에 태어났다."}, {"a": "rameau", "b": "debussy", "label": "프랑스 음악의 뿌리", "cat": "influence", "desc": "라모의 화성 이론과 프랑스 건반 음악 전통이 드뷔시에게 이어졌다."}, {"a": "handel", "b": "haydn", "label": "메시아에 감명", "cat": "influence", "desc": "하이든이 런던에서 헨델의 '메시아'를 듣고 큰 감명을 받았다."}, {"a": "handel", "b": "beethoven", "label": "존경한 선배", "cat": "influence", "desc": "베토벤이 헨델의 음악을 가장 훌륭한 음악으로 존경했다."}, {"a": "handel", "b": "mozart", "label": "메시아를 편곡", "cat": "influence", "desc": "모차르트가 헨델의 '메시아'를 오케스트라용으로 편곡했다."}, {"a": "bach", "b": "mozart", "label": "바흐를 연구", "cat": "influence", "desc": "모차르트가 빈에서 바흐와 헨델의 음악을 깊이 연구했다."}, {"a": "bach", "b": "mendelssohn", "label": "마태수난곡 부활", "cat": "influence", "desc": "멘델스존이 1829년 바흐의 '마태수난곡'을 100년 만에 다시 연주해 바흐를 세상에 알렸다."}, {"a": "bach", "b": "chopin", "label": "평균율을 연구", "cat": "influence", "desc": "쇼팽이 바흐의 평균율 클라비어곡집을 늘 곁에 두고 피아노를 익혔다."}, {"a": "bach", "b": "cpebach", "label": "아버지와 아들", "cat": "family", "desc": "C.P.E. 바흐는 J.S. 바흐의 둘째 아들이다."}, {"a": "cpebach", "b": "haydn", "label": "감정 표현의 영향", "cat": "influence", "desc": "C.P.E. 바흐의 감정 표현이 하이든에게 영향을 주었다."}, {"a": "cpebach", "b": "beethoven", "label": "감정과다 양식의 영향", "cat": "influence", "desc": "C.P.E. 바흐의 건반 음악이 베토벤에게 영향을 주었다."}, {"a": "gluck", "b": "mozart", "label": "오페라 개혁의 영향", "cat": "influence", "desc": "모차르트가 글루크의 오페라 개혁을 이어받아 오페라를 썼다."}, {"a": "salieri", "b": "beethoven", "label": "스승 살리에리", "cat": "mentor", "desc": "베토벤이 빈에서 살리에리에게 성악 작곡을 배웠다."}, {"a": "salieri", "b": "schubert", "label": "스승 살리에리", "cat": "mentor", "desc": "슈베르트가 살리에리에게 작곡을 배웠다."}, {"a": "salieri", "b": "liszt", "label": "스승 살리에리", "cat": "mentor", "desc": "리스트가 어릴 때 빈에서 살리에리에게 작곡을 배웠다."}, {"a": "salieri", "b": "mozart", "label": "질투 이야기", "cat": "rival", "desc": "살리에리가 모차르트를 질투했다는 이야기는 영화로 유명하지만 실제로는 과장된 것으로 본다."}, {"a": "haydn", "b": "mozart", "label": "서로 존경한 친구", "cat": "friend", "desc": "하이든과 모차르트는 서로 음악을 높이 평가한 친구였다."}, {"a": "haydn", "b": "beethoven", "label": "스승 하이든", "cat": "mentor", "desc": "베토벤이 1792년 빈으로 가 하이든에게 작곡을 배웠다."}, {"a": "haydn", "b": "boccherini", "label": "같은 시대 실내악", "cat": "friend", "desc": "하이든과 보케리니가 같은 시기에 현악 4중주·5중주 같은 실내악을 많이 남겼다."}, {"a": "mozart", "b": "beethoven", "label": "만났다는 이야기", "cat": "influence", "desc": "젊은 베토벤이 빈에서 모차르트를 만나 연주를 들려주었다는 이야기가 전하지만 확실하지는 않다."}, {"a": "clementi", "b": "mozart", "label": "피아노 대결", "cat": "rival", "desc": "1781년 빈에서 모차르트와 클레멘티가 피아노 연주 대결을 벌였다."}, {"a": "clementi", "b": "beethoven", "label": "피아노 음악의 영향", "cat": "influence", "desc": "베토벤이 클레멘티의 피아노 소나타를 높이 평가했다."}, {"a": "beethoven", "b": "schubert", "label": "존경한 선배", "cat": "influence", "desc": "슈베르트가 베토벤을 존경해 베토벤의 장례식에서 횃불을 들었다."}, {"a": "beethoven", "b": "liszt", "label": "교향곡을 피아노로", "cat": "influence", "desc": "리스트가 베토벤의 교향곡을 피아노로 편곡해 널리 알렸다."}, {"a": "beethoven", "b": "brahms", "label": "9번 교향곡의 그림자", "cat": "influence", "desc": "브람스가 베토벤의 9번 교향곡을 잇겠다는 부담을 안고 오랫동안 교향곡 1번을 완성하지 못했다."}, {"a": "beethoven", "b": "wagner", "label": "베토벤을 이어", "cat": "influence", "desc": "바그너가 베토벤의 9번 교향곡에서 음악극의 이상을 보았다."}, {"a": "beethoven", "b": "chopin", "label": "존경한 선배", "cat": "influence", "desc": "쇼팽이 베토벤의 음악을 존경했다."}, {"a": "beethoven", "b": "bruckner", "label": "교향곡의 계승", "cat": "influence", "desc": "브루크너가 베토벤의 교향곡을 이어받으려 노력했다."}, {"a": "beethoven", "b": "mahler", "label": "9번을 지휘한 말러", "cat": "influence", "desc": "말러가 베토벤의 교향곡을 지휘하며 교향곡의 전통을 이어 갔다."}, {"a": "beethoven", "b": "tchaikovsky", "label": "존경한 선배", "cat": "influence", "desc": "차이콥스키가 베토벤의 교향곡을 존경하고 지휘했다."}, {"a": "paganini", "b": "liszt", "label": "악마의 바이올린을 보고", "cat": "influence", "desc": "리스트가 파가니니의 연주를 보고 피아노에도 그런 초인적 기교를 이루기로 마음먹었다."}, {"a": "paganini", "b": "brahms", "label": "변주곡의 주제", "cat": "influence", "desc": "브람스가 파가니니의 카프리스 주제로 '파가니니 주제에 의한 변주곡'(1863)을 썼다."}, {"a": "paganini", "b": "rachmaninoff", "label": "랩소디의 주제", "cat": "influence", "desc": "라흐마니노프가 파가니니의 카프리스 주제로 '파가니니 랩소디'(1934)를 썼다."}, {"a": "schubert", "b": "schumann", "label": "슈베르트를 알린 슈만", "cat": "influence", "desc": "슈만이 슈베르트의 가곡과 교향곡을 세상에 널리 알렸다."}, {"a": "schumann", "b": "clara", "label": "부부이자 음악 동료", "cat": "family", "desc": "슈만과 클라라 슈만은 부부이자 서로의 음악을 이해하는 동료였다."}, {"a": "schumann", "b": "brahms", "label": "천재를 소개한 슈만", "cat": "mentor", "desc": "슈만이 1853년 음악 잡지에 브람스를 '새로운 천재'로 소개했다."}, {"a": "clara", "b": "brahms", "label": "평생의 친구", "cat": "friend", "desc": "브람스와 클라라 슈만은 평생 가까운 음악적 친구로 지냈다."}, {"a": "schumann", "b": "mendelssohn", "label": "같은 시대의 동료", "cat": "friend", "desc": "슈만과 멘델스존은 라이프치히를 중심으로 음악을 함께 이끌었다."}, {"a": "schumann", "b": "chopin", "label": "천재를 소개한 글", "cat": "friend", "desc": "슈만이 1831년 '모자를 벗으시오, 신사 여러분, 천재가 오셨소'라며 쇼팽을 소개했다."}, {"a": "bellini", "b": "chopin", "label": "이탈리아 오페라를 좋아한 쇼팽", "cat": "influence", "desc": "쇼팽이 벨리니의 오페라 아리아를 깊이 좋아하고 피아노곡으로 꾸몄다."}, {"a": "chopin", "b": "liszt", "label": "파리의 친구", "cat": "friend", "desc": "쇼팽과 리스트는 파리에서 교류한 친구였다."}, {"a": "liszt", "b": "wagner", "label": "장인과 사위", "cat": "family", "desc": "리스트의 딸 코지마가 바그너와 결혼해 리스트는 바그너의 장인이 되었다."}, {"a": "wagner", "b": "bruckner", "label": "바그너를 존경한 브루크너", "cat": "influence", "desc": "브루크너가 바그너의 음악을 깊이 존경해 교향곡을 썼다."}, {"a": "wagner", "b": "verdi", "label": "두 거장", "cat": "rival", "desc": "바그너와 베르디는 같은 시대에 독일과 이탈리아 오페라를 이끈 두 거장이었다."}, {"a": "wagner", "b": "mahler", "label": "바그너를 지휘한 말러", "cat": "influence", "desc": "말러가 바그너의 오페라를 지휘하며 그 음악을 이어받았다."}, {"a": "wagner", "b": "debussy", "label": "젊은 날의 영향", "cat": "influence", "desc": "드뷔시가 젊은 시절 바그너의 음악에 크게 영향을 받았다."}, {"a": "verdi", "b": "puccini", "label": "이탈리아 오페라의 계승", "cat": "influence", "desc": "베르디 이후 이탈리아 오페라의 전통을 푸치니가 이어 갔다."}, {"a": "verdi", "b": "donizetti", "label": "벨칸토에서 베르디로", "cat": "influence", "desc": "도니체티의 벨칸토 오페라가 베르디의 오페라로 이어졌다."}, {"a": "bellini", "b": "donizetti", "label": "벨칸토의 두 거장", "cat": "friend", "desc": "벨리니와 도니체티가 같은 시기에 벨칸토 오페라를 꽃피웠다."}, {"a": "rossini", "b": "verdi", "label": "이탈리아 오페라의 계보", "cat": "influence", "desc": "로시니가 연 이탈리아 오페라의 길을 베르디가 이어갔다."}, {"a": "rossini", "b": "offenbach", "label": "오페라 부파에서 오페레타로", "cat": "influence", "desc": "로시니의 재치 있는 오페라 부파가 오펜바흐의 오페레타로 이어졌다."}, {"a": "offenbach", "b": "strauss2", "label": "빈의 왈츠와 파리의 오페레타", "cat": "friend", "desc": "오펜바흐의 오페레타와 요한 슈트라우스 2세의 왈츠가 같은 시대에 유럽에서 큰 인기를 얻었다."}, {"a": "brahms", "b": "strauss2", "label": "사인을 청한 이야기", "cat": "friend", "desc": "브람스가 요한 슈트라우스 2세의 '푸른 도나우'를 칭찬하며 악보에 사인을 청했다는 이야기가 유명하다."}, {"a": "brahms", "b": "schoenberg", "label": "형식을 높이 평가", "cat": "influence", "desc": "쇤베르크가 브람스의 음악 형식을 높이 평가하고 '발전하는 브람스'라는 글을 썼다."}, {"a": "brahms", "b": "bruckner", "label": "동시대의 두 교향곡 작곡가", "cat": "friend", "desc": "브람스와 브루크너는 같은 시대에 교향곡을 쓴 라이벌로 자주 비교되었다."}, {"a": "bruckner", "b": "mahler", "label": "말러가 이어받은 교향곡", "cat": "mentor", "desc": "말러가 브루크너의 교향곡을 높이 평가하고 지휘했다."}, {"a": "saintsaens", "b": "debussy", "label": "이해하지 못한 음악", "cat": "rival", "desc": "생상스가 드뷔시의 '목신의 오후 전주곡'을 이해하지 못해 비판했지만, 오히려 그 곡이 인상주의의 출발점이 되었다."}, {"a": "saintsaens", "b": "ravel", "label": "프랑스 음악의 선배", "cat": "influence", "desc": "생상스가 프랑스 음악의 터를 닦아 라벨 같은 후배로 이어졌다."}, {"a": "saintsaens", "b": "liszt", "label": "동시대의 거장", "cat": "friend", "desc": "생상스와 리스트는 서로 음악을 존경한 같은 시대의 거장이었다."}, {"a": "glininka", "b": "mussorgsky", "label": "러시아 음악의 길", "cat": "influence", "desc": "글린카가 연 러시아 국민 음악의 길을 무소르그스키가 이어받았다."}, {"a": "glininka", "b": "rimsky", "label": "러시아 음악의 길", "cat": "influence", "desc": "글린카가 연 러시아 국민 음악의 길을 림스키코르사코프가 이어받았다."}, {"a": "mussorgsky", "b": "borodin", "label": "국민악파의 동료", "cat": "friend", "desc": "무소르그스키와 보로딘은 러시아 국민악파 작곡가 모임의 동료였다."}, {"a": "mussorgsky", "b": "rimsky", "label": "유작을 정리한 친구", "cat": "friend", "desc": "림스키코르사코프가 친구 무소르그스키의 유작 '보리스 고두노프' 등을 정리했다."}, {"a": "borodin", "b": "rimsky", "label": "유작을 완성한 친구", "cat": "friend", "desc": "림스키코르사코프가 보로딘의 유작 오페라 '이고르 공'을 완성했다."}, {"a": "rimsky", "b": "stravinsky", "label": "스승 림스키코르사코프", "cat": "mentor", "desc": "스트라빈스키가 림스키코르사코프에게 작곡을 배웠다."}, {"a": "rimsky", "b": "prokofiev", "label": "스승 림스키코르사코프", "cat": "mentor", "desc": "프로코피예프가 음악원에서 림스키코르사코프에게 지휘와 작곡을 배웠다."}, {"a": "smetana", "b": "dvorak", "label": "체코 음악의 계승", "cat": "influence", "desc": "드보르자크가 스메타나의 체코 국민 음악을 이어받았다."}, {"a": "dvorak", "b": "tchaikovsky", "label": "서로 존경한 친구", "cat": "friend", "desc": "드보르자크와 차이콥스키는 서로 음악을 존경한 친구였다."}, {"a": "tchaikovsky", "b": "rachmaninoff", "label": "재능을 알아본 차이콥스키", "cat": "mentor", "desc": "차이콥스키가 라흐마니노프의 졸업 작품을 높이 평가해 마음을 북돋아 주었다."}, {"a": "grieg", "b": "sibelius", "label": "북유럽 국민 음악", "cat": "friend", "desc": "그리그와 시벨리우스가 북유럽 국민 음악을 이끌었다."}, {"a": "grieg", "b": "liszt", "label": "리스트의 지원", "cat": "mentor", "desc": "리스트가 그리그의 피아노 협주곡을 칭찬하고 출판을 도왔다."}, {"a": "satie", "b": "debussy", "label": "인상주의의 씨앗", "cat": "influence", "desc": "사티의 '짐노페디' 등이 드뷔시의 인상주의 음악에 영향을 주었다."}, {"a": "satie", "b": "ravel", "label": "새로운 음악의 길", "cat": "influence", "desc": "사티의 단순하고 낯선 음악이 라벨에게도 영향을 주었다."}, {"a": "debussy", "b": "ravel", "label": "인상주의의 두 거장", "cat": "rival", "desc": "드뷔시와 라벨은 같은 시대 인상주의 음악을 이끌며 서로 영향을 주고 경쟁했다."}, {"a": "debussy", "b": "stravinsky", "label": "파리에서 교류", "cat": "friend", "desc": "스트라빈스키와 드뷔시가 파리에서 교류하며 서로의 음악에 자극을 주었다."}, {"a": "debussy", "b": "bartok", "label": "초기 음악에 영향", "cat": "influence", "desc": "드뷔시의 음악이 바르톡의 초기 작품에 영향을 주었다."}, {"a": "debussy", "b": "gershwin", "label": "재즈와 인상주의", "cat": "influence", "desc": "거슈윈이 드뷔시의 인상주의 음악과 미국 재즈를 섞은 음악을 썼다."}, {"a": "ravel", "b": "stravinsky", "label": "파리의 동료", "cat": "friend", "desc": "라벨과 스트라빈스키는 파리에서 교류한 동료 작곡가였다."}, {"a": "ravel", "b": "gershwin", "label": "재즈를 배우려 한 거슈윈", "cat": "friend", "desc": "거슈윈이 라벨에게 배움을 청했지만 라벨은 '당신은 이미 위대한 거슈윈'이라고 답했다는 이야기가 있다."}, {"a": "stravinsky", "b": "schoenberg", "label": "20세기의 두 거장", "cat": "rival", "desc": "스트라빈스키와 쇤베르크는 20세기 음악을 이끈 두 거장으로 서로 다른 길을 걸었다."}, {"a": "stravinsky", "b": "bartok", "label": "동시대의 자극", "cat": "friend", "desc": "스트라빈스키와 바르톡이 20세기 초 서로의 음악에 자극을 주고받았다."}, {"a": "shostakovich", "b": "prokofiev", "label": "소련 음악의 두 작곡가", "cat": "rival", "desc": "쇼스타코비치와 프로코피예프는 같은 시대 소련을 대표하며 경쟁하고 갈등하기도 했다."}, {"a": "mahler", "b": "shostakovich", "label": "교향곡의 계승", "cat": "influence", "desc": "쇼스타코비치가 말러의 교향곡 형식과 오케스트라 사용에 영향을 받았다."}, {"a": "prokofiev", "b": "stravinsky", "label": "러시아의 두 작곡가", "cat": "friend", "desc": "프로코피예프와 스트라빈스키는 러시아에서 태어난 동시대 작곡가였다."}];
+const EVENTS = [{"id": "ev1", "title": "몬테베르디 '오르페오' 초연", "era": "바로크", "year": "1607년", "sum": "오페라 역사의 출발점으로 꼽히는 '오르페오'가 초연되었다.", "people": ["monteverdi"], "bg": "16세기 말 이탈리아에서 음악과 극을 합친 새로운 공연 형식이 생겨났다.", "flow": "몬테베르디는 1607년 만토바에서 그리스 신화의 오르페우스 이야기를 오페라 '오르페오'로 만들어 초연했다.", "result": "'오르페오'는 오늘날에도 연주되는 가장 오래된 오페라로 꼽힌다.", "links": [{"src": "위키백과", "t": "클라우디오 몬테베르디", "u": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%94%94%EC%98%A4_%EB%AA%AC%ED%85%8C%EB%B2%A0%EB%A5%B4%EB%94%94"}, {"src": "위키백과", "t": "오페라", "u": "https://ko.wikipedia.org/wiki/%EC%98%A4%ED%8E%98%EB%9D%BC"}]}, {"id": "ev2", "title": "퍼셀 '디도와 아에네아스'", "era": "바로크", "year": "1689년경", "sum": "영국 바로크 오페라의 대표작 '디도와 아에네아스'가 만들어졌다.", "people": ["purcell"], "bg": "17세기 영국에서는 궁정 음악과 학교 음악이 함께 발달했다.", "flow": "퍼셀은 여학교 공연을 위해 짧은 오페라 '디도와 아에네아스'를 썼다.", "result": "여왕 디도의 마지막 아리아 '나를 기억해 주오'는 오늘날 널리 사랑받는다.", "links": [{"src": "위키백과", "t": "헨리 퍼셀", "u": "https://ko.wikipedia.org/wiki/%ED%97%A8%EB%A6%AC_%ED%8D%BC%EC%85%80"}, {"src": "위키백과", "t": "디도와 아이네이아스", "u": "https://ko.wikipedia.org/wiki/%EB%94%94%EB%8F%84%EC%99%80_%EC%95%84%EC%9D%B4%EB%84%A4%EC%9D%B4%EC%95%84%EC%8A%A4"}]}, {"id": "ev3", "title": "비발디 '사계' 출판", "era": "바로크", "year": "1725년", "sum": "'사계'가 들어 있는 바이올린 협주곡집 '화성의 시험'이 출판되었다.", "people": ["vivaldi"], "bg": "비발디는 베네치아의 여자 고아원에서 바이올린을 가르치며 활발히 작곡했다.", "flow": "1725년 네 계절을 여덟 곡의 바이올린 협주곡으로 그린 '사계'를 출판했다.", "result": "'사계'는 오늘날 가장 많이 연주되는 바로크 음악 가운데 하나가 되었다.", "links": [{"src": "위키백과", "t": "안토니오 비발디", "u": "https://ko.wikipedia.org/wiki/%EC%95%88%ED%86%A0%EB%8B%88%EC%98%A4_%EB%B9%84%EB%B0%9C%EB%94%94"}, {"src": "위키백과", "t": "사계 (비발디)", "u": "https://ko.wikipedia.org/wiki/%EC%82%AC%EA%B3%84_%28%EB%B9%84%EB%B0%9C%EB%94%94%29"}]}, {"id": "ev4", "title": "바흐 '브란덴부르크 협주곡'", "era": "바로크", "year": "1721년", "sum": "바흐가 브란덴부르크 후작에게 6곡의 협주곡을 바쳤다.", "people": ["bach"], "bg": "바흐는 괴텐의 궁정 음악가로 일하며 기악 작품을 많이 썼다.", "flow": "1721년 바흐는 여러 악기 편성을 위한 6곡의 협주곡을 모아 바쳤는데, 오늘날 '브란덴부르크 협주곡'이라 불린다.", "result": "바로크 협주곡 양식의 정점을 보여 주는 작품으로 평가받는다.", "links": [{"src": "위키백과", "t": "요한 제바스티안 바흐", "u": "https://ko.wikipedia.org/wiki/%EC%9A%94%ED%95%9C_%EC%A0%9C%EB%B0%94%EC%8A%A4%ED%8B%B0%EC%95%88_%EB%B0%94%ED%9D%90"}, {"src": "위키백과", "t": "브란덴부르크 협주곡", "u": "https://ko.wikipedia.org/wiki/%EB%B8%8C%EB%9E%80%EB%8D%B4%EB%B6%80%EB%A5%B4%ED%81%AC_%ED%98%91%EC%A3%BC%EA%B3%A1"}]}, {"id": "ev5", "title": "바흐 '마태수난곡'", "era": "바로크", "year": "1727년", "sum": "예수의 수난을 그린 대규모 합창곡 '마태수난곡'이 초연되었다.", "people": ["bach"], "bg": "바흐는 라이프치히 성 토마스 교회의 음악 감독으로 일하며 성경 이야기를 음악으로 만들었다.", "flow": "1727년 성금요일 예배를 위해 '마태수난곡'을 발표했다.", "result": "100년 뒤 멘델스존이 이 곡을 다시 연주하며 바흐를 세상에 널리 알렸다.", "links": [{"src": "위키백과", "t": "마태 수난곡", "u": "https://ko.wikipedia.org/wiki/%EB%A7%88%ED%83%9C_%EC%88%98%EB%82%9C%EA%B3%A1"}, {"src": "위키백과", "t": "요한 제바스티안 바흐", "u": "https://ko.wikipedia.org/wiki/%EC%9A%94%ED%95%9C_%EC%A0%9C%EB%B0%94%EC%8A%A4%ED%8B%B0%EC%95%88_%EB%B0%94%ED%9D%90"}]}, {"id": "ev6", "title": "헨델 '메시아' 더블린 초연", "era": "바로크", "year": "1742년", "sum": "'할렐루야'로 유명한 오라토리오 '메시아'가 더블린에서 초연되었다.", "people": ["handel"], "bg": "헨델은 런던에서 오페라 사업이 어려워지자 오라토리오로 방향을 바꾸었다.", "flow": "헨델은 1741년 '메시아'를 짧은 기간에 작곡하고 이듬해 1742년 더블린에서 초연했다.", "result": "'메시아'의 '할렐루야' 합창은 오늘날에도 크리스마스 음악회에서 자주 불린다.", "links": [{"src": "위키백과", "t": "게오르크 프리드리히 헨델", "u": "https://ko.wikipedia.org/wiki/%EA%B2%8C%EC%98%A4%EB%A5%B4%ED%81%AC_%ED%94%84%EB%A6%AC%EB%93%9C%EB%A6%AC%ED%9E%88_%ED%97%A8%EB%8D%B8"}, {"src": "위키백과", "t": "메시아 (헨델)", "u": "https://ko.wikipedia.org/wiki/%EB%A9%94%EC%8B%9C%EC%95%84_%28%ED%97%A8%EB%8D%B8%29"}]}, {"id": "ev7", "title": "글루크 '오르페오와 에우리디체'", "era": "고전파", "year": "1762년", "sum": "오페라 개혁을 보여 준 '오르페오와 에우리디체'가 초연되었다.", "people": ["gluck"], "bg": "당시 오페라는 이야기보다 가수의 화려한 기교가 앞서는 경우가 많았다.", "flow": "글루크는 1762년 오페라에서 음악이 이야기와 감정을 돕도록 새롭게 만들었다.", "result": "이 작품은 오페라의 새로운 방향을 제시했다.", "links": [{"src": "위키백과", "t": "크리스토프 빌리발트 글루크", "u": "https://ko.wikipedia.org/wiki/%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%86%A0%ED%94%84_%EB%B9%8C%EB%A6%AC%EB%B0%9C%ED%8A%B8_%EA%B8%80%EB%A3%A8%ED%81%AC"}]}, {"id": "ev8", "title": "모차르트와 클레멘티의 피아노 대결", "era": "고전파", "year": "1781년", "sum": "모차르트와 클레멘티가 빈에서 피아노 연주 실력을 겨루었다.", "people": ["mozart", "clementi"], "bg": "1781년 클레멘티가 빈을 방문했고, 황제 요제프 2세가 두 사람의 연주를 겨루게 했다.", "flow": "두 사람은 번갈아 연주하고 즉흥 연주를 선보였다.", "result": "서로의 연주에 자극을 받았고, 뒤에 피아노 음악이 더욱 발달했다.", "links": [{"src": "위키백과", "t": "무치오 클레멘티", "u": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EC%B9%98%EC%98%A4_%ED%81%B4%EB%A0%88%EB%A9%98%ED%8B%B0"}, {"src": "위키백과", "t": "볼프강 아마데우스 모차르트", "u": "https://ko.wikipedia.org/wiki/%EB%B3%BC%ED%94%84%EA%B0%95_%EC%95%84%EB%A7%88%EB%8D%B0%EC%9A%B0%EC%8A%A4_%EB%AA%A8%EC%B0%A8%EB%A5%B4%ED%8A%B8"}]}, {"id": "ev9", "title": "모차르트 '피가로의 결혼'", "era": "고전파", "year": "1786년", "sum": "오페라 '피가로의 결혼'이 빈에서 초연되었다.", "people": ["mozart"], "bg": "모차르트는 빈에 정착해 오페라와 피아노곡을 활발히 썼다.", "flow": "1786년 신분을 넘어선 사랑과 재치를 그린 오페라 '피가로의 결혼'을 발표했다.", "result": "이 오페라는 오늘날에도 가장 사랑받는 오페라 가운데 하나다.", "links": [{"src": "위키백과", "t": "피가로의 결혼", "u": "https://ko.wikipedia.org/wiki/%ED%94%BC%EA%B0%80%EB%A1%9C%EC%9D%98_%EA%B2%B0%ED%98%BC"}, {"src": "위키백과", "t": "볼프강 아마데우스 모차르트", "u": "https://ko.wikipedia.org/wiki/%EB%B3%BC%ED%94%84%EA%B0%95_%EC%95%84%EB%A7%88%EB%8D%B0%EC%9A%B0%EC%8A%A4_%EB%AA%A8%EC%B0%A8%EB%A5%B4%ED%8A%B8"}]}, {"id": "ev10", "title": "모차르트 '마술피리' 초연", "era": "고전파", "year": "1791년", "sum": "모차르트가 세상을 떠난 해에 오페라 '마술피리'가 초연되었다.", "people": ["mozart"], "bg": "모차르트는 말년에 대중적인 독일어 오페라를 만들었다.", "flow": "1791년 9월 '마술피리'가 초연되었고, 모차르트는 그해 12월 세상을 떠났다.", "result": "'밤의 여왕의 아리아' 등으로 오늘날에도 널리 사랑받는다.", "links": [{"src": "위키백과", "t": "마술피리", "u": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%88%A0%ED%94%BC%EB%A6%AC"}, {"src": "위키백과", "t": "볼프강 아마데우스 모차르트", "u": "https://ko.wikipedia.org/wiki/%EB%B3%BC%ED%94%84%EA%B0%95_%EC%95%84%EB%A7%88%EB%8D%B0%EC%9A%B0%EC%8A%A4_%EB%AA%A8%EC%B0%A8%EB%A5%B4%ED%8A%B8"}]}, {"id": "ev11", "title": "하이든 '천지창조'", "era": "고전파", "year": "1798년", "sum": "하이든이 오라토리오 '천지창조'를 발표했다.", "people": ["haydn", "handel"], "bg": "하이든은 런던에서 헨델의 오라토리오 '메시아'를 듣고 큰 감명을 받았다.", "flow": "하이든은 1798년 천지가 만들어지는 이야기를 담은 오라토리오 '천지창조'를 발표했다.", "result": "'천지창조'는 하이든의 대표작이자 고전파 오라토리오의 걸작이 되었다.", "links": [{"src": "위키백과", "t": "천지창조 (하이든)", "u": "https://ko.wikipedia.org/wiki/%EC%B2%9C%EC%A7%80%EC%B0%BD%EC%A1%B0_%28%ED%95%98%EC%9D%B4%EB%93%A0%29"}, {"src": "위키백과", "t": "요제프 하이든", "u": "https://ko.wikipedia.org/wiki/%EC%9A%94%EC%A0%9C%ED%94%84_%ED%95%98%EC%9D%B4%EB%93%A0"}]}, {"id": "ev12", "title": "베토벤 교향곡 3번 '영웅'", "era": "고전파", "year": "1805년", "sum": "나폴레옹을 생각하며 만든 교향곡 3번이 초연되었다.", "people": ["beethoven"], "bg": "베토벤은 나폴레옹이 자유와 평등을 가져올 영웅이라 생각해 교향곡을 쓰기 시작했다.", "flow": "1804년 나폴레옹이 황제가 되자 베토벤이 크게 실망해 제목의 헌사를 지웠다는 이야기가 전한다. 1805년 초연되었다.", "result": "교향곡 3번은 교향곡이 여전히 큰 이야기를 담을 수 있음을 보여 주며 낭만파의 문을 열었다.", "links": [{"src": "위키백과", "t": "교향곡 3번 (베토벤)", "u": "https://ko.wikipedia.org/wiki/%EA%B5%90%ED%96%A5%EA%B3%A1_3%EB%B2%88_%28%EB%B2%A0%ED%86%A0%EB%B2%A4%29"}, {"src": "위키백과", "t": "루트비히 판 베토벤", "u": "https://ko.wikipedia.org/wiki/%EB%A3%A8%ED%8A%B8%EB%B9%84%ED%9E%88_%ED%8C%90_%EB%B2%A0%ED%86%A0%EB%B2%A4"}]}, {"id": "ev13", "title": "베토벤 교향곡 5번 '운명'", "era": "고전파", "year": "1808년", "sum": "'운명'이라는 별명으로 유명한 교향곡 5번이 초연되었다.", "people": ["beethoven"], "bg": "베토벤은 청력이 점점 나빠지는 가운데에서도 작곡을 계속했다.", "flow": "1808년 12월 빈의 한 음악회에서 교향곡 5번과 6번이 함께 초연되었다.", "result": "'짧은 음 넷'으로 시작하는 첫 부분은 오늘날 가장 유명한 클래식 선율이 되었다.", "links": [{"src": "위키백과", "t": "교향곡 5번 (베토벤)", "u": "https://ko.wikipedia.org/wiki/%EA%B5%90%ED%96%A5%EA%B3%A1_5%EB%B2%88_%28%EB%B2%A0%ED%86%A0%EB%B2%A4%29"}, {"src": "위키백과", "t": "루트비히 판 베토벤", "u": "https://ko.wikipedia.org/wiki/%EB%A3%A8%ED%8A%B8%EB%B9%84%ED%9E%88_%ED%8C%90_%EB%B2%A0%ED%86%A0%EB%B2%A4"}]}, {"id": "ev14", "title": "베토벤 교향곡 9번 '합창' 초연", "era": "고전파", "year": "1824년", "sum": "합창 '환희의 송가'가 들어간 교향곡 9번이 초연되었다.", "people": ["beethoven"], "bg": "베토벤은 이미 거의 들을 수 없는 상태에서 교향곡 9번을 완성했다.", "flow": "1824년 5월 빈에서 초연되었고, 마지막에 베토벤이 연단에 등을 돌린 채 서 있어 지휘자에게 돌려 세워졌다는 이야기가 전한다.", "result": "교향곡에 사람의 노래를 넣은 이 작품은 오늘날 가장 위대한 음악으로 꼽힌다.", "links": [{"src": "위키백과", "t": "교향곡 9번 (베토벤)", "u": "https://ko.wikipedia.org/wiki/%EA%B5%90%ED%96%A5%EA%B3%A1_9%EB%B2%88_%28%EB%B2%A0%ED%86%A0%EB%B2%A4%29"}, {"src": "위키백과", "t": "환희의 송가", "u": "https://ko.wikipedia.org/wiki/%ED%99%98%ED%9D%AC%EC%9D%98_%EC%86%A1%EA%B0%80"}]}, {"id": "ev15", "title": "멘델스존의 바흐 '마태수난곡' 부활 연주", "era": "낭만파", "year": "1829년", "sum": "멘델스존이 100년 동안 잊혀 있던 바흐의 '마태수난곡'을 다시 연주했다.", "people": ["mendelssohn", "bach"], "bg": "바흐의 음악은 세상을 떠난 뒤 오랫동안 널리 연주되지 않았다.", "flow": "1829년 베를린에서 멘델스존이 '마태수난곡'을 지휘해 큰 감동을 불러일으켰다.", "result": "이 연주를 계기로 바흐의 음악이 다시 세상에 널리 알려졌다.", "links": [{"src": "위키백과", "t": "마태 수난곡", "u": "https://ko.wikipedia.org/wiki/%EB%A7%88%ED%83%9C_%EC%88%98%EB%82%9C%EA%B3%A1"}, {"src": "위키백과", "t": "펠릭스 멘델스존", "u": "https://ko.wikipedia.org/wiki/%ED%8E%A0%EB%A6%AD%EC%8A%A4_%EB%A9%98%EB%8D%B8%EC%8A%A4%EC%A1%B4"}]}, {"id": "ev16", "title": "베를리오즈 '환상 교향곡'", "era": "낭만파", "year": "1830년", "sum": "이야기가 있는 표제 음악 '환상 교향곡'이 초연되었다.", "people": ["berlioz"], "bg": "베를리오즈는 사랑과 실망을 음악으로 표현하고 싶어 했다.", "flow": "1830년 사랑하는 예술가의 꿈과 환상을 그린 '환상 교향곡'을 발표했다.", "result": "이 곡은 표제 음악의 대표작이 되었다.", "links": [{"src": "위키백과", "t": "환상교향곡", "u": "https://ko.wikipedia.org/wiki/%ED%99%98%EC%83%81%EA%B5%90%ED%96%A5%EA%B3%A1"}, {"src": "위키백과", "t": "엑토르 베를리오즈", "u": "https://ko.wikipedia.org/wiki/%EC%97%91%ED%86%A0%EB%A5%B4_%EB%B2%A0%EB%A5%BC%EB%A6%AC%EC%98%A4%EC%A6%88"}]}, {"id": "ev17", "title": "슈만이 쇼팽을 '천재'로 소개", "era": "낭만파", "year": "1831년", "sum": "슈만이 음악 잡지에 쇼팽을 소개하는 글을 실었다.", "people": ["schumann", "chopin"], "bg": "쇼팽은 1830년 폴란드를 떠나 파리로 가고 있었고, 슈만은 음악 평론을 쓰고 있었다.", "flow": "슈만은 1831년 쇼팽의 피아노곡을 소개하며 '모자를 벗으시오, 신사 여러분, 천재가 오셨소'라고 썼다.", "result": "쇼팽은 유럽의 음악인들에게 널리 알려지게 되었다.", "links": [{"src": "위키백과", "t": "프레데리크 쇼팽", "u": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%A0%88%EB%8D%B0%EB%A6%AC%ED%81%AC_%EC%87%BC%ED%8C%BD"}, {"src": "위키백과", "t": "로베르트 슈만", "u": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%B2%A0%EB%A5%B4%ED%8A%B8_%EC%8A%88%EB%A7%8C"}]}, {"id": "ev18", "title": "리스트 '파가니니 연습곡'", "era": "낭만파", "year": "1838년", "sum": "리스트가 파가니니의 바이올린 기교를 피아노로 옮긴 연습곡을 발표했다.", "people": ["liszt", "paganini"], "bg": "리스트는 1832년 파가니니의 연주를 듣고 큰 충격을 받았다.", "flow": "리스트는 파가니니의 카프리스 주제를 바탕으로 피아노 연습곡을 썼고, 1838년에 출판했다.", "result": "피아노 연주의 기술을 크게 넓혔다.", "links": [{"src": "위키백과", "t": "프란츠 리스트", "u": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%9E%80%EC%B8%A0_%EB%A6%AC%EC%8A%A4%ED%8A%B8"}, {"src": "위키백과", "t": "니콜로 파가니니", "u": "https://ko.wikipedia.org/wiki/%EB%8B%88%EC%BD%9C%EB%A1%9C_%ED%8C%8C%EA%B0%80%EB%8B%88%EB%8B%88"}]}, {"id": "ev19", "title": "슈만이 브람스를 소개", "era": "낭만파", "year": "1853년", "sum": "슈만이 20살의 브람스를 음악계에 '새로운 천재'로 소개했다.", "people": ["schumann", "brahms", "clara"], "bg": "브람스는 1853년 슈만 부부를 찾아가 자신의 음악을 들려주었다.", "flow": "슈만은 음악 잡지에 브람스를 '새로운 천재'로 극찬하는 글을 실었다.", "result": "이를 계기로 브람스의 이름이 유럽 음악계에 알려졌다.", "links": [{"src": "위키백과", "t": "요하네스 브람스", "u": "https://ko.wikipedia.org/wiki/%EC%9A%94%ED%95%98%EB%84%A4%EC%8A%A4_%EB%B8%8C%EB%9E%8C%EC%8A%A4"}, {"src": "위키백과", "t": "로베르트 슈만", "u": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%B2%A0%EB%A5%B4%ED%8A%B8_%EC%8A%88%EB%A7%8C"}]}, {"id": "ev20", "title": "베르디 '라 트라비아타' 초연", "era": "낭만파", "year": "1853년", "sum": "베르디의 오페라 '라 트라비아타'가 베네치아에서 초연되었다.", "people": ["verdi"], "bg": "베르디는 '리골레토'(1851)로 이름을 떨친 뒤 새 오페라를 준비했다.", "flow": "1853년 사랑과 이별의 이야기를 그린 '라 트라비아타'가 초연되었다.", "result": "처음에는 평이 엇갈렸지만, 오늘날에는 가장 사랑받는 오페라가 되었다.", "links": [{"src": "위키백과", "t": "라 트라비아타", "u": "https://ko.wikipedia.org/wiki/%EB%9D%BC_%ED%8A%B8%EB%9D%BC%EB%B9%84%EC%95%84%ED%83%80"}, {"src": "위키백과", "t": "주세페 베르디", "u": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EC%84%B8%ED%8E%98_%EB%B2%A0%EB%A5%B4%EB%94%94"}]}, {"id": "ev21", "title": "바그너 '트리스탄과 이졸데'", "era": "낭만파", "year": "1865년", "sum": "음악극의 새로운 길을 보여 준 '트리스탄과 이졸데'가 초연되었다.", "people": ["wagner"], "bg": "바그너는 오페라에서 음악과 이야기를 하나로 묶는 음악극을 만들려 했다.", "flow": "1865년 뮌헨에서 '트리스탄과 이졸데'가 초연되었다.", "result": "이 작품의 새로운 화성은 뒤에 드뷔시 등 20세기 음악에 큰 영향을 주었다.", "links": [{"src": "위키백과", "t": "트리스탄과 이졸데", "u": "https://ko.wikipedia.org/wiki/%ED%8A%B8%EB%A6%AC%EC%8A%A4%ED%83%84%EA%B3%BC_%EC%9D%B4%EC%A1%B8%EB%8D%B0"}, {"src": "위키백과", "t": "리하르트 바그너", "u": "https://ko.wikipedia.org/wiki/%EB%A6%AC%ED%95%98%EB%A5%B4%ED%8A%B8_%EB%B0%94%EA%B7%B8%EB%84%88"}]}, {"id": "ev22", "title": "요한 슈트라우스 2세 '푸른 도나우'", "era": "낭만파", "year": "1867년", "sum": "'푸른 도나우'가 발표되어 왈츠의 대표곡이 되었다.", "people": ["strauss2", "brahms"], "bg": "슈트라우스 2세는 빈의 왈츠를 이끄는 작곡가였다.", "flow": "1867년 도나우강을 노래한 왈츠 '푸른 도나우'를 발표했다.", "result": "티롤 지방의 민요에서 온 선율이 널리 알려져 오늘날에도 빈 신년 음악회에서 연주된다.", "links": [{"src": "위키백과", "t": "아름답고 푸른 도나우", "u": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%A6%84%EB%8B%B5%EA%B3%A0_%ED%91%B8%EB%A5%B8_%EB%8F%84%EB%82%98%EC%9A%B0"}, {"src": "위키백과", "t": "요한 슈트라우스 2세", "u": "https://ko.wikipedia.org/wiki/%EC%9A%94%ED%95%9C_%EC%8A%88%ED%8A%B8%EB%9D%BC%EC%9A%B0%EC%8A%A4_2%EC%84%B8"}]}, {"id": "ev23", "title": "무소르그스키 '전람회의 그림'", "era": "국민악파", "year": "1874년", "sum": "화가 하르트만의 그림을 보고 만든 피아노곡 '전람회의 그림'이 완성되었다.", "people": ["mussorgsky"], "bg": "무소르그스키의 친구 화가 하르트만이 1873년 세상을 떠났다.", "flow": "무소르그스키는 친구의 그림 전시회를 보고 1874년 피아노 모음곡 '전람회의 그림'을 썼다.", "result": "이 곡은 뒤에 라벨의 오케스트라 편곡으로도 널리 사랑받았다.", "links": [{"src": "위키백과", "t": "전람회의 그림", "u": "https://ko.wikipedia.org/wiki/%EC%A0%84%EB%9E%8C%ED%9A%8C%EC%9D%98_%EA%B7%B8%EB%A6%BC"}, {"src": "위키백과", "t": "모데스트 무소륵스키", "u": "https://ko.wikipedia.org/wiki/%EB%AA%A8%EB%8D%B0%EC%8A%A4%ED%8A%B8_%EB%AC%B4%EC%86%8C%EB%A5%B5%EC%8A%A4%ED%82%A4"}]}, {"id": "ev24", "title": "바그너 '니벨룽의 반지' 전곡 초연", "era": "낭만파", "year": "1876년", "sum": "26년에 걸쳐 만든 음악극 '니벨룽의 반지'가 전곡 초연되었다.", "people": ["wagner"], "bg": "바그너는 게르만 신화를 바탕으로 거대한 음악극을 구상했다.", "flow": "바그너는 바이로이트에 전용 극장을 세우고 1876년 '니벨룽의 반지'를 전곡 초연했다.", "result": "이 작품은 음악극의 정점으로 평가받는다.", "links": [{"src": "위키백과", "t": "니벨룽의 반지", "u": "https://ko.wikipedia.org/wiki/%EB%8B%88%EB%B2%A8%EB%A3%BD%EC%9D%98_%EB%B0%98%EC%A7%80"}, {"src": "위키백과", "t": "리하르트 바그너", "u": "https://ko.wikipedia.org/wiki/%EB%A6%AC%ED%95%98%EB%A5%B4%ED%8A%B8_%EB%B0%94%EA%B7%B8%EB%84%88"}]}, {"id": "ev25", "title": "차이콥스키 '백조의 호수'", "era": "국민악파", "year": "1877년", "sum": "발레 '백조의 호수'가 볼쇼이 극장에서 초연되었다.", "people": ["tchaikovsky"], "bg": "19세기 발레 음악은 주로 따로 만들어진 곡을 짜맞추는 방식이었다.", "flow": "차이콥스키는 1877년 이야기에 맞춰 교향곡 같은 발레 음악 '백조의 호수'를 썼다.", "result": "처음에는 평이 좋지 않았지만, 뒤에 가장 유명한 발레가 되었다.", "links": [{"src": "위키백과", "t": "백조의 호수", "u": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%A1%B0%EC%9D%98_%ED%98%B8%EC%88%98"}, {"src": "위키백과", "t": "표트르 차이콥스키", "u": "https://ko.wikipedia.org/wiki/%ED%91%9C%ED%8A%B8%EB%A5%B4_%EC%B0%A8%EC%9D%B4%EC%BD%A5%EC%8A%A4%ED%82%A4"}]}, {"id": "ev26", "title": "말러 교향곡 1번 초연", "era": "낭만파", "year": "1889년", "sum": "말러의 교향곡 1번이 부다페스트에서 초연되었다.", "people": ["mahler"], "bg": "말러는 지휘자로 활동하며 교향곡을 쓰고 있었다.", "flow": "1889년 부다페스트에서 교향곡 1번을 초연했다.", "result": "말러는 이어 교향곡 9곡과 '대지의 노래'를 남겼다.", "links": [{"src": "위키백과", "t": "교향곡 1번 (말러)", "u": "https://ko.wikipedia.org/wiki/%EA%B5%90%ED%96%A5%EA%B3%A1_1%EB%B2%88_%28%EB%A7%90%EB%9F%AC%29"}, {"src": "위키백과", "t": "구스타프 말러", "u": "https://ko.wikipedia.org/wiki/%EA%B5%AC%EC%8A%A4%ED%83%80%ED%94%84_%EB%A7%90%EB%9F%AC"}]}, {"id": "ev27", "title": "드보르자크 교향곡 9번 '신세계로부터'", "era": "국민악파", "year": "1893년", "sum": "미국에서 쓴 교향곡 9번 '신세계로부터'가 뉴욕에서 초연되었다.", "people": ["dvorak"], "bg": "드보르자크는 1892년 미국 음악원의 원장으로 초빙되어 뉴욕에 머물렀다.", "flow": "드보르자크는 미국 원주민과 흑인 음악, 체코 민요에서 영감을 얻어 1893년 교향곡 9번을 썼다.", "result": "이 교향곡은 전 세계에서 가장 사랑받는 교향곡 중 하나가 되었다.", "links": [{"src": "위키백과", "t": "교향곡 9번 (드보르자크)", "u": "https://ko.wikipedia.org/wiki/%EA%B5%90%ED%96%A5%EA%B3%A1_9%EB%B2%88_%28%EB%93%9C%EB%B3%B4%EB%A5%B4%EC%9E%90%ED%81%AC%29"}, {"src": "위키백과", "t": "안토닌 드보르자크", "u": "https://ko.wikipedia.org/wiki/%EC%95%88%ED%86%A0%EB%8B%8C_%EB%93%9C%EB%B3%B4%EB%A5%B4%EC%9E%90%ED%81%AC"}]}, {"id": "ev28", "title": "드뷔시 '목신의 오후 전주곡'", "era": "20세기", "year": "1894년", "sum": "인상주의 음악의 출발점인 '목신의 오후 전주곡'이 초연되었다.", "people": ["debussy", "satie"], "bg": "드뷔시는 말라르메의 시에서 영감을 받고, 사티의 새로운 음악에서 자극을 받았다.", "flow": "1894년 파리에서 '목신의 오후 전주곡'이 초연되었다.", "result": "이 곡은 음악의 새로운 색깔을 보여 주며 인상주의의 출발점이 되었다.", "links": [{"src": "위키백과", "t": "목신의 오후에의 전주곡", "u": "https://ko.wikipedia.org/wiki/%EB%AA%A9%EC%8B%A0%EC%9D%98_%EC%98%A4%ED%9B%84%EC%97%90%EC%9D%98_%EC%A0%84%EC%A3%BC%EA%B3%A1"}, {"src": "위키백과", "t": "클로드 드뷔시", "u": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%A1%9C%EB%93%9C_%EB%93%9C%EB%B7%94%EC%8B%9C"}]}, {"id": "ev29", "title": "푸치니 '라 보엠' 초연", "era": "낭만파", "year": "1896년", "sum": "오페라 '라 보엠'이 토리노에서 초연되었다.", "people": ["puccini"], "bg": "푸치니는 '마농 레스코'(1893)로 이름을 얻고 새 오페라를 준비했다.", "flow": "1896년 파리의 가난한 예술가들의 사랑 이야기를 그린 '라 보엠'이 초연되었다.", "result": "'라 보엠'은 오늘날 가장 사랑받는 오페라 가운데 하나다.", "links": [{"src": "위키백과", "t": "라 보엠", "u": "https://ko.wikipedia.org/wiki/%EB%9D%BC_%EB%B3%B4%EC%97%A0"}, {"src": "위키백과", "t": "자코모 푸치니", "u": "https://ko.wikipedia.org/wiki/%EC%9E%90%EC%BD%94%EB%AA%A8_%ED%91%B8%EC%B9%98%EB%8B%88"}]}, {"id": "ev30", "title": "스트라빈스키 '봄의 제전' 초연", "era": "20세기", "year": "1913년", "sum": "파리에서 '봄의 제전'이 초연되어 큰 논란을 일으켰다.", "people": ["stravinsky", "rimsky"], "bg": "스트라빈스키는 림스키코르사코프에게 배운 뒤 디아길레프의 발레단과 함께 새로운 발레를 만들었다.", "flow": "1913년 파리에서 거친 리듬과 불협화음의 '봄의 제전'이 초연되자 관객들이 소란을 피웠다.", "result": "오늘날 '봄의 제전'은 20세기 음악을 바꾼 작품으로 평가받는다.", "links": [{"src": "위키백과", "t": "봄의 제전", "u": "https://ko.wikipedia.org/wiki/%EB%B4%84%EC%9D%98_%EC%A0%9C%EC%A0%84"}, {"src": "위키백과", "t": "이고르 스트라빈스키", "u": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EA%B3%A0%EB%A5%B4_%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B9%88%EC%8A%A4%ED%82%A4"}]}, {"id": "ev31", "title": "거슈윈 '랩소디 인 블루'", "era": "20세기", "year": "1924년", "sum": "재즈와 클래식을 합친 '랩소디 인 블루'가 초연되었다.", "people": ["gershwin"], "bg": "1920년대 미국에서는 재즈가 큰 인기를 얻고 있었다.", "flow": "거슈윈은 1924년 뉴욕에서 피아노와 오케스트라를 위한 '랩소디 인 블루'를 발표했다.", "result": "이 곡은 재즈를 클래식 음악회장에 들여온 대표작이 되었다.", "links": [{"src": "위키백과", "t": "랩소디 인 블루", "u": "https://ko.wikipedia.org/wiki/%EB%9E%A9%EC%86%8C%EB%94%94_%EC%9D%B8_%EB%B8%94%EB%A3%A8"}, {"src": "위키백과", "t": "조지 거슈윈", "u": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%A7%80_%EA%B1%B0%EC%8A%88%EC%9C%88"}]}, {"id": "ev32", "title": "라벨 '볼레로'", "era": "20세기", "year": "1928년", "sum": "같은 선율이 점점 커지는 '볼레로'가 초연되었다.", "people": ["ravel"], "bg": "라벨은 스페인풍 음악을 즐겨 쓴 프랑스 작곡가였다.", "flow": "1928년 파리에서 선율과 리듬을 반복하며 점점 커지는 '볼레로'를 발표했다.", "result": "'볼레로'는 오늘날 가장 유명한 관현악곡 중 하나가 되었다.", "links": [{"src": "위키백과", "t": "볼레로 (라벨)", "u": "https://ko.wikipedia.org/wiki/%EB%B3%BC%EB%A0%88%EB%A1%9C_%28%EB%9D%BC%EB%B2%A8%29"}, {"src": "위키백과", "t": "모리스 라벨", "u": "https://ko.wikipedia.org/wiki/%EB%AA%A8%EB%A6%AC%EC%8A%A4_%EB%9D%BC%EB%B2%A8"}]}, {"id": "ev33", "title": "쇼스타코비치 교향곡 5번", "era": "20세기", "year": "1937년", "sum": "쇼스타코비치의 교향곡 5번이 레닌그라드에서 초연되었다.", "people": ["shostakovich"], "bg": "쇼스타코비치는 1936년 발표한 오페라가 비판을 받고 어려운 시기를 보내고 있었다.", "flow": "1937년 교향곡 5번을 발표해 다시 신뢰를 얻었다.", "result": "이 교향곡은 20세기 교향곡의 대표작이 되었다.", "links": [{"src": "위키백과", "t": "교향곡 5번 (쇼스타코비치)", "u": "https://ko.wikipedia.org/wiki/%EA%B5%90%ED%96%A5%EA%B3%A1_5%EB%B2%88_%28%EC%87%BC%EC%8A%A4%ED%83%80%EC%BD%94%EB%B9%84%EC%B9%98%29"}, {"src": "위키백과", "t": "드미트리 쇼스타코비치", "u": "https://ko.wikipedia.org/wiki/%EB%93%9C%EB%AF%B8%ED%8A%B8%EB%A6%AC_%EC%87%BC%EC%8A%A4%ED%83%80%EC%BD%94%EB%B9%84%EC%B9%98"}]}, {"id": "ev34", "title": "프로코피예프 '피터와 늑대'", "era": "20세기", "year": "1936년", "sum": "어린이를 위해 만든 음악 동화 '피터와 늑대'가 발표되었다.", "people": ["prokofiev"], "bg": "프로코피예프는 아이들이 악기 소리를 익히도록 음악 동화를 만들기로 했다.", "flow": "1936년 악기마다 등장인물을 맡긴 '피터와 늑대'를 발표했다.", "result": "'피터와 늑대'는 오늘날 전 세계 어린이들에게 사랑받는다.", "links": [{"src": "위키백과", "t": "피터와 늑대", "u": "https://ko.wikipedia.org/wiki/%ED%94%BC%ED%84%B0%EC%99%80_%EB%8A%91%EB%8C%80"}, {"src": "위키백과", "t": "세르게이 프로코피예프", "u": "https://ko.wikipedia.org/wiki/%EC%84%B8%EB%A5%B4%EA%B2%8C%EC%9D%B4_%ED%94%84%EB%A1%9C%EC%BD%94%ED%94%BC%EC%98%88%ED%94%84"}]}];
+// ══════════════════════════════════════════════════════════════
+//  인덱스
+// ══════════════════════════════════════════════════════════════
+const byId = {};
+const children = {};
+P.forEach(p => { byId[p.id] = p; children[p.id] = []; });
+P.forEach(p => (p.parents || []).forEach(pid => { if (children[pid]) children[pid].push(p.id); }));
+const colByKey = {};
+COLS.forEach(c => colByKey[c.key] = c);
+const labelOf = id => { const p = byId[id]; return p ? p.ko + (p.sub ? ' (' + p.sub + ')' : '') : id; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function norm(s){
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s·\-_.,()\/·「」『』]/g, '');
+}
+P.forEach(p => {
+  const era = colByKey[p.col] ? colByKey[p.col].title : '';
+  p._keys = [p.ko, p.sub || '', p.hanja || '', era, p.role || ''].concat(p.tags || []).map(norm).filter(Boolean);
+});
+
+// ══════════════════════════════════════════════════════════════
+//  관계(엣지)
+// ══════════════════════════════════════════════════════════════
+const EDGES = [];
+P.forEach(c => (c.parents || []).forEach(pid => {
+  if (!byId[pid]) return;
+  EDGES.push({ a: pid, b: c.id, kind: 'family', sub: 'parent', cat: 'family', label: '부모·자녀' });
+}));
+const seenSpouse = new Set();
+P.forEach(p => (p.consorts || []).forEach(oid => {
+  if (!byId[oid]) return;
+  const k = [p.id, oid].sort().join('|');
+  if (seenSpouse.has(k)) return;
+  seenSpouse.add(k);
+  EDGES.push({ a: p.id, b: oid, kind: 'family', sub: 'spouse', cat: 'family', label: '배우자' });
+}));
+STORY.forEach(s => {
+  if (!byId[s.a] || !byId[s.b]) return;
+  EDGES.push({ a: s.a, b: s.b, kind: 'story', cat: s.cat || 'politics', label: s.label, desc: s.desc, ev: s.ev || null });
+});
+const DEGREE = {};
+EDGES.forEach(e => { DEGREE[e.a] = (DEGREE[e.a] || 0) + 1; DEGREE[e.b] = (DEGREE[e.b] || 0) + 1; });
+
+function edgesBetween(a, b){
+  return EDGES.filter(e => (e.a === a && e.b === b) || (e.a === b && e.b === a));
+}
+function activeEdges(){
+  return graph.cat === 'all' ? EDGES : EDGES.filter(e => e.cat === graph.cat);
+}
+function incidentByOther(id, list){
+  const src = list || activeEdges();
+  const map = new Map();
+  src.forEach((e, idx) => {
+    if (e.a !== id && e.b !== id) return;
+    const other = e.a === id ? e.b : e.a;
+    if (!byId[other]) return;
+    let o = map.get(other);
+    if (!o) { o = { id: other, fam: false, story: false, cats: [], labels: [], descs: [], edges: [] }; map.set(other, o); }
+    o.edges.push(e);
+    if (!o.cats.includes(e.cat)) o.cats.push(e.cat);
+    if (e.kind === 'story') {
+      o.story = true;
+      if (!o.labels.includes(e.label)) o.labels.push(e.label);
+      if (e.desc && !o.descs.includes(e.desc)) o.descs.push(e.desc);
+    } else {
+      o.fam = true;
+      const l = e.sub === 'spouse' ? '배우자' : '부모·자녀';
+      if (!o.labels.includes(l)) o.labels.push(l);
+    }
+  });
+  return Array.from(map.values());
+}
+function edgeTag(e, me){
+  if (e.kind === 'story') return e.label;
+  if (e.sub === 'spouse') return '배우자';
+  return e.a === me ? '자녀' : '부모';
+}
+function edgeDesc(e, me){
+  if (e.kind === 'story') return e.desc;
+  const other = e.a === me ? e.b : e.a;
+  if (e.sub === 'spouse') return labelOf(me) + '와 ' + labelOf(other) + '는 배우자';
+  if (e.a === me) return labelOf(other) + '의 부모';
+  return labelOf(other) + '의 자녀';
+}
+function catColor(cat){
+  return {"family": "#9db5e1", "mentor": "#b896ff", "influence": "#8ed18a", "rival": "#e07a6a", "friend": "#e8c778"}[cat] || '#8ea8d8';
+}
+function catLabel(cat){
+  const f = REL_CATS.find(c => c.key === cat);
+  return f ? f.label : '';
+}
+
+// ══════════════════════════════════════════════════════════════
+//  DOM 유틸
+// ══════════════════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+function El(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function chipHtml(id){
+  const p = byId[id]; if (!p) return '';
+  const t = TYPES[p.type];
+  return `<button type="button" class="chip" data-pid="${p.id}"><span class="dot" style="background:${t.color}"></span>${esc(p.ko)}${p.sub ? `<span class="csub"> ${esc(p.sub)}</span>` : ''}</button>`;
+}
+function evChipHtml(id){
+  const ev = EVENTS.find(x => x.id === id); if (!ev) return '';
+  return `<button type="button" class="chip evChip" data-ev="${ev.id}"><span class="eraDot">📜</span>${esc(ev.title)}</button>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  상태
+// ══════════════════════════════════════════════════════════════
+const state = { tab: 'board', sheet: null, stack: [], open: false, era: 'all' };
+
+// ══════════════════════════════════════════════════════════════
+//  인물 탭 (시대별 열)
+// ══════════════════════════════════════════════════════════════
+const colEls = {};
+function buildBoard(){
+  const board = $('board');
+  board.innerHTML = '';
+  COLS.forEach(def => {
+    const list = P.filter(p => p.col === def.key);
+    const col = El('section', 'col');
+    col.dataset.col = def.key;
+    col.style.setProperty('--cc', def.color);
+    const head = El('div', 'colHead');
+    head.appendChild(El('span', 'colIcon', def.icon));
+    const tw = El('div', 'colTw');
+    tw.appendChild(El('div', 'colTitle', def.title));
+    tw.appendChild(El('div', 'colSub', def.sub + ' · ' + def.period));
+    head.appendChild(tw);
+    head.appendChild(El('span', 'colCount', list.length + '명'));
+    const fold = El('button', 'foldBtn', '접기 ▾');
+    fold.type = 'button';
+    fold.setAttribute('aria-label', def.title + ' 열 접기/펼치기');
+    fold.addEventListener('click', () => {
+      const c = col.classList.toggle('collapsed');
+      fold.textContent = c ? '펼치기 ▸' : '접기 ▾';
+    });
+    head.appendChild(fold);
+    col.appendChild(head);
+
+    const body = El('div', 'colBody');
+    list.forEach((p, i) => body.appendChild(makeCard(p, i)));
+    col.appendChild(body);
+    board.appendChild(col);
+    colEls[def.key] = { col, fold };
+  });
+  applyEraFilter();
+}
+function makeCard(p, idx){
+  const t = TYPES[p.type];
+  const card = El('div', 'card');
+  card.dataset.id = p.id;
+  card.dataset.type = p.type;
+  card.style.setProperty('--tc', t.color);
+  card.style.setProperty('--i', Math.min(idx * 8, 360));
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', p.ko + ' 상세 보기');
+
+  const em = El('div', 'em', p.sym);
+  em.setAttribute('aria-hidden', 'true');
+  card.appendChild(em);
+
+  const body = El('div', 'cbody');
+  const nm = El('div', 'nm');
+  nm.appendChild(El('span', 'nmk', p.ko));
+  if (p.sub) nm.appendChild(El('span', 'subn', p.sub));
+  const badge = El('span', 'badge', t.label);
+  nm.appendChild(badge);
+  body.appendChild(nm);
+  const life = El('div', 'life', p.life);
+  body.appendChild(life);
+  body.appendChild(El('div', 'sym', '상징 · ' + p.symName));
+  body.appendChild(El('div', 'dom', p.role));
+
+  const kids = children[p.id] || [];
+  if (kids.length){
+    const kb = El('button', 'kidsBtn', '자녀 ' + kids.length + ' ▾');
+    kb.type = 'button';
+    kb.setAttribute('aria-expanded', 'false');
+    kb.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const open = card.classList.toggle('open');
+      kb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      kb.textContent = '자녀 ' + kids.length + (open ? ' ▴' : ' ▾');
+    });
+    body.appendChild(kb);
+  }
+  card.appendChild(body);
+
+  if (kids.length){
+    const kd = El('div', 'kids');
+    kids.forEach(id => {
+      const pp = byId[id];
+      const c = El('button', 'chip kid');
+      c.type = 'button';
+      c.dataset.pid = id;
+      const dot = El('span', 'dot');
+      dot.style.background = TYPES[pp.type].color;
+      c.appendChild(dot);
+      c.appendChild(document.createTextNode(pp.ko));
+      c.addEventListener('click', ev => { ev.stopPropagation(); openPerson(id); });
+      kd.appendChild(c);
+    });
+    card.appendChild(kd);
+  }
+
+  card.addEventListener('click', () => openPerson(p.id));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPerson(p.id); }
+  });
+  return card;
+}
+function buildEraBar(){
+  const bar = $('eraBar');
+  bar.innerHTML = '';
+  const items = [{ key:'all', label:'전체 시대' }].concat(COLS.map(c => ({ key:c.key, label:c.title })));
+  items.forEach(it => {
+    const b = El('button', 'eraBtn' + (state.era === it.key ? ' on' : ''), it.label);
+    b.type = 'button';
+    b.dataset.era = it.key;
+    b.addEventListener('click', () => { state.era = it.key; buildEraBar(); applyEraFilter(); });
+    bar.appendChild(b);
+  });
+}
+function applyEraFilter(){
+  const board = $('board');
+  const solo = state.era !== 'all';
+  board.classList.toggle('solo', solo);
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.hidden = solo && state.era !== def.key;
+  });
+}
+function setAllCols(collapsed){
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.classList.toggle('collapsed', collapsed);
+    o.fold.textContent = collapsed ? '펼치기 ▸' : '접기 ▾';
+  });
+}
+function highlightCard(id){
+  const card = document.querySelector('.card[data-id="' + id + '"]');
+  if (!card) return;
+  if (state.tab === 'board' && !state.open){
+    try { card.scrollIntoView({ behavior:'smooth', block:'center', inline:'center' }); } catch(e) { card.scrollIntoView(); }
+  }
+  card.classList.remove('flash');
+  void card.offsetWidth;
+  card.classList.add('flash');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  상세 시트
+// ══════════════════════════════════════════════════════════════
+const overlayEl = $('overlay');
+const sheetEl = $('sheet');
+
+function openSheet(){
+  overlayEl.hidden = false;
+  sheetEl.hidden = false;
+  state.open = true;
+  document.body.classList.add('noScroll');
+  requestAnimationFrame(() => { overlayEl.classList.add('show'); sheetEl.classList.add('show'); });
+}
+function closeSheet(){
+  overlayEl.classList.remove('show');
+  sheetEl.classList.remove('show');
+  state.open = false;
+  state.sheet = null;
+  state.stack = [];
+  document.body.classList.remove('noScroll');
+  setTimeout(() => { if (!state.open){ overlayEl.hidden = true; sheetEl.hidden = true; } }, 230);
+}
+function pushState(){
+  if (state.open && state.sheet) state.stack.push(state.sheet);
+}
+function openPerson(id){
+  if (!byId[id]) return;
+  if (state.era !== 'all' && byId[id].col !== state.era){
+    state.era = 'all'; buildEraBar(); applyEraFilter();
+  }
+  if (state.open) pushState();
+  state.sheet = { type:'person', id };
+  renderPerson();
+  openSheet();
+  highlightCard(id);
+}
+function openEvent(id){
+  if (!EVENTS.find(e => e.id === id)) return;
+  if (state.open) pushState();
+  state.sheet = { type:'event', id };
+  renderEvent();
+  openSheet();
+}
+function goBack(){
+  const st = state.stack.pop();
+  if (!st) return;
+  state.sheet = st;
+  if (st.type === 'person') renderPerson(); else renderEvent();
+}
+function backBtnHtml(){
+  if (!state.stack.length) return '';
+  return '<button type="button" class="backBtn" data-back aria-label="뒤로">←</button>';
+}
+function sectionTitle(t){ return `<div class="secTitle">${t}</div>`; }
+function familyRow(label, ids, emptyText){
+  if (!ids || !ids.length){
+    return emptyText ? `<div class="famRow"><span class="famLabel">${label}</span><span class="empty">${emptyText}</span></div>` : '';
+  }
+  return `<div class="famRow"><span class="famLabel">${label}</span><div class="chips">${ids.map(chipHtml).join('')}</div></div>`;
+}
+function storyCardHtml(e, me){
+  const other = e.a === me ? e.b : e.a;
+  const evBtn = e.ev ? `<button type="button" class="lnk" data-ev="${e.ev}">사건 보기 ▸</button>` : '';
+  return `<div class="relCard"><div class="relTop"><span class="tag story">${esc(e.label)}</span>${chipHtml(other)}${evBtn}</div><p class="desc">${esc(e.desc)}</p></div>`;
+}
+
+function renderPerson(){
+  const p = byId[state.sheet.id];
+  const t = TYPES[p.type];
+  const col = colByKey[p.col];
+  const parents = p.parents || [];
+  const spouses = p.consorts || [];
+  const kids = children[p.id] || [];
+  const storyRels = EDGES.filter(e => e.kind === 'story' && (e.a === p.id || e.b === p.id));
+  const evs = EVENTS.filter(ev => ev.people.includes(p.id));
+  const subLine = [p.sub, col ? col.title : ''].filter(Boolean).join(' · ');
+
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:${t.color}">${p.sym}</div>`;
+  html += `<div class="sheetTitleWrap"><h2 class="sheetName">${esc(p.ko)}${p.hanja ? ` <small>${esc(p.hanja)}</small>` : ''}</h2>`;
+  html += `<div class="sheetSub">${esc(subLine || p.role)}</div>`;
+  html += `<div class="sheetBadges"><span class="badge" style="--tc:${t.color}">${t.label}</span></div></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+
+  html += `<div class="sheetTop"><span class="fact">🕰 <b>활동 시기</b> ${esc(p.life)}</span><span class="fact">🏛 <b>시대</b> ${esc(col ? col.title : '')}</span><span class="fact">${p.sym} <b>상징</b> ${esc(p.symName)}</span></div>`;
+  html += `<p class="blurb">${esc(p.blurb)}</p>`;
+  html += `<div class="sheetTop"><span class="fact">✦ <b>역할</b> ${esc(p.role)}</span></div>`;
+
+  if (parents.length || spouses.length || kids.length){
+    html += sectionTitle('가족');
+    if (parents.length) html += familyRow('부모', parents, '');
+    html += familyRow('배우자', spouses, '');
+    html += familyRow('자녀', kids, '');
+  }
+
+  if (storyRels.length){
+    html += sectionTitle('엮인 관계 · 사건');
+    html += storyRels.map(e => storyCardHtml(e, p.id)).join('');
+  }
+  if (evs.length){
+    html += sectionTitle('관련 사건');
+    html += `<div class="chips">${evs.map(ev => evChipHtml(ev.id)).join('')}</div>`;
+  }
+  if (p.note){
+    html += sectionTitle('더 알아보기');
+    html += `<p class="note">${esc(p.note)}</p>`;
+  }
+
+  html += `<div class="sheetActions"><button type="button" class="btn gold" data-center="${p.id}">🕸 관계 지도에서 보기</button></div>`;
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+function evLinksHtml(links){
+  if (!links || !links.length) return '';
+  let h = '<div class="evLinks">';
+  links.forEach(l => {
+    const icon = l.src === '위키백과' ? '🌐' : '📚';
+    h += `<a class="extLink" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer"><span class="extIcon" aria-hidden="true">${icon}</span><span class="extTxt"><span class="extSrc">${esc(l.src)}</span><span class="extName">${esc(l.t)}</span></span><span class="extArrow" aria-hidden="true">↗</span></a>`;
+  });
+  h += '</div><p class="evSrcNote">외부 사전·백과 문서로 새 창에서 열립니다.</p>';
+  return h;
+}
+
+function renderEvent(){
+  const ev = EVENTS.find(e => e.id === state.sheet.id);
+  const rels = EDGES.filter(e => e.kind === 'story' && e.ev === ev.id);
+  const idx = EVENTS.indexOf(ev) + 1;
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:#e8c778">📜</div>`;
+  html += `<div class="sheetTitleWrap"><div class="evTopLine"><span class="evNo">사건 ${String(idx).padStart(2,'0')}</span><span class="evEra">${esc(ev.era)}</span><span class="evYear">${esc(ev.year)}</span></div>`;
+  html += `<h2 class="sheetName evSheetTitle">${esc(ev.title)}</h2></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+  html += `<p class="blurb">${esc(ev.sum)}</p>`;
+  html += `<div class="evStory">
+    <div class="evBlock bg"><div class="evBlockHead"><span class="evStep" aria-hidden="true">1</span><span class="evBlockTitle">배경 · 원인</span></div><p>${esc(ev.bg || '')}</p></div>
+    <div class="evBlock flow"><div class="evBlockHead"><span class="evStep" aria-hidden="true">2</span><span class="evBlockTitle">전개</span></div><p>${esc(ev.flow || '')}</p></div>
+    <div class="evBlock result"><div class="evBlockHead"><span class="evStep" aria-hidden="true">3</span><span class="evBlockTitle">결과 · 영향</span></div><p>${esc(ev.result || '')}</p></div>
+  </div>`;
+  html += sectionTitle('참여 인물');
+  html += `<div class="chips">${ev.people.map(chipHtml).join('')}</div>`;
+  if (rels.length){
+    html += sectionTitle('엮인 관계');
+    html += rels.map(s => `<div class="relCard"><div class="relTop"><span class="tag story">${esc(s.label)}</span>${chipHtml(s.a)}${chipHtml(s.b)}</div><p class="desc">${esc(s.desc)}</p></div>`).join('');
+  }
+  if (ev.links && ev.links.length){
+    html += sectionTitle('더 알아보기');
+    html += evLinksHtml(ev.links);
+  }
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+sheetEl.addEventListener('click', e => {
+  const t = e.target.closest('[data-pid],[data-ev],[data-close],[data-back],[data-center]');
+  if (!t) return;
+  if (t.hasAttribute('data-close')) closeSheet();
+  else if (t.hasAttribute('data-back')) goBack();
+  else if (t.hasAttribute('data-pid')) openPerson(t.getAttribute('data-pid'));
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+  else if (t.hasAttribute('data-center')) { const id = t.getAttribute('data-center'); closeSheet(); goGraph(id); }
+});
+overlayEl.addEventListener('click', closeSheet);
+
+// ══════════════════════════════════════════════════════════════
+//  검색
+// ══════════════════════════════════════════════════════════════
+const qEl = $('q');
+const resEl = $('results');
+const clearEl = $('qclear');
+let resList = [];
+let resSel = -1;
+
+function runSearch(){
+  const raw = qEl.value.trim();
+  if (!raw){ resEl.hidden = true; resEl.innerHTML = ''; resList = []; resSel = -1; return; }
+  const terms = raw.split(/\s+/).map(norm).filter(Boolean);
+  const hits = [];
+  P.forEach(p => {
+    if (!terms.every(t => p._keys.some(k => k.includes(t)))) return;
+    let score = 0;
+    terms.forEach(t => {
+      if (p._keys.some(k => k === t)) score += 100;
+      else if (p._keys.some(k => k.startsWith(t))) score += 40;
+      else score += 5;
+      if (p.type === 'composer') score += 2;
+    });
+    hits.push({ p, score });
+  });
+  hits.sort((a, b) => b.score - a.score || a.p.ko.localeCompare(b.p.ko));
+  resList = hits.slice(0, 18).map(h => h.p);
+  resSel = resList.length ? 0 : -1;
+  renderResults();
+}
+function renderResults(){
+  if (!resList.length){ resEl.innerHTML = '<div class="noRes">일치하는 인물이 없습니다.</div>'; resEl.hidden = false; return; }
+  resEl.innerHTML = resList.map((p, i) => {
+    const t = TYPES[p.type];
+    const col = colByKey[p.col];
+    const sub = [col ? col.title : '', p.life].filter(Boolean).join(' · ');
+    return `<button type="button" class="resItem${i === resSel ? ' sel' : ''}" data-pid="${p.id}"><span class="e">${p.sym}</span><span class="rtxt"><span class="rname">${esc(p.ko)}${p.sub ? ` <small>${esc(p.sub)}</small>` : ''} <span class="badge" style="--tc:${t.color}">${t.label}</span></span><span class="rsub">${esc(sub)}</span></span></button>`;
+  }).join('');
+  resEl.hidden = false;
+}
+function chooseResult(id){
+  resEl.hidden = true;
+  qEl.blur();
+  openPerson(id);
+}
+resEl.addEventListener('click', e => {
+  const b = e.target.closest('.resItem');
+  if (b) chooseResult(b.dataset.pid);
+});
+qEl.addEventListener('input', () => { clearEl.hidden = !qEl.value; runSearch(); });
+qEl.addEventListener('focus', () => { if (qEl.value.trim()) runSearch(); });
+qEl.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown'){ e.preventDefault(); if (resList.length){ resSel = (resSel + 1) % resList.length; renderResults(); } }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); if (resList.length){ resSel = (resSel - 1 + resList.length) % resList.length; renderResults(); } }
+  else if (e.key === 'Enter'){ e.preventDefault(); if (resList.length){ const p = resList[resSel >= 0 ? resSel : 0]; chooseResult(p.id); } }
+  else if (e.key === 'Escape'){ resEl.hidden = true; qEl.blur(); }
+});
+clearEl.addEventListener('click', () => { qEl.value = ''; clearEl.hidden = true; resEl.hidden = true; qEl.focus(); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('.searchWrap')) resEl.hidden = true;
+});
+
+// ══════════════════════════════════════════════════════════════
+//  사건 탭
+// ══════════════════════════════════════════════════════════════
+let evFilter = '전체';
+function buildEventsFilter(){
+  const wrap = $('eventsFilter');
+  wrap.innerHTML = '';
+  EV_ERAS.forEach(era => {
+    const b = El('button', 'eraBtn' + (era === evFilter ? ' on' : ''), era);
+    b.type = 'button';
+    b.dataset.era = era;
+    wrap.appendChild(b);
+  });
+}
+$('eventsFilter').addEventListener('click', e => {
+  const b = e.target.closest('.eraBtn'); if (!b) return;
+  evFilter = b.dataset.era;
+  Array.from($('eventsFilter').querySelectorAll('.eraBtn')).forEach(x => x.classList.toggle('on', x.dataset.era === evFilter));
+  renderEvents();
+});
+function renderEvents(){
+  const box = $('events');
+  const list = EVENTS.filter(ev => evFilter === '전체' || ev.era === evFilter);
+  box.innerHTML = list.map(ev => {
+    const n = EVENTS.indexOf(ev) + 1;
+    const relCount = EDGES.filter(s => s.kind === 'story' && s.ev === ev.id).length;
+    const linkCount = (ev.links || []).length;
+    return `<article class="evCard" data-ev="${ev.id}" tabindex="0" role="button" aria-label="${esc(ev.title)} 사건 보기">
+      <div class="evHead"><span class="evNo">${String(n).padStart(2,'0')}</span><h3 class="evTitle">${esc(ev.title)}</h3><span class="evEra">${esc(ev.era)}</span></div>
+      <div class="evYear" style="margin-top:2px">${esc(ev.year)}</div>
+      <p class="evSum">${esc(ev.sum)}</p>
+      <div class="evMeta"><span>👥 ${ev.people.length}명</span><span>🔗 관계 ${relCount}</span>${linkCount ? `<span>📚 자료 ${linkCount}</span>` : ''}<span class="evMore">배경·전개·결과 ▸</span></div>
+    </article>`;
+  }).join('');
+}
+$('events').addEventListener('click', e => {
+  const c = e.target.closest('.evCard'); if (c) openEvent(c.dataset.ev);
+});
+$('events').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' '){ const c = e.target.closest('.evCard'); if (c){ e.preventDefault(); openEvent(c.dataset.ev); } }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  관계 지도 (SVG)
+// ══════════════════════════════════════════════════════════════
+const NS = 'http://www.w3.org/2000/svg';
+const gSvg = $('graph');
+const graph = {
+  mode: 'ego',       // 'ego' | 'all'
+  center: 'beethoven',
+  fullSel: null,
+  cat: 'all',
+  vb: { x:0, y:0, w:1000, h:1000 },
+  fitSize: 1000,
+  fullPos: null,
+  fullSize: 1600,
+};
+function S(tag, attrs, text){
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs){ if (attrs[k] !== '' && attrs[k] != null) e.setAttribute(k, attrs[k]); }
+  if (text != null) e.textContent = text;
+  return e;
+}
+function clearSvg(){
+  while (gSvg.firstChild) gSvg.removeChild(gSvg.firstChild);
+}
+function applyVB(){
+  const vb = graph.vb;
+  gSvg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+}
+function fitView(){ graph.vb = { x:0, y:0, w:graph.fitSize, h:graph.fitSize }; applyVB(); }
+function zoomAt(f, sx, sy){
+  const vb = graph.vb;
+  const minW = Math.max(120, graph.fitSize * 0.10);
+  const maxW = graph.fitSize * 1.8;
+  const nw = Math.min(maxW, Math.max(minW, vb.w / f));
+  const k = nw / vb.w;
+  graph.vb = { x: sx - (sx - vb.x) * k, y: sy - (sy - vb.y) * k, w: nw, h: nw };
+  applyVB();
+}
+function zoomByCenter(f){
+  const vb = graph.vb;
+  zoomAt(f, vb.x + vb.w / 2, vb.y + vb.h / 2);
+}
+function clientToSvg(cx, cy, vb){
+  const r = gSvg.getBoundingClientRect();
+  const v = vb || graph.vb;
+  const s = Math.min(r.width / v.w, r.height / v.h);
+  const ox = (r.width - v.w * s) / 2;
+  const oy = (r.height - v.h * s) / 2;
+  return { x: v.x + (cx - r.left - ox) / s, y: v.y + (cy - r.top - oy) / s };
+}
+
+// 포인터 팬·줌
+const ptrs = new Map();
+let dragState = null, pinchState = null, dragMoved = false;
+gSvg.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  dragMoved = false;
+  if (ptrs.size === 1){
+    dragState = { x: e.clientX, y: e.clientY, vb: { ...graph.vb } };
+  } else if (ptrs.size === 2){
+    const a = Array.from(ptrs.values());
+    pinchState = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, vb: { ...graph.vb } };
+    dragState = null;
+  }
+});
+function onPtrMove(e){
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2 && pinchState){
+    const a = Array.from(ptrs.values());
+    const nd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1;
+    const f = nd / pinchState.d;
+    const mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
+    const vb0 = pinchState.vb;
+    const base = clientToSvg(mx, my, vb0);
+    const minW = Math.max(120, graph.fitSize * 0.10);
+    const maxW = graph.fitSize * 1.8;
+    const nw = Math.min(maxW, Math.max(minW, vb0.w / f));
+    const k = nw / vb0.w;
+    graph.vb = { x: base.x - (base.x - vb0.x) * k, y: base.y - (base.y - vb0.y) * k, w: nw, h: nw };
+    applyVB();
+    dragMoved = true;
+  } else if (ptrs.size === 1 && dragState){
+    const dx = e.clientX - dragState.x, dy = e.clientY - dragState.y;
+    if (Math.abs(dx) + Math.abs(dy) > 5) dragMoved = true;
+    if (dragMoved){
+      const r = gSvg.getBoundingClientRect();
+      const s = Math.max(0.0001, Math.min(r.width / dragState.vb.w, r.height / dragState.vb.h));
+      graph.vb = { x: dragState.vb.x - dx / s, y: dragState.vb.y - dy / s, w: dragState.vb.w, h: dragState.vb.h };
+      applyVB();
+    }
+  }
+}
+function onPtrEnd(e){
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinchState = null;
+  if (ptrs.size === 0) dragState = null;
+}
+window.addEventListener('pointermove', onPtrMove);
+window.addEventListener('pointerup', onPtrEnd);
+window.addEventListener('pointercancel', onPtrEnd);
+gSvg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const pt = clientToSvg(e.clientX, e.clientY);
+  zoomAt(e.deltaY < 0 ? 1.15 : 0.87, pt.x, pt.y);
+}, { passive: false });
+
+// ── 인물 중심 레이아웃 (충돌 회피 원형) ──────────────────────
+function seeded(i){ const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function layoutEgo(neigh, size){
+  const cx = size / 2, cy = size / 2, n = neigh.length;
+  const R = size * 0.325;
+  const pts = neigh.map((o, i) => {
+    const a = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
+    const rr = R * (i % 2 ? 0.94 : 1.04);
+    return { id: o.id, x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr };
+  });
+  return { cx, cy, pts };
+}
+
+function nodeGroup(id, x, y, r, fsEm, fsName, opts){
+  opts = opts || {};
+  const p = byId[id];
+  const t = TYPES[p.type];
+  const g = S('g', { class: 'g-node', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  g.dataset.pid = id;
+  if (opts.center){
+    g.appendChild(S('circle', { r: r * 1.35, fill: 'rgba(232,199,120,.07)', stroke: 'rgba(232,199,120,.22)', 'stroke-width': r * 0.06 }));
+  }
+  g.appendChild(S('circle', {
+    r: r,
+    fill: opts.dim ? 'rgba(20,30,52,.7)' : 'rgba(17,24,40,.94)',
+    stroke: opts.highlight ? '#f7e3ae' : (opts.center ? '#e8c778' : t.color),
+    'stroke-width': opts.center ? r * 0.13 : (opts.highlight ? r * 0.12 : r * 0.09),
+    'fill-opacity': opts.dim ? 0.45 : 1,
+    opacity: opts.dim ? 0.35 : 1
+  }));
+  g.appendChild(S('text', { y: fsEm * 0.35, 'text-anchor': 'middle', 'font-size': fsEm, opacity: opts.dim ? 0.5 : 1 }, p.sym));
+  const nm = p.ko + (p.sub ? ` (${p.sub})` : '');
+  g.appendChild(S('text', {
+    y: r + fsName * 1.02, 'text-anchor': 'middle', 'font-size': fsName,
+    fill: opts.center ? '#f7e3ae' : (opts.highlight ? '#fff4d6' : '#dbe3f3'),
+    stroke: '#080b12', 'stroke-width': fsName * 0.32, 'paint-order': 'stroke',
+    'font-weight': opts.center || opts.highlight ? 700 : 500,
+    opacity: opts.dim ? 0.3 : 1
+  }, nm));
+  return g;
+}
+
+function edgeLabelGroup(x, y, text, fs, color, otherId, maxChars){
+  let tx = text;
+  if (tx.length > maxChars) tx = tx.slice(0, maxChars - 1) + '…';
+  const w = tx.split('').reduce((a, ch) => a + (ch.charCodeAt(0) > 255 ? 1.0 : 0.58), 0) * fs + fs * 0.9;
+  const g = S('g', { class: 'g-edge-label', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  if (otherId) g.dataset.other = otherId;
+  g.appendChild(S('rect', { x: -w / 2, y: -fs * 0.92, width: w, height: fs * 1.84, rx: fs * 0.55, fill: '#0b1220', stroke: color, 'stroke-opacity': 0.55, 'stroke-width': fs * 0.08, opacity: 0.94 }));
+  g.appendChild(S('text', { y: fs * 0.02, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fs, fill: '#f4e7c8', 'font-weight': 600 }, tx));
+  return g;
+}
+
+function renderEgo(){
+  const centerId = byId[graph.center] ? graph.center : 'beethoven';
+  graph.center = centerId;
+  const p = byId[centerId];
+  const list = activeEdges();
+  const neigh = incidentByOther(centerId, list);
+  const n = neigh.length;
+  const size = Math.max(760, Math.round(300 + n * 54));
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const { cx, cy, pts } = layoutEgo(neigh, size);
+  const fsName = size * 0.029, fsEdge = size * 0.023, fsEm = size * 0.031, rNode = size * 0.028, rCenter = size * 0.047;
+
+  const bg = S('g');
+  bg.appendChild(S('circle', { cx: cx, cy: cy, r: size * 0.48, fill: 'rgba(232,199,120,.02)' }));
+  gSvg.appendChild(bg);
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g');
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mainCat = o.cats.length === 1 ? o.cats[0] : (o.cats.includes('family') ? 'family' : o.cats[0]);
+    const color = catColor(mainCat);
+    const line = S('line', {
+      x1: cx, y1: cy, x2: pt.x.toFixed(1), y2: pt.y.toFixed(1),
+      stroke: color, 'stroke-width': size * 0.0028, 'stroke-opacity': o.story ? 0.62 : 0.45,
+      'stroke-dasharray': o.story && !o.fam ? `${size * 0.008} ${size * 0.007}` : '',
+      'stroke-linecap': 'round'
+    });
+    line.dataset.other = o.id;
+    line.style.cursor = 'pointer';
+    eLayer.appendChild(line);
+  });
+  gSvg.appendChild(eLayer);
+
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mainCat = o.cats.length === 1 ? o.cats[0] : (o.cats.includes('family') ? 'family' : o.cats[0]);
+    const color = catColor(mainCat);
+    const t = (i % 2 === 0) ? 0.56 : 0.70;
+    const lx = cx + (pt.x - cx) * t, ly = cy + (pt.y - cy) * t;
+    lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), fsEdge, color, o.id, 12));
+  });
+  gSvg.appendChild(lLayer);
+
+  neigh.forEach((o, i) => nLayer.appendChild(nodeGroup(o.id, pts[i].x, pts[i].y, rNode, fsEm, fsName, {})));
+  nLayer.appendChild(nodeGroup(centerId, cx, cy, rCenter, fsEm * 1.35, fsName * 1.12, { center: true }));
+  gSvg.appendChild(nLayer);
+
+  const gi = $('graphInfo');
+  gi.innerHTML = `<span class="who">${p.sym} ${esc(labelOf(centerId))}</span><span class="whoSub">${esc(p.role)}</span>
+    <button type="button" class="miniBtn gold" data-open="${centerId}">상세 카드</button>
+    <span class="gHint">인물을 누르면 중심이 바뀜 · 선/라벨을 누르면 관계 설명 · 핀치로 확대</span>`;
+  buildRelList(centerId, list);
+}
+
+// 전체 지도 — 시대별 6개 군집(필리스파이럴) 배치
+const CLUSTERS = [
+  { key:"baroque", x:330, y:380, r:171, color:"#e9c86e" },
+  { key:"classical", x:800, y:360, r:163, color:"#7fb0e8" },
+  { key:"romantic", x:1270, y:420, r:204, color:"#f39244" },
+  { key:"national", x:420, y:1130, r:167, color:"#8ed18a" },
+  { key:"modern", x:1180, y:1130, r:171, color:"#63c9ea" },
+];
+function computeFullPositions(){
+  const pos = {};
+  CLUSTERS.forEach(c => {
+    const list = P.filter(p => p.col === c.key);
+    const n = list.length;
+    list.forEach((p, i) => {
+      const ang = i * 2.39996323 + (c.key.length * 1.3);
+      const rr = n > 1 ? c.r * Math.sqrt(i / (n - 1)) : 0;
+      pos[p.id] = {
+        x: Math.min(graph.fullSize - 20, Math.max(20, c.x + Math.cos(ang) * rr)),
+        y: Math.min(graph.fullSize - 20, Math.max(20, c.y + Math.sin(ang) * rr)),
+      };
+    });
+  });
+  // 겹침 완화 — 같은 군집끼리 최소 간격을 벌리고 군집 중심으로 살짝 당긴다
+  const ids = Object.keys(pos);
+  const MIN = 56;
+  for (let it = 0; it < 90; it++){
+    const cool = 1 - it / 90;
+    for (let i = 0; i < ids.length; i++){
+      for (let j = i + 1; j < ids.length; j++){
+        const a = pos[ids[i]], b = pos[ids[j]];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        if (d < MIN){
+          const push = (MIN - d) * 0.5 * cool;
+          const ux = dx / d, uy = dy / d;
+          a.x -= ux * push; a.y -= uy * push;
+          b.x += ux * push; b.y += uy * push;
+        }
+      }
+    }
+    ids.forEach(id => {
+      const p = pos[id];
+      p.x = Math.min(graph.fullSize - 15, Math.max(15, p.x));
+      p.y = Math.min(graph.fullSize - 15, Math.max(15, p.y));
+    });
+  }
+  return pos;
+}
+function renderFull(){
+  if (!graph.fullPos) graph.fullPos = computeFullPositions();
+  const pos = graph.fullPos;
+  const size = graph.fullSize;
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const list = activeEdges();
+  const sel = graph.fullSel && byId[graph.fullSel] ? graph.fullSel : null;
+  const neighMap = sel ? new Map(incidentByOther(sel, list).map(o => [o.id, o])) : null;
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g'), bLayer = S('g');
+
+  CLUSTERS.forEach(c => {
+    const col = colByKey[c.key];
+    bLayer.appendChild(S('circle', { cx: c.x, cy: c.y, r: c.r + 20, fill: 'rgba(255,255,255,.018)', stroke: 'rgba(255,255,255,.06)', 'stroke-width': 1.2, 'stroke-dasharray': '4 6' }));
+    bLayer.appendChild(S('text', { x: c.x, y: c.y - c.r - 45, 'text-anchor': 'middle', 'font-size': 26, fill: c.color, opacity: 0.85, 'font-weight': 700, style: 'font-family:serif' }, col ? col.title : ''));
+  });
+  gSvg.appendChild(bLayer);
+
+  const pairDrawn = new Set();
+  list.forEach(e => {
+    const pa = pos[e.a], pb = pos[e.b]; if (!pa || !pb) return;
+    const key = [e.a, e.b].sort().join('|');
+    const related = sel && (e.a === sel || e.b === sel);
+    const story = e.kind === 'story';
+    const baseOp = sel ? (related ? 0.8 : 0.045) : (story ? 0.2 : 0.13);
+    if (pairDrawn.has(key) && !related) return;
+    pairDrawn.add(key);
+    const color = related ? catColor(e.cat) : (story ? '#8a7a5a' : '#465a82');
+    eLayer.appendChild(S('line', {
+      x1: pa.x.toFixed(1), y1: pa.y.toFixed(1), x2: pb.x.toFixed(1), y2: pb.y.toFixed(1),
+      stroke: color,
+      'stroke-width': related ? 2.8 : 1,
+      'stroke-opacity': baseOp,
+      'stroke-dasharray': story && related ? '5 4' : '',
+      'stroke-linecap': 'round'
+    }));
+  });
+  gSvg.appendChild(eLayer);
+
+  if (sel && neighMap){
+    neighMap.forEach(o => {
+      const a = pos[sel], b = pos[o.id]; if (!a || !b) return;
+      const lx = a.x + (b.x - a.x) * 0.58, ly = a.y + (b.y - a.y) * 0.58;
+      const mainCat = o.cats.includes('family') ? 'family' : o.cats[0];
+      lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), 12, catColor(mainCat), o.id, 10));
+    });
+  }
+  gSvg.appendChild(lLayer);
+
+  const major = id => { const p = byId[id]; const d = DEGREE[id] || 0; return p.type === 'composer' || p.type === 'opera' || d >= 4; };
+  P.forEach(p => {
+    const pt = pos[p.id]; if (!pt) return;
+    const isSel = sel === p.id;
+    const isNeigh = neighMap && neighMap.has(p.id);
+    const dim = sel && !isSel && !isNeigh;
+    const r = isSel ? 22 : isNeigh ? 18 : 15;
+    const g = nodeGroup(p.id, pt.x, pt.y, r, isSel ? 22 : 15.5, 12.5, { center: isSel, highlight: isNeigh, dim });
+    if (!major(p.id) && !isSel && !isNeigh){
+      const texts = g.querySelectorAll('text');
+      if (texts.length > 1) texts[1].remove();
+    }
+    nLayer.appendChild(g);
+  });
+  gSvg.appendChild(nLayer);
+
+  const gi = $('graphInfo');
+  if (sel){
+    const p = byId[sel]; const t = TYPES[p.type];
+    gi.innerHTML = `<span class="who">${p.sym} ${esc(labelOf(sel))}</span><span class="whoSub">${esc(p.role)}</span>
+      <button type="button" class="miniBtn gold" data-open="${sel}">상세 카드</button>
+      <button type="button" class="miniBtn" data-ego="${sel}">인물 중심으로 ▸</button>
+      <span class="gHint">${t.label} · 관계 ${incidentByOther(sel, list).length}명</span>`;
+    buildRelList(sel, list);
+  } else {
+    gi.innerHTML = '<span class="whoSub">인물을 누르면 연결된 관계와 설명이 표시됩니다. · 핀치/휠로 확대, 드래그로 이동</span>';
+    $('graphList').innerHTML = '';
+  }
+}
+
+// 관계 목록
+function buildRelList(id, list){
+  const src = list || activeEdges();
+  const all = src.filter(e => e.a === id || e.b === id);
+  if (!all.length){ $('graphList').innerHTML = ''; return; }
+  const story = all.filter(e => e.kind === 'story');
+  const fam = all.filter(e => e.kind !== 'story');
+  const ordered = story.concat(fam);
+  const box = $('graphList');
+  const rows = ordered.map(e => {
+    const other = e.a === id ? e.b : e.a;
+    const tag = edgeTag(e, id);
+    const desc = edgeDesc(e, id);
+    const otherP = byId[other];
+    return `<div class="relRow${e.kind === 'story' ? ' storyRow' : ''}" data-other="${other}">
+      <div class="top"><span class="tag ${e.kind === 'story' ? 'story' : ''}">${esc(tag)}</span>${chipHtml(other)}<span class="rowArrow">${otherP ? otherP.sym : ''}</span></div>
+      <p class="desc">${esc(desc)}${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">사건 ▸</button>` : ''}</p>
+    </div>`;
+  }).join('');
+  box.innerHTML = `<div class="relHead"><span>관계 <b>${ordered.length}</b> · 사건·인연 ${story.length} · 가족 ${fam.length}</span><span class="relHeadHint">줄을 누르면 관계 설명</span></div>` + rows;
+}
+function showPairInfo(aId, bId){
+  if (!aId || !bId) return;
+  const list = edgesBetween(aId, bId);
+  const a = byId[aId], b = byId[bId];
+  if (!a || !b || !list.length) return;
+  const gi = $('graphInfo');
+  const rows = list.map(e => {
+    const tag = e.kind === 'story' ? e.label : (e.sub === 'spouse' ? '배우자' : '부모·자녀');
+    const desc = e.kind === 'story' ? e.desc : (e.sub === 'spouse' ? '배우자 관계' : '부모·자녀 관계');
+    return `<span class="tag ${e.kind === 'story' ? 'story' : ''}">${esc(tag)}</span> <span class="pairDesc">${esc(desc)}</span>${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">사건 보기 ▸</button>` : ''}`;
+  });
+  gi.innerHTML = `<span class="who">${a.sym} ${esc(a.ko)}</span><span class="pairDash">—</span><span class="who">${b.sym} ${esc(b.ko)}</span>
+    <button type="button" class="miniBtn" data-open="${aId}">${esc(a.ko)} 카드</button>
+    <button type="button" class="miniBtn" data-open="${bId}">${esc(b.ko)} 카드</button>
+    <div class="pairLines">${rows.map(r => `<div class="pairLine">${r}</div>`).join('')}</div>`;
+}
+
+// 그래프 클릭
+gSvg.addEventListener('click', e => {
+  if (dragMoved){ dragMoved = false; return; }
+  const node = e.target.closest('.g-node');
+  if (node){
+    const id = node.dataset.pid;
+    if (graph.mode === 'ego'){
+      if (id === graph.center) openPerson(id);
+      else { graph.center = id; renderEgo(); }
+    } else {
+      graph.fullSel = id;
+      graph.center = id;
+      renderFull();
+    }
+    return;
+  }
+  const lbl = e.target.closest('[data-other]');
+  if (lbl){
+    const other = lbl.dataset.other;
+    const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+    showPairInfo(a, other);
+  }
+});
+$('graphInfo').addEventListener('click', e => {
+  const t = e.target.closest('[data-open],[data-ego],[data-ev]');
+  if (!t) return;
+  if (t.hasAttribute('data-open')) openPerson(t.getAttribute('data-open'));
+  else if (t.hasAttribute('data-ego')){ goGraph(t.getAttribute('data-ego')); }
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+});
+$('graphList').addEventListener('click', e => {
+  const evb = e.target.closest('[data-ev]');
+  if (evb){ e.stopPropagation(); openEvent(evb.getAttribute('data-ev')); return; }
+  const chip = e.target.closest('.chip[data-pid]');
+  if (chip){ openPerson(chip.getAttribute('data-pid')); return; }
+  const row = e.target.closest('.relRow');
+  if (row){
+    const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+    if (a) showPairInfo(a, row.dataset.other);
+  }
+});
+
+// 관계 유형 필터
+function buildRelBar(){
+  const bar = $('relBar');
+  bar.innerHTML = '';
+  REL_CATS.forEach(c => {
+    const b = El('button', 'relBtn' + (graph.cat === c.key ? ' on' : ''));
+    if (c.key !== 'all'){
+      const dot = El('span');
+      dot.style.cssText = 'display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px';
+      dot.style.background = catColor(c.key);
+      b.appendChild(dot);
+    }
+    b.appendChild(document.createTextNode(c.label));
+    b.type = 'button';
+    b.dataset.cat = c.key;
+    b.addEventListener('click', () => {
+      graph.cat = c.key;
+      Array.from(bar.querySelectorAll('.relBtn')).forEach(x => x.classList.toggle('on', x.dataset.cat === c.key));
+      renderGraph();
+    });
+    bar.appendChild(b);
+  });
+}
+
+function renderGraph(){
+  if (graph.mode === 'ego') renderEgo(); else renderFull();
+}
+function goGraph(id){
+  if (id && byId[id]){ graph.center = id; graph.fullSel = id; }
+  graph.mode = 'ego';
+  updateGraphCtrl();
+  showTab('graph');
+  renderEgo();
+}
+function updateGraphCtrl(){
+  $('modeEgo').classList.toggle('on', graph.mode === 'ego');
+  $('modeAll').classList.toggle('on', graph.mode === 'all');
+}
+$('modeEgo').addEventListener('click', () => { graph.mode = 'ego'; updateGraphCtrl(); renderEgo(); });
+$('modeAll').addEventListener('click', () => { graph.mode = 'all'; graph.fullSel = graph.center; updateGraphCtrl(); renderFull(); });
+$('zoomIn').addEventListener('click', () => zoomByCenter(1.25));
+$('zoomOut').addEventListener('click', () => zoomByCenter(0.8));
+$('zoomFit').addEventListener('click', fitView);
+
+// ══════════════════════════════════════════════════════════════
+//  탭 전환 · 초기화
+// ══════════════════════════════════════════════════════════════
+const tabBtns = Array.from(document.querySelectorAll('.tab'));
+function showTab(name){
+  state.tab = name;
+  tabBtns.forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  ['board','graph','events'].forEach(k => {
+    const pane = $('tab-' + k);
+    if (pane) pane.hidden = (k !== name);
+  });
+  if (name === 'graph') renderGraph();
+  if (name === 'events') renderEvents();
+  window.scrollTo({ top: 0 });
+}
+tabBtns.forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+$('expandAll').addEventListener('click', () => setAllCols(false));
+$('collapseAll').addEventListener('click', () => setAllCols(true));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (!resEl.hidden){ resEl.hidden = true; qEl.blur(); }
+    else if (state.open) closeSheet();
+  }
+});
+
+function init(){
+  buildEraBar();
+  buildBoard();
+  buildEventsFilter();
+  buildRelBar();
+  renderEvents();
+  const stat = $('statLine');
+  if (stat) stat.textContent = `${P.length}명 · 관계 ${EDGES.length} · 사건 ${EVENTS.length}`;
+  updateGraphCtrl();
+}
+init();
+
+</script>
+</body>
+</html>

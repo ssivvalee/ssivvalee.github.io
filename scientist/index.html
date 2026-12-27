@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="과학자 계보 — 고대부터 20세기까지 교과서에 나오는 과학자 70명, 스승·제자·영향 관계, 30가지 발견 연표를 한 파일로. 오프라인에서도 열립니다.">
+<title>과학자 계보</title>
+<style>
+:root{
+  --bg:#080b12; --panel:#121826; --panel2:#0f1521; --card:#151d2e; --card2:#1b2539;
+  --line:#26314a; --line2:#3a4a6b; --text:#f3eee2; --muted:#a7b2c8; --dim:#7c88a0;
+  --gold:#e8c778; --gold2:#f7e3ae; --jade:#5fbfa8; --red:#e07a6a;
+  --tc:#e8c778; --cc:#e8c778;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Nanum Myeongjo","AppleMyungjo",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);line-height:1.45;
+  background:
+    radial-gradient(1000px 520px at 78% -8%, rgba(46,74,120,.32), transparent 60%),
+    radial-gradient(820px 520px at -10% 18%, rgba(96,64,120,.20), transparent 62%),
+    radial-gradient(900px 600px at 50% 108%, rgba(150,105,50,.12), transparent 65%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(1.3px 1.3px at 22px 34px, rgba(255,255,255,.5), transparent 100%),
+    radial-gradient(1px 1px at 140px 88px, rgba(255,255,255,.35), transparent 100%),
+    radial-gradient(1.2px 1.2px at 280px 190px, rgba(255,240,200,.45), transparent 100%),
+    radial-gradient(1px 1px at 420px 60px, rgba(255,255,255,.3), transparent 100%),
+    radial-gradient(1.5px 1.5px at 520px 300px, rgba(200,220,255,.4), transparent 100%),
+    radial-gradient(1px 1px at 90px 330px, rgba(255,255,255,.3), transparent 100%),
+    radial-gradient(1.1px 1.1px at 360px 420px, rgba(255,255,255,.26), transparent 100%),
+    radial-gradient(1px 1px at 600px 140px, rgba(255,255,255,.3), transparent 100%);
+  background-size:640px 520px;background-repeat:repeat;
+}
+body.noScroll{overflow:hidden}
+a{color:var(--gold)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── 상단 바 ── */
+header.top{
+  position:sticky;top:0;z-index:70;
+  background:linear-gradient(180deg, rgba(8,11,18,.985), rgba(8,11,18,.94));
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 22px rgba(0,0,0,.35);
+  padding-top:env(safe-area-inset-top);
+}
+.inner{max-width:1500px;margin:0 auto;padding:8px 14px 0}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:0}
+.mark{
+  width:35px;height:35px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(circle at 32% 26%, #fff2c8, #e8c778 45%, #a3781f 85%);
+  color:#231a06;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1;
+  box-shadow:0 0 20px rgba(232,199,120,.32), inset 0 0 0 1px rgba(255,255,255,.4);
+}
+.brandTxt{min-width:0}
+h1{
+  margin:0;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.005em;line-height:1.2;
+  background:linear-gradient(92deg,#fff4d6 10%,#e8c778 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;
+}
+.sub{margin:1px 0 0;font-size:10.5px;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.searchWrap{position:relative;flex:1 1 240px;min-width:150px}
+.searchIcon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.65;pointer-events:none}
+#q{
+  width:100%;padding:10px 36px 10px 33px;border-radius:12px;border:1px solid var(--line2);
+  background:#0b1220;color:var(--text);font-size:15px;outline:none;transition:border-color .15s, box-shadow .15s;
+  min-height:42px;
+}
+#q::placeholder{color:#79859e}
+#q:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,199,120,.18)}
+#q::-webkit-search-cancel-button{display:none}
+#qclear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
+  border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;
+}
+.results{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:85;background:#0c1424;
+  border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 46px rgba(0,0,0,.6);
+  max-height:62vh;overflow:auto;padding:6px;overscroll-behavior:contain;
+}
+.resItem{
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:10px;border:0;
+  background:transparent;color:var(--text);text-align:left;cursor:pointer;font-size:14.5px;
+}
+.resItem:hover,.resItem.sel{background:#1a2438}
+.resItem .e{font-size:21px;width:30px;text-align:center;flex:0 0 auto}
+.resItem .rtxt{display:flex;flex-direction:column;min-width:0}
+.resItem .rname{font-weight:700}
+.resItem .rname small{color:var(--muted);font-weight:500;font-size:11.5px}
+.resItem .rsub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noRes{padding:12px 10px;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;margin-top:7px}
+.tab{
+  flex:1;padding:9px 6px 8px;border:0;background:transparent;color:var(--muted);
+  font-size:14.5px;font-weight:700;letter-spacing:.01em;border-bottom:2.5px solid transparent;cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s;border-radius:8px 8px 0 0;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.tab.on{color:var(--gold2);border-bottom-color:var(--gold);background:linear-gradient(180deg,transparent,rgba(232,199,120,.07))}
+
+main{position:relative;z-index:1}
+
+/* ── 시대 필터 ── */
+.eraBar{
+  max-width:1500px;margin:0 auto;padding:8px 14px 0;display:flex;gap:6px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.eraBar::-webkit-scrollbar{display:none}
+.eraBtn{
+  font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  background:#0f1622;color:var(--muted);white-space:nowrap;cursor:pointer;min-height:32px;flex:0 0 auto;
+}
+.eraBtn.on{background:linear-gradient(180deg,#3a2f12,#2a2208);border-color:var(--gold);color:var(--gold2);font-weight:700}
+
+/* ── 계보도 ── */
+.toolbar{
+  max-width:1500px;margin:0 auto;padding:8px 14px 2px;display:flex;align-items:center;gap:8px;
+}
+.legend{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;padding-bottom:2px;scrollbar-width:none}
+.legend::-webkit-scrollbar{display:none}
+.lg{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);
+  background:#0f1622;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;flex:0 0 auto;
+}
+.lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.toolBtns{display:flex;gap:6px;flex:0 0 auto}
+.tbtn{
+  font-size:11.5px;color:var(--muted);background:#0f1622;border:1px solid var(--line);
+  border-radius:9px;padding:6px 9px;cursor:pointer;white-space:nowrap;min-height:32px;
+}
+.tbtn:hover{color:var(--text);border-color:var(--line2)}
+.hint{max-width:1500px;margin:0 auto;padding:2px 16px 0;font-size:11px;color:var(--dim);line-height:1.5}
+.hint b{color:var(--muted);font-weight:600}
+.boardWrap{max-width:1500px;margin:0 auto}
+.board{
+  display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:8px 14px 22px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-color:var(--line2) transparent;
+}
+.board::-webkit-scrollbar{height:8px}
+.board::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
+.board.solo{display:block;padding:8px 14px 22px}
+.board.solo .col{flex:1 1 100%;max-width:760px;margin:0 auto}
+.col{
+  flex:0 0 min(86vw, 344px);min-width:0;scroll-snap-align:start;
+  display:flex;flex-direction:column;gap:8px;
+}
+.colHead{
+  display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:14px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--cc) 20%, #0f1622), #0f1622 72%);
+  border:1px solid color-mix(in srgb, var(--cc) 48%, var(--line));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.colIcon{font-size:19px;flex:0 0 auto;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--cc) 55%, transparent))}
+.colTw{min-width:0;flex:1 1 auto}
+.colTitle{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.01em;line-height:1.2;color:#fff6e2}
+.colSub{font-size:10.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.colCount{font-size:10.5px;background:#0a1120;border:1px solid var(--line);padding:2px 7px;border-radius:999px;color:var(--muted);flex:0 0 auto}
+.foldBtn{
+  font-size:11px;border:1px solid var(--line);background:#0a1120;color:var(--muted);
+  border-radius:8px;padding:5px 8px;cursor:pointer;flex:0 0 auto;min-height:30px;
+}
+.foldBtn:hover{color:var(--text);border-color:var(--line2)}
+.col.collapsed .colBody{display:none}
+.col.collapsed{flex-basis:min(86vw, 344px)}
+.colBody{display:flex;flex-direction:column;gap:7px}
+
+.card{
+  position:relative;display:grid;grid-template-columns:42px 1fr;column-gap:9px;align-items:start;
+  padding:9px 11px 9px 10px;border-radius:14px;cursor:pointer;
+  background:linear-gradient(155deg, var(--card2), var(--card) 62%);
+  border:1px solid var(--line);border-left:4px solid var(--tc);
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+  transition:transform .16s ease, border-color .16s ease, box-shadow .2s ease;
+  animation:rise .45s both;animation-delay:calc(var(--i) * 1ms);
+  -webkit-tap-highlight-color:transparent;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card:hover{border-color:var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.42)}
+.card:active{transform:scale(.988)}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{
+  0%,55%{box-shadow:0 0 0 2px var(--gold), 0 0 28px rgba(232,199,120,.55)}
+  100%{box-shadow:0 4px 14px rgba(0,0,0,.28)}
+}
+.card .em{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px;line-height:1;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 38%, #1b2539), #0b1220 78%);
+  border:1px solid color-mix(in srgb, var(--tc) 45%, transparent);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.35);
+  -webkit-user-select:none;user-select:none;
+}
+.cbody{min-width:0;display:flex;flex-direction:column;gap:1px}
+.card .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.25}
+.card .nmk{font-weight:700;font-size:15.5px;letter-spacing:-.01em;color:#fff8ea}
+.card .subn{font-weight:500;font-size:11px;color:var(--muted)}
+.badge{
+  font-size:9.5px;font-weight:700;padding:1.5px 6px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb, var(--tc) 20%, transparent);color:var(--tc);
+  border:1px solid color-mix(in srgb, var(--tc) 42%, transparent);letter-spacing:.02em;
+}
+.card .life{font-size:10.5px;color:var(--dim);letter-spacing:.01em}
+.card .sym{font-size:11px;color:var(--gold);opacity:.9;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .dom{font-size:11.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kidsBtn{
+  align-self:flex-start;margin-top:3px;font-size:11px;color:var(--muted);background:#0b1220;
+  border:1px solid var(--line);border-radius:8px;padding:3px 8px;cursor:pointer;line-height:1.3;
+}
+.kidsBtn:hover{color:var(--gold2);border-color:var(--line2)}
+.card .kids{
+  grid-column:1/-1;display:none;flex-wrap:wrap;gap:5px;padding-top:6px;margin-top:5px;
+  border-top:1px dashed var(--line);
+}
+.card.open .kids{display:flex}
+
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line2);background:#0e1728;color:var(--text);
+  cursor:pointer;transition:border-color .14s, background .14s;max-width:100%;
+}
+.chip:hover{border-color:var(--gold);background:#17223a}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.chip .csub{color:var(--muted);font-size:.88em}
+.chip.kid{font-size:11.5px;padding:3px 8px}
+.chip.evChip{white-space:normal;text-align:left;border-radius:10px;border-color:#5c4a26;background:#221a0e;color:#f4dfb8}
+.chip.evChip:hover{border-color:var(--gold)}
+.chip .eraDot{font-size:11px}
+
+/* ── 상세 시트 ── */
+.overlay{position:fixed;inset:0;background:rgba(3,6,13,.78);z-index:90;opacity:0;transition:opacity .2s ease}
+.overlay.show{opacity:1}
+.sheet{
+  position:fixed;z-index:100;left:0;right:0;bottom:0;margin:0 auto;width:min(700px,100%);
+  max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  background:linear-gradient(170deg,#1c2740,#0f1622 46%);
+  border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:0 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 60px rgba(0,0,0,.65);
+  transform:translateY(26px);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+}
+.sheet.show{transform:none;opacity:1}
+@media(min-width:760px){
+  .sheet{bottom:16px;border-radius:22px;border-bottom:1px solid var(--line2);max-height:86vh}
+}
+.sheetGrab{width:44px;height:4px;border-radius:99px;background:#5a6b92;margin:9px auto 5px}
+.sheetHead{display:flex;align-items:flex-start;gap:11px;padding-top:4px}
+.backBtn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#0f1622;color:var(--gold2);
+  font-size:15px;cursor:pointer;flex:0 0 auto;margin-top:14px;
+}
+.sheetEm{
+  width:62px;height:62px;border-radius:17px;display:grid;place-items:center;font-size:34px;line-height:1;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 42%, #1b2539), #0b1220 80%);
+  border:1px solid color-mix(in srgb, var(--tc) 50%, transparent);
+  box-shadow:inset 0 0 18px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+}
+.sheetTitleWrap{flex:1 1 auto;min-width:0}
+.sheetName{font-family:var(--serif);font-size:23px;font-weight:700;margin:2px 0 0;line-height:1.18;letter-spacing:-.005em;color:#fff7e6;overflow-wrap:anywhere}
+.sheetName small{font-size:.55em;color:var(--muted);font-weight:500;font-family:var(--sans)}
+.sheetSub{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+.sheetBadges{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.sheetTop{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 2px}
+.fact{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;background:#0e1728;
+  border:1px solid var(--line);padding:5px 9px;border-radius:10px;line-height:1.35;max-width:100%;
+}
+.fact b{color:var(--gold2);font-weight:600;font-size:10.5px;letter-spacing:.04em}
+.blurb{font-size:14px;line-height:1.55;margin:10px 0 2px;color:#eae3d1}
+.secTitle{
+  font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:17px 0 8px;
+  display:flex;align-items:center;gap:9px;text-transform:uppercase;
+}
+.secTitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.famRow{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
+.famLabel{flex:0 0 76px;font-size:11px;color:var(--gold);padding-top:5px;letter-spacing:.02em;line-height:1.3}
+.famRow .chips{flex:1 1 auto;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.empty{font-size:12px;color:var(--dim);padding-top:4px}
+.relCard{
+  border:1px solid var(--line);border-radius:12px;background:#0c1424;padding:8px 10px;margin-bottom:6px;
+}
+.relTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.relCard .desc{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#c3cfe4}
+.tag{
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;
+  background:#1a2740;color:#bcd0f5;border:1px solid var(--line2);letter-spacing:.01em;
+}
+.tag.story{background:#3a2c17;color:#ffd59c;border-color:#6b4a26}
+.lnk{
+  border:0;background:transparent;color:var(--gold);font-size:11.5px;cursor:pointer;padding:0 2px;
+  text-decoration:underline;text-underline-offset:2px;
+}
+.note{
+  font-size:12.5px;line-height:1.6;color:#bcc8de;background:#0c1424;
+  border-left:3px solid var(--line2);border-radius:0 10px 10px 0;padding:8px 10px;margin:0;
+}
+.sheetActions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line2);background:#121826;color:var(--text);font-size:13px;font-weight:600;
+  padding:9px 14px;border-radius:11px;cursor:pointer;min-height:42px;
+}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(92deg,#e8c778,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.btn.gold:hover{filter:brightness(1.06)}
+.evTopLine{display:flex;align-items:center;gap:7px;margin-top:3px;flex-wrap:wrap}
+.evNo{font-family:Georgia,serif;color:var(--gold);font-size:12px;letter-spacing:.05em}
+.evEra{
+  font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);
+  color:var(--muted);background:#0e1728;white-space:nowrap;
+}
+.evSheetTitle{font-size:21px;margin-top:4px}
+.evYear{font-size:11.5px;color:var(--gold2);font-weight:600;letter-spacing:.02em}
+.closeBtn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f1622;
+  color:var(--text);font-size:15px;cursor:pointer;flex:0 0 auto;margin-left:4px;
+}
+.closeBtn:hover{border-color:var(--line2)}
+
+/* ── 사건 탭 ── */
+.eventsHead{max-width:900px;margin:0 auto;padding:12px 14px 0}
+.paneTitle{font-family:var(--serif);font-size:21px;margin:0 0 9px;color:var(--gold2);letter-spacing:.01em}
+.paneLead{font-size:12.5px;color:var(--muted);margin:-3px 0 10px;line-height:1.55}
+.eventsFilter{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.eventsFilter::-webkit-scrollbar{display:none}
+.events{max-width:900px;margin:0 auto;padding:10px 14px 34px;display:flex;flex-direction:column;gap:10px}
+.evCard{
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;
+  background:linear-gradient(155deg,#1a2438,#101a2c 65%);
+  transition:border-color .16s, transform .16s, box-shadow .2s;
+  animation:rise .4s both;-webkit-tap-highlight-color:transparent;
+}
+.evCard:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line));transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.evHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.evTitle{font-family:var(--serif);font-weight:700;font-size:16.5px;margin:0;line-height:1.3;color:#fff7e6;flex:1 1 auto;min-width:0}
+.evHead .evEra{margin-left:auto}
+.evSum{font-size:12.8px;color:#cbd5e8;margin:6px 0 8px;line-height:1.55}
+.evMeta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--dim);flex-wrap:wrap}
+.evMore{margin-left:auto;color:var(--gold)}
+
+/* ── 사건 상세 이야기 ── */
+.evStory{margin:12px 0 2px;display:flex;flex-direction:column;gap:8px}
+.evBlock{
+  position:relative;border:1px solid var(--line);border-left:3px solid var(--ac,#e8c778);
+  border-radius:12px;background:linear-gradient(160deg,#111a2b,#0c1424 72%);
+  padding:10px 12px 11px;
+}
+.evBlock.bg{--ac:#e8c778}
+.evBlock.flow{--ac:#86acef}
+.evBlock.result{--ac:#5fbfa8}
+.evBlockHead{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.evStep{
+  width:19px;height:19px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  font-family:Georgia,serif;font-size:11px;font-weight:700;line-height:1;color:#10131c;background:var(--ac);
+}
+.evBlockTitle{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--ac)}
+.evBlock p{margin:0;font-size:13.6px;line-height:1.68;color:#e9e3d4;word-break:keep-all;overflow-wrap:anywhere}
+.evLinks{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.extLink{
+  display:flex;align-items:center;gap:9px;padding:10px 12px;min-height:46px;
+  border:1px solid var(--line2);border-radius:12px;background:#0e1728;
+  color:var(--text);text-decoration:none;transition:border-color .14s, background .14s, transform .14s;
+  -webkit-tap-highlight-color:transparent;
+}
+.extLink:hover,.extLink:focus-visible{border-color:var(--gold);background:#16223a}
+.extLink:active{transform:scale(.99)}
+.extIcon{font-size:17px;flex:0 0 auto;line-height:1}
+.extTxt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;gap:1px}
+.extSrc{font-size:10.5px;color:var(--gold);font-weight:700;letter-spacing:.03em}
+.extName{font-size:13.2px;color:#eef0f6;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.extArrow{color:var(--gold);font-size:14px;flex:0 0 auto}
+.evSrcNote{margin:7px 0 0;font-size:11px;color:var(--dim);line-height:1.5}
+
+/* ── 관계 지도 ── */
+.graphBar{
+  max-width:1200px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:11px;overflow:hidden;background:#0c1424}
+.seg button{
+  border:0;background:transparent;color:var(--muted);padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;
+}
+.seg button.on{background:linear-gradient(180deg,#2b3f6b,#1b2b4d);color:var(--gold2)}
+.gctrl{margin-left:auto;display:flex;gap:6px}
+.gctrl button{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#0f1622;
+  color:var(--text);font-size:17px;cursor:pointer;line-height:1;
+}
+.gctrl button#zoomFit{width:auto;padding:0 11px;font-size:12px}
+.gctrl button:hover{border-color:var(--line2)}
+.relBar{max-width:1200px;margin:0 auto;padding:0 14px 6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.relBar::-webkit-scrollbar{display:none}
+.relBtn{
+  font-size:11.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#0f1622;
+  color:var(--muted);white-space:nowrap;cursor:pointer;min-height:30px;flex:0 0 auto;
+}
+.relBtn.on{background:linear-gradient(180deg,#3a2f12,#2a2208);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.graphWrap{max-width:1200px;margin:0 auto;padding:0 10px}
+#graph{
+  display:block;width:100%;height:min(62vh, 600px);min-height:330px;
+  background:radial-gradient(circle at 50% 45%, #16203a, #090e1b 74%);
+  border:1px solid var(--line);border-radius:18px;
+  touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#graph:active{cursor:grabbing}
+#graph text{
+  font-family:var(--sans);pointer-events:none;-webkit-user-select:none;user-select:none;
+}
+.g-node{cursor:pointer}
+.g-edge-label{cursor:pointer}
+.gHint{margin-left:auto;font-size:10.5px;color:var(--dim);line-height:1.4}
+.graphInfo{
+  max-width:1200px;margin:10px auto 0;padding:0 14px;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted);min-height:36px;
+}
+.graphInfo .who{color:var(--gold2);font-weight:700;font-size:15px}
+.graphInfo .whoSub{color:var(--muted)}
+.pairDash{color:var(--dim)}
+.pairLines{flex-basis:100%;display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.pairLine{font-size:12.5px;color:#cbd6ea;display:flex;flex-wrap:wrap;align-items:center;gap:5px;line-height:1.45}
+.pairDesc{color:var(--muted)}
+.miniBtn{
+  border:1px solid var(--line2);background:#0f1622;color:var(--text);font-size:11.5px;
+  padding:5px 9px;border-radius:9px;cursor:pointer;min-height:30px;white-space:nowrap;
+}
+.miniBtn:hover{border-color:var(--gold)}
+.miniBtn.gold{background:linear-gradient(92deg,#e8c778,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.graphList{max-width:1200px;margin:8px auto 34px;padding:0 14px;display:flex;flex-direction:column;gap:6px}
+.relHead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);padding:3px 3px 2px}
+.relHead b{color:var(--gold2)}
+.relHeadHint{color:var(--dim)}
+.relRow{
+  display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:12px;background:#0d1626;cursor:pointer;transition:border-color .14s, background .14s;
+}
+.relRow:hover{border-color:var(--line2);background:#111c31}
+.relRow.storyRow{border-left:3px solid #8a6535}
+.relRow .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rowArrow{margin-left:auto;font-size:17px;opacity:.85}
+.relRow .desc{margin:0;font-size:12.5px;color:#bcc8de;line-height:1.45}
+
+/* ── 꼬리말 ── */
+.foot{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:10px 16px 30px;border-top:1px solid rgba(255,255,255,.05)}
+.foot p{margin:8px 0 0;font-size:11px;color:var(--dim);line-height:1.6;text-align:center}
+
+/* ── 반응형 ── */
+@media (max-width:640px){
+  .inner{padding:7px 10px 0}
+  h1{font-size:15.5px}
+  .sub{font-size:9.5px}
+  .mark{width:31px;height:31px;font-size:16px}
+  .searchWrap{flex:1 1 100%;order:3}
+  .bar{gap:8px}
+  .tabs{margin-top:4px}
+  .tab{font-size:13.5px;padding:8px 4px 7px}
+  .eraBar{padding:8px 10px 0}
+  .toolbar{padding:8px 10px 2px}
+  .hint{padding:2px 12px 0}
+  .board{padding:8px 10px 20px;gap:10px}
+  .col{flex-basis:min(88vw, 344px)}
+  .legend .lg{font-size:10.5px}
+  .sheet{padding:0 13px calc(16px + env(safe-area-inset-bottom))}
+  .sheetName{font-size:20px}
+  .sheetEm{width:54px;height:54px;font-size:29px}
+  .famLabel{flex-basis:64px;font-size:10.5px}
+  #graph{height:min(58vh, 520px);min-height:320px}
+  .gHint{flex-basis:100%;margin-left:0}
+  .graphList{padding:0 10px}
+  .evCard{padding:11px 12px}
+  .evTitle{font-size:15.5px}
+  .evBlock{padding:9px 11px 10px}
+  .evBlock p{font-size:13.2px;line-height:1.66}
+}
+@media (min-width:1240px){
+  .col{flex:1 1 220px;max-width:360px}
+  .board{overflow-x:visible}
+  .boardWrap{padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px;color:#f3eee2;background:#121826">이 페이지는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<header class="top">
+  <div class="inner">
+    <div class="bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">科</span>
+        <div class="brandTxt">
+          <h1>과학자 계보</h1>
+          <p class="sub" id="statLine">고대부터 20세기까지 70명</p>
+        </div>
+      </div>
+      <div class="searchWrap">
+        <span class="searchIcon" aria-hidden="true">🔍</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="검색 — 뉴턴, 아인슈타인, DNA, 전기…" aria-label="과학자 이름·분야·업적 검색">
+        <button id="qclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        <div id="results" class="results" hidden role="listbox" aria-label="검색 결과"></div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab on" data-tab="board" role="tab" aria-selected="true" type="button">🔬 인물</button>
+      <button class="tab" data-tab="graph" role="tab" aria-selected="false" type="button">🕸 관계 지도</button>
+      <button class="tab" data-tab="events" role="tab" aria-selected="false" type="button">📜 사건</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tab-board" class="tabpane" role="tabpanel" aria-label="분야별 인물">
+    <div class="eraBar" id="eraBar" role="group" aria-label="시대 필터"></div>
+    <div class="toolbar">
+      <div class="legend" aria-label="역할 색 안내">
+        <span class="lg"><i style="background:#7fb0e8"></i>물리학자</span>
+        <span class="lg"><i style="background:#f39244"></i>화학자</span>
+        <span class="lg"><i style="background:#8ed18a"></i>생명과학자</span>
+        <span class="lg"><i style="background:#63c9ea"></i>지구과학·천문</span>
+        <span class="lg"><i style="background:#f0a0c0"></i>의학자</span>
+        <span class="lg"><i style="background:#e9c86e"></i>수학·기술</span>
+      </div>
+      <div class="toolBtns">
+        <button id="expandAll" class="tbtn" type="button">분야 모두 펼치기</button>
+        <button id="collapseAll" class="tbtn" type="button">분야 모두 접기</button>
+      </div>
+    </div>
+    <p class="hint">카드를 누르면 상세 · 위의 <b>분야</b>를 누르면 그 분야만 보기 · 이름·분야·업적으로 검색</p>
+    <div class="boardWrap">
+      <div id="board" class="board" aria-label="분야별 인물"></div>
+    </div>
+  </section>
+
+  <section id="tab-graph" class="tabpane" role="tabpanel" aria-label="관계 지도" hidden>
+    <div class="graphBar">
+      <div class="seg" role="group" aria-label="지도 방식">
+        <button id="modeEgo" class="on" type="button">인물 중심</button>
+        <button id="modeAll" type="button">전체 지도</button>
+      </div>
+      <div class="gctrl">
+        <button id="zoomOut" type="button" aria-label="축소">－</button>
+        <button id="zoomIn" type="button" aria-label="확대">＋</button>
+        <button id="zoomFit" type="button">맞춤</button>
+      </div>
+    </div>
+    <div class="relBar" id="relBar" role="group" aria-label="관계 유형 필터"></div>
+    <div class="graphWrap">
+      <svg id="graph" role="img" aria-label="인물 관계 그래프" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div id="graphInfo" class="graphInfo"></div>
+    <div id="graphList" class="graphList"></div>
+  </section>
+
+  <section id="tab-events" class="tabpane" role="tabpanel" aria-label="주요 사건" hidden>
+    <div class="eventsHead">
+      <h2 class="paneTitle">과학 발견 연표</h2>
+      <p class="paneLead">기원전 3세기 지구 둘레 측정부터 20세기 DNA 이중나선까지, 꼭 알아야 할 30가지 발견. 사건을 누르면 배경·원인, 전개, 결과·영향과 참여 인물, 함께 볼 자료 링크가 나옵니다.</p>
+      <div id="eventsFilter" class="eventsFilter" role="group" aria-label="시대별 필터"></div>
+    </div>
+    <div id="events" class="events"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>교과서에 나오는 과학자들의 업적과 관계를 정리 · 전설이나 추정은 ‘더 알아보기’에 짧게 표시<br>외부 라이브러리 없이 한 파일로 동작 — 오프라인에서도 열립니다. <br>사건의 ‘더 알아보기’ 링크(위키백과)는 인터넷이 있을 때 열립니다.</p>
+</footer>
+
+<div id="overlay" class="overlay" hidden></div>
+<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="상세 정보" hidden></aside>
+
+<script>
+'use strict';
+// ─────────────────────────────────────────────────────────────
+//  한국사 인물 관계도 — 데이터
+//  필드: id, ko, sub?, hanja?, life, type, col, sym, symName, role, blurb, note?, tags[], parents[], consorts[]
+//  type: myth | king | queen | general | scholar | monk | artist | scientist | activist
+//  col : ancient | northsouth | goryeo | joseon1 | joseon2 | modern
+// ─────────────────────────────────────────────────────────────
+const TYPES = {"phys": {"label": "물리학자", "color": "#7fb0e8"}, "chem": {"label": "화학자", "color": "#f39244"}, "bio": {"label": "생명과학자", "color": "#8ed18a"}, "earth": {"label": "지구과학·천문", "color": "#63c9ea"}, "med": {"label": "의학자", "color": "#f0a0c0"}, "tech": {"label": "수학·기술", "color": "#e9c86e"}};
+const COLS = [{"key": "phys", "title": "물리학", "sub": "힘·빛·전기·원자를 연구", "period": "고대~20세기", "color": "#7fb0e8", "icon": "⚛️"}, {"key": "chem", "title": "화학", "sub": "물질의 성질과 변화를 연구", "period": "18~20세기", "color": "#f39244", "icon": "🧪"}, {"key": "bio", "title": "생명과학", "sub": "생물·세포·유전을 연구", "period": "17~20세기", "color": "#8ed18a", "icon": "🧬"}, {"key": "earth", "title": "지구과학·천문", "sub": "지구와 우주를 관찰", "period": "고대~20세기", "color": "#63c9ea", "icon": "🔭"}, {"key": "med", "title": "의학", "sub": "몸·병·백신을 연구", "period": "고대~20세기", "color": "#f0a0c0", "icon": "🩺"}, {"key": "tech", "title": "수학·기술", "sub": "수학과 발명의 역사", "period": "고대~20세기", "color": "#e9c86e", "icon": "⚙️"}];
+const EV_ERAS = ["전체", "고대", "과학 혁명", "계몽·산업", "19세기", "20세기"];
+const REL_CATS = [{"key": "all", "label": "전체"}, {"key": "family", "label": "가족·결혼"}, {"key": "mentor", "label": "스승·제자"}, {"key": "influence", "label": "영향·계승"}, {"key": "rival", "label": "논쟁·대립"}, {"key": "collab", "label": "협력·동시대"}];
+const P = [{"id": "archimedes", "ko": "아르키메데스", "sub": "Archimedes", "life": "기원전 287?~212", "type": "phys", "col": "phys", "sym": "🛁", "symName": "부력", "role": "부력과 지레의 원리를 밝힌 고대 과학자", "blurb": "욕조에 들어가 물이 넘치는 것을 보고 부력의 원리를 깨달았다는 이야기가 전한다.", "note": "지레의 원리도 연구해 '나에게 지렛대와 설 자리만 주시오'라고 말했다는 이야기가 있다. 수학과 기계 연구에도 큰 업적을 남겼다.", "tags": ["물리", "부력", "지레", "고대 그리스"], "parents": [], "consorts": []}, {"id": "galileo", "ko": "갈릴레이", "sub": "Galileo Galilei", "life": "1564~1642", "type": "phys", "col": "phys", "sym": "🔭", "symName": "망원경", "role": "망원경으로 하늘을 관찰한 과학자", "blurb": "망원경으로 목성의 위성과 태양 흑점을 관찰해 지동설을 뒷받침했고, 낙하 운동과 관성의 개념을 연구했다.", "note": "교회의 압박으로 지동설을 포기하는 재판을 받았다. '그래도 지구는 돈다'는 말은 후대에 붙은 전설로 알려져 있다.", "tags": ["물리", "천문", "망원경", "지동설", "관성", "낙하"], "parents": [], "consorts": []}, {"id": "pascal", "ko": "파스칼", "sub": "Blaise Pascal", "life": "1623~1662", "type": "phys", "col": "phys", "sym": "🎲", "symName": "압력과 확률", "role": "유체의 압력 원리를 밝힌 과학자", "blurb": "유체에 준 압력은 모든 방향으로 똑같이 전해진다는 파스칼의 원리를 세웠다.", "note": "수학에서 확률론을 세우는 데에도 기여했고, 계산기를 만드는 연구도 했다.", "tags": ["물리", "파스칼의 원리", "압력", "확률"], "parents": [], "consorts": []}, {"id": "newton", "ko": "뉴턴", "sub": "Isaac Newton", "life": "1643~1727", "type": "phys", "col": "phys", "sym": "🍎", "symName": "사과와 낙하", "role": "만유인력과 운동 법칙을 세운 과학자", "blurb": "사과가 떨어지는 것을 보고 만유인력을 생각했다는 이야기로 유명하며, 운동 3법칙과 만유인력의 법칙을 세웠다.", "note": "『자연철학의 수학적 원리』(1687)에 연구를 정리했다. 핼리가 출판을 도왔다.", "tags": ["물리", "만유인력", "운동법칙", "프린키피아", "빛"], "parents": [], "consorts": []}, {"id": "volt", "ko": "볼타", "sub": "Alessandro Volta", "life": "1745~1827", "type": "phys", "col": "phys", "sym": "🔋", "symName": "볼타 전지", "role": "전지를 만든 과학자", "blurb": "1800년 금속판을 겹쳐 쌓아 처음으로 계속 전기를 흐르게 하는 전지를 만들었다.", "note": "전압의 단위 '볼트(V)'는 그의 이름을 딴 것이다.", "tags": ["물리", "전지", "전기", "볼트"], "parents": [], "consorts": []}, {"id": "ampere", "ko": "앙페르", "sub": "André-Marie Ampère", "life": "1775~1836", "type": "phys", "col": "phys", "sym": "🧲", "symName": "전류와 자기", "role": "전류와 자기장의 관계를 밝힌 과학자", "blurb": "전류가 흐르는 도선 주위에 자기장이 생긴다는 것을 연구해 전자기학의 기초를 세웠다.", "note": "전류의 단위 '암페어(A)'는 그의 이름을 딴 것이다.", "tags": ["물리", "전류", "자기장", "전자기학"], "parents": [], "consorts": []}, {"id": "ohm", "ko": "옴", "sub": "Georg Ohm", "life": "1789~1854", "type": "phys", "col": "phys", "sym": "⚡", "symName": "옴의 법칙", "role": "옴의 법칙을 밝힌 과학자", "blurb": "1827년 전압과 전류, 저항 사이의 관계를 나타내는 옴의 법칙을 발표했다.", "note": "저항의 단위 '옴(Ω)'은 그의 이름을 딴 것이다.", "tags": ["물리", "옴의 법칙", "전압", "저항"], "parents": [], "consorts": []}, {"id": "faraday", "ko": "패러데이", "sub": "Michael Faraday", "life": "1791~1867", "type": "phys", "col": "phys", "sym": "🧲", "symName": "전자기 유도", "role": "전자기 유도를 발견한 과학자", "blurb": "1831년 자석과 코일의 움직임으로 전류가 생기는 전자기 유도를 발견해 발전기의 바탕을 열었다.", "note": "책 제본소의 수습공에서 시작해 데이비의 제자가 되었다. 실험을 매우 소중히 여겼다.", "tags": ["물리", "전자기 유도", "발전기", "전기"], "parents": [], "consorts": []}, {"id": "maxwell", "ko": "맥스웰", "sub": "James Clerk Maxwell", "life": "1831~1879", "type": "phys", "col": "phys", "sym": "🌈", "symName": "빛의 전자기파", "role": "전자기 이론을 세운 과학자", "blurb": "전기와 자기의 법칙을 수식으로 정리하고, 빛이 전자기파라는 것을 밝혔다.", "note": "맥스웰 방정식은 오늘날 전자기학의 기본이 되었다.", "tags": ["물리", "전자기파", "빛", "맥스웰 방정식"], "parents": [], "consorts": []}, {"id": "roentgen", "ko": "뢴트겐", "sub": "Wilhelm Röntgen", "life": "1845~1923", "type": "phys", "col": "phys", "sym": "🦴", "symName": "X선", "role": "X선을 발견한 과학자", "blurb": "1895년 음극선 실험 중 손 뼈가 비치는 알 수 없는 빛을 발견해 X선이라 이름 지었다.", "note": "1901년 첫 노벨 물리학상을 받았다. X선은 오늘날 병원의 영상 검사에 널리 쓰인다.", "tags": ["물리", "X선", "방사선", "노벨상"], "parents": [], "consorts": []}, {"id": "planck", "ko": "플랑크", "sub": "Max Planck", "life": "1858~1947", "type": "phys", "col": "phys", "sym": "🟣", "symName": "에너지 양자", "role": "양자 가설을 세운 과학자", "blurb": "1900년 에너지가 아주 작은 덩어리(양자)로 나뉜다고 생각하면 빛의 성질을 설명할 수 있음을 보였다.", "note": "이 생각이 양자역학의 출발점이 되었다.", "tags": ["물리", "양자", "플랑크 상수", "양자역학"], "parents": [], "consorts": []}, {"id": "einstein", "ko": "아인슈타인", "sub": "Albert Einstein", "life": "1879~1955", "type": "phys", "col": "phys", "sym": "🚀", "symName": "E=mc²", "role": "상대성 이론을 세운 과학자", "blurb": "1905년 특수 상대성 이론과 광전효과를, 1915년 일반 상대성 이론을 발표해 시간과 공간에 대한 생각을 바꾸었다.", "note": "광전효과 연구로 1921년 노벨 물리학상을 받았다. E=mc²는 질량과 에너지가 서로 바뀔 수 있다는 뜻이다.", "tags": ["물리", "상대성", "광전효과", "E=mc2", "노벨상"], "parents": [], "consorts": []}, {"id": "rutherford", "ko": "러더퍼드", "sub": "Ernest Rutherford", "life": "1871~1937", "type": "phys", "col": "phys", "sym": "🎯", "symName": "원자핵", "role": "원자핵을 발견한 과학자", "blurb": "1911년 알파입자를 얇은 금박에 쏘는 실험으로 원자 가운데에 작고 무거운 원자핵이 있다는 것을 밝혔다.", "note": "'원자핵 물리학의 아버지'로 불린다.", "tags": ["물리", "원자핵", "알파입자", "방사선"], "parents": [], "consorts": []}, {"id": "bohr", "ko": "보어", "sub": "Niels Bohr", "life": "1885~1962", "type": "phys", "col": "phys", "sym": "⚛️", "symName": "보어 원자 모형", "role": "원자 모형을 세운 과학자", "blurb": "전자가 정해진 궤도에서만 돈다는 원자 모형을 제시해 양자역학의 발전에 기여했다.", "note": "러더퍼드 밑에서 연구했고, 하이젠베르크의 스승이었다. 양자역학 해석을 두고 아인슈타인과 오래 논쟁했다.", "tags": ["물리", "원자 모형", "양자역학", "코펜하겐"], "parents": [], "consorts": []}, {"id": "heisenberg", "ko": "하이젠베르크", "sub": "Werner Heisenberg", "life": "1901~1976", "type": "phys", "col": "phys", "sym": "❓", "symName": "불확정성", "role": "불확정성 원리를 밝힌 과학자", "blurb": "1927년 전자의 위치와 속도를 동시에 정확히 알 수 없다는 불확정성 원리를 발표했다.", "note": "보어와 함께 양자역학의 '코펜하겐 해석'을 이끌었다.", "tags": ["물리", "양자역학", "불확정성", "코펜하겐"], "parents": [], "consorts": []}, {"id": "schrodinger", "ko": "슈뢰딩거", "sub": "Erwin Schrödinger", "life": "1887~1961", "type": "phys", "col": "phys", "sym": "🐈", "symName": "고양이", "role": "파동역학을 세운 과학자", "blurb": "전자를 파동으로 설명하는 방정식을 만들어 양자역학의 한 갈래를 열었다.", "note": "'슈뢰딩거의 고양이'는 양자역학의 이상한 성질을 설명하려고 만든 생각 실험이다.", "tags": ["물리", "양자역학", "파동역학", "고양이"], "parents": [], "consorts": []}, {"id": "hawking", "ko": "호킹", "sub": "Stephen Hawking", "life": "1942~2018", "type": "phys", "col": "phys", "sym": "🕳️", "symName": "블랙홀", "role": "블랙홀을 연구한 과학자", "blurb": "블랙홀이 아주 작은 입자를 내보낸다는 '호킹 복사'를 밝히고, 우주와 블랙홀의 비밀을 연구했다.", "note": "몸의 근육이 서서히 움직이지 않는 병을 앓으면서도 연구를 이어 갔다.", "tags": ["물리", "블랙홀", "우주", "호킹 복사"], "parents": [], "consorts": []}, {"id": "priestley", "ko": "프리스틀리", "sub": "Joseph Priestley", "life": "1733~1804", "type": "chem", "col": "chem", "sym": "🫧", "symName": "산소", "role": "산소를 발견한 화학자", "blurb": "1774년 수은 산화물을 가열해 촛불이 더 밝게 타는 기체를 얻었고, 이것이 산소였다.", "note": "산소라는 이름은 뒤에 라부아지에가 붙였다.", "tags": ["화학", "산소", "기체"], "parents": [], "consorts": []}, {"id": "lavoisier", "ko": "라부아지에", "sub": "Antoine Lavoisier", "life": "1743~1794", "type": "chem", "col": "chem", "sym": "⚖️", "symName": "질량 보존", "role": "질량 보존의 법칙을 세운 화학자", "blurb": "화학 반응 전후에 물질의 전체 질량은 변하지 않는다는 질량 보존의 법칙을 정리하고 산소의 역할을 밝혔다.", "note": "화학 반응을 정확히 재어 연구해 '근대 화학의 아버지'로 불린다.", "tags": ["화학", "질량보존", "산소", "연소"], "parents": [], "consorts": []}, {"id": "dalton", "ko": "돌턴", "sub": "John Dalton", "life": "1766~1844", "type": "chem", "col": "chem", "sym": "🔵", "symName": "원자설", "role": "원자설을 세운 화학자", "blurb": "모든 물질은 더 이상 나뉘지 않는 작은 입자인 원자로 되어 있다고 주장했다.", "note": "1803년 무렵 원자설을 정리해 근대 화학의 기초를 놓았다.", "tags": ["화학", "원자설", "원자"], "parents": [], "consorts": []}, {"id": "avogadro", "ko": "아보가드로", "sub": "Amedeo Avogadro", "life": "1776~1856", "type": "chem", "col": "chem", "sym": "🎈", "symName": "분자", "role": "분자 개념을 제시한 화학자", "blurb": "같은 온도와 압력에서 같은 부피의 기체에는 같은 수의 분자가 들어 있다고 주장했다.", "note": "아보가드로 수(6.02×10²³)는 그의 이름을 딴 것이다.", "tags": ["화학", "아보가드로", "분자", "기체"], "parents": [], "consorts": []}, {"id": "davy", "ko": "데이비", "sub": "Humphry Davy", "life": "1778~1829", "type": "chem", "col": "chem", "sym": "🔌", "symName": "전기 분해", "role": "전기로 새 원소를 찾은 화학자", "blurb": "볼타 전지로 물질에 전기를 흘려 나트륨·칼륨 같은 새 원소를 분리해 냈다.", "note": "패러데이를 제자로 받아들여 과학자의 길로 이끌었다.", "tags": ["화학", "전기분해", "나트륨", "원소"], "parents": [], "consorts": []}, {"id": "kekule", "ko": "케쿨레", "sub": "August Kekulé", "life": "1829~1896", "type": "chem", "col": "chem", "sym": "⬡", "symName": "벤젠 고리", "role": "벤젠의 고리 구조를 밝힌 화학자", "blurb": "탄소 원자가 고리 모양으로 이어진 벤젠의 구조를 밝혀 유기 화학의 기초를 세웠다.", "note": "뱀이 자기 꼬리를 무는 꿈을 꾸고 벤젠 고리를 생각했다는 이야기가 전한다.", "tags": ["화학", "벤젠", "분자구조", "유기화학"], "parents": [], "consorts": []}, {"id": "mendeleev", "ko": "멘델레예프", "sub": "Dmitri Mendeleev", "life": "1834~1907", "type": "chem", "col": "chem", "sym": "🧮", "symName": "주기율표", "role": "주기율표를 만든 화학자", "blurb": "1869년 원소를 원자량 순서로 늘어놓아 비슷한 성질이 주기적으로 나타난다는 주기율표를 만들었다.", "note": "아직 발견되지 않은 원소의 자리를 비워 두고 성질을 예측해 맞혔다.", "tags": ["화학", "주기율표", "원소"], "parents": [], "consorts": []}, {"id": "nobel", "ko": "노벨", "sub": "Alfred Nobel", "life": "1833~1896", "type": "chem", "col": "chem", "sym": "🎖️", "symName": "다이너마이트", "role": "다이너마이트를 발명한 화학자", "blurb": "1867년 폭약인 다이너마이트를 발명해 터널과 철도 공사를 쉽게 했다.", "note": "유언으로 남긴 유산으로 노벨상이 만들어졌다.", "tags": ["화학", "다이너마이트", "노벨상"], "parents": [], "consorts": []}, {"id": "pierre", "ko": "피에르 퀴리", "sub": "Pierre Curie", "life": "1859~1906", "type": "chem", "col": "chem", "sym": "🧲", "symName": "압전효과", "role": "퀴리 부부의 남편, 물리·화학자", "blurb": "결정에 힘을 주면 전기가 생기는 압전효과를 발견했고, 아내 마리와 함께 방사성 원소를 연구했다.", "note": "1906년 마차 사고로 세상을 떠났다.", "tags": ["화학", "물리", "압전효과", "퀴리"], "parents": [], "consorts": ["marie"]}, {"id": "marie", "ko": "마리 퀴리", "sub": "Marie Curie", "life": "1867~1934", "type": "chem", "col": "chem", "sym": "☢️", "symName": "라듐", "role": "라듐과 폴로늄을 발견한 과학자", "blurb": "남편 피에르와 함께 우라늄 광석에서 방사성 원소인 폴로늄과 라듐을 찾아냈다.", "note": "물리학상과 화학상을 받은 최초의 여성이며, 두 번 노벨상을 받은 첫 사람이다.", "tags": ["화학", "물리", "라듐", "폴로늄", "방사선", "노벨상"], "parents": [], "consorts": ["pierre"]}, {"id": "haber", "ko": "하버", "sub": "Fritz Haber", "life": "1868~1934", "type": "chem", "col": "chem", "sym": "🌾", "symName": "암모니아", "role": "공기에서 암모니아를 만든 화학자", "blurb": "1909년 공기 속 질소로 암모니아를 만드는 방법을 개발해 질소 비료를 대량으로 만들 길을 열었다.", "note": "1918년 노벨 화학상을 받았으나, 제1차 세계대전 때 독가스 개발에 참여해 비판도 받았다.", "tags": ["화학", "암모니아", "비료", "노벨상"], "parents": [], "consorts": []}, {"id": "pauling", "ko": "폴링", "sub": "Linus Pauling", "life": "1901~1994", "type": "chem", "col": "chem", "sym": "🧬", "symName": "화학 결합", "role": "화학 결합의 성질을 밝힌 화학자", "blurb": "원자들이 어떻게 결합하는지 전자의 성질로 설명해 근대 화학 결합 이론을 세웠다.", "note": "단백질의 나선 구조를 연구했고, DNA 구조 밝히기 경쟁에서도 중요한 역할을 했다.", "tags": ["화학", "화학결합", "단백질", "노벨상"], "parents": [], "consorts": []}, {"id": "hooke", "ko": "훅", "sub": "Robert Hooke", "life": "1635~1703", "type": "bio", "col": "bio", "sym": "🔬", "symName": "세포", "role": "세포를 처음 관찰한 과학자", "blurb": "1665년 직접 만든 현미경으로 코르크를 보다가 작은 방 모양 칸을 발견하고 '세포'라 불렀다.", "note": "그가 본 것은 살아 있는 세포가 아니라 세포의 벽이었다.", "tags": ["생물", "세포", "현미경"], "parents": [], "consorts": []}, {"id": "leeuwenhoek", "ko": "레벤후크", "sub": "Antonie van Leeuwenhoek", "life": "1632~1723", "type": "bio", "col": "bio", "sym": "🦠", "symName": "미생물", "role": "미생물을 처음 관찰한 과학자", "blurb": "손수 만든 고배율 현미경으로 연못물에서 움직이는 아주 작은 생물을 처음 보았다.", "note": "옷감 장사였던 그는 정식 과학 교육 없이 현미경을 만들고 관찰한 기록을 남겼다.", "tags": ["생물", "미생물", "현미경"], "parents": [], "consorts": []}, {"id": "linnaeus", "ko": "린네", "sub": "Carl Linnaeus", "life": "1707~1778", "type": "bio", "col": "bio", "sym": "🏷️", "symName": "이명법", "role": "생물 분류 체계를 만든 과학자", "blurb": "생물마다 속과 종을 붙여 두 단어로 이름을 짓는 이명법을 제안하고 생물을 체계적으로 분류했다.", "note": "오늘날에도 학명은 린네의 이명법으로 붙인다.", "tags": ["생물", "분류", "이명법", "학명"], "parents": [], "consorts": []}, {"id": "lamarck", "ko": "라마르크", "sub": "Jean-Baptiste Lamarck", "life": "1744~1829", "type": "bio", "col": "bio", "sym": "🦒", "symName": "용불용설", "role": "진화 사상을 먼저 내놓은 과학자", "blurb": "자주 쓰는 기관은 발달하고 쓰지 않는 기관은 퇴화하며, 그 변화가 자손에 전해진다고 주장했다.", "note": "오늘날에는 틀린 설명으로 받아들여지지만, 생물이 변한다는 생각을 먼저 펼쳤다.", "tags": ["생물", "진화", "라마르크", "용불용설"], "parents": [], "consorts": []}, {"id": "schleiden", "ko": "슐라이덴", "sub": "Matthias Schleiden", "life": "1804~1881", "type": "bio", "col": "bio", "sym": "🌿", "symName": "세포설", "role": "식물 세포설을 제안한 과학자", "blurb": "식물은 모두 세포로 되어 있다고 주장해 세포설을 세우는 데 힘을 보탰다.", "note": "슈반과 함께 세포설을 정리했다.", "tags": ["생물", "세포설", "식물"], "parents": [], "consorts": []}, {"id": "schwann", "ko": "슈반", "sub": "Theodor Schwann", "life": "1810~1882", "type": "bio", "col": "bio", "sym": "🔬", "symName": "세포설", "role": "동물 세포설을 제안한 과학자", "blurb": "동물도 세포로 되어 있다는 것을 밝혀 슐라이덴과 함께 세포설을 세웠다.", "note": "'세포는 세포에서 온다'는 생각의 바탕을 마련했다.", "tags": ["생물", "세포설", "동물"], "parents": [], "consorts": []}, {"id": "darwin", "ko": "다윈", "sub": "Charles Darwin", "life": "1809~1882", "type": "bio", "col": "bio", "sym": "🐢", "symName": "갈라파고스", "role": "진화론을 세운 과학자", "blurb": "탐험선 비글호를 타고 세계를 돌며 모은 자료를 바탕으로 자연 선택에 의한 진화론을 세웠다.", "note": "1859년 『종의 기원』을 출간했다. 갈라파고스 제도의 핀치새 부리 차이가 유명하다.", "tags": ["생물", "진화", "자연선택", "종의기원", "다윈"], "parents": [], "consorts": []}, {"id": "wallace", "ko": "월리스", "sub": "Alfred Russel Wallace", "life": "1823~1913", "type": "bio", "col": "bio", "sym": "🦋", "symName": "자연 선택", "role": "자연 선택을 동시에 생각한 과학자", "blurb": "동남아시아에서 생물을 연구하던 중 다윈과 거의 같은 시기에 자연 선택에 의한 진화를 생각해 냈다.", "note": "두 사람의 연구는 1858년 함께 발표되었다.", "tags": ["생물", "진화", "자연선택", "월리스"], "parents": [], "consorts": []}, {"id": "mendel", "ko": "멘델", "sub": "Gregor Mendel", "life": "1822~1884", "type": "bio", "col": "bio", "sym": "🫛", "symName": "완두콩", "role": "유전 법칙을 밝힌 과학자", "blurb": "수도원에서 완두콩을 여러 세대 길러 유전 형질이 정해진 비율로 나타난다는 유전 법칙을 찾았다.", "note": "1866년 논문을 발표했으나 오래 잊혔다가, 1900년 무렵 다시 발견되었다.", "tags": ["생물", "유전", "완두콩", "멘델"], "parents": [], "consorts": []}, {"id": "pasteur", "ko": "파스퇴르", "sub": "Louis Pasteur", "life": "1822~1895", "type": "bio", "col": "bio", "sym": "🍷", "symName": "저온 살균", "role": "미생물 연구로 백신을 만든 과학자", "blurb": "포도주와 우유를 짧게 가열해 상하게 하는 미생물을 없애는 저온 살균법을 만들고, 광견병 백신을 개발했다.", "note": "'생명은 생명에서만 생긴다'는 것을 실험으로 보여 주었다.", "tags": ["생물", "미생물", "저온살균", "백신", "광견병"], "parents": [], "consorts": []}, {"id": "morgan", "ko": "모건", "sub": "Thomas Hunt Morgan", "life": "1866~1945", "type": "bio", "col": "bio", "sym": "🪰", "symName": "초파리", "role": "염색체 유전 이론을 세운 과학자", "blurb": "초파리를 길러 눈 색깔 같은 형질이 염색체를 통해 유전된다는 것을 밝혔다.", "note": "1933년 노벨 생리·의학상을 받았다.", "tags": ["생물", "유전", "초파리", "염색체", "노벨상"], "parents": [], "consorts": []}, {"id": "franklin", "ko": "프랭클린", "sub": "Rosalind Franklin", "life": "1920~1958", "type": "bio", "col": "bio", "sym": "📸", "symName": "X선 사진", "role": "DNA의 X선 사진을 찍은 과학자", "blurb": "1952년 DNA에 X선을 쪼여 찍은 사진으로 DNA가 나선 구조라는 중요한 단서를 남겼다.", "note": "그 사진('포토 51')이 왓슨과 크릭의 이중나선 모델을 세우는 데 큰 도움이 되었다.", "tags": ["생물", "DNA", "X선", "프랭클린"], "parents": [], "consorts": []}, {"id": "watson", "ko": "왓슨", "sub": "James Watson", "life": "1928~", "type": "bio", "col": "bio", "sym": "🧬", "symName": "이중나선", "role": "DNA 이중나선 구조를 밝힌 과학자", "blurb": "1953년 크릭과 함께 DNA가 두 가닥이 꼬인 이중나선 구조라는 것을 밝혔다.", "note": "1962년 노벨 생리·의학상을 받았다.", "tags": ["생물", "DNA", "이중나선", "노벨상"], "parents": [], "consorts": []}, {"id": "crick", "ko": "크릭", "sub": "Francis Crick", "life": "1916~2004", "type": "bio", "col": "bio", "sym": "🧬", "symName": "이중나선", "role": "DNA 이중나선 구조를 밝힌 과학자", "blurb": "왓슨과 함께 DNA의 이중나선 구조를 밝혀 유전 정보가 어떻게 복사되는지 설명할 길을 열었다.", "note": "1962년 노벨 생리·의학상을 받았다.", "tags": ["생물", "DNA", "이중나선", "노벨상"], "parents": [], "consorts": []}, {"id": "eratosthenes", "ko": "에라토스테네스", "sub": "Eratosthenes", "life": "기원전 276?~194", "type": "earth", "col": "earth", "sym": "🌍", "symName": "지구 둘레", "role": "지구 둘레를 계산한 고대 학자", "blurb": "하지 날 같은 시각에 두 도시에서 해 그림자 길이가 다른 것을 이용해 지구 둘레를 계산했다.", "note": "오늘날 측정값과 비슷한 결과를 냈다는 평가를 받는다.", "tags": ["지구과학", "지구 둘레", "천문", "고대 그리스"], "parents": [], "consorts": []}, {"id": "copernicus", "ko": "니콜라우스 코페르니쿠스", "sub": "Nicolaus Copernicus", "life": "1473~1543", "type": "earth", "col": "earth", "sym": "☀️", "symName": "지동설", "role": "지동설을 주장한 천문학자", "blurb": "지구가 우주의 중심이 아니라 태양 주위를 돈다는 지동설을 주장해 천문학의 생각을 바꾸었다.", "note": "죽기 직전인 1543년 『천구의 회전에 관하여』를 출간했다.", "tags": ["천문", "지동설", "태양", "니콜라우스 코페르니쿠스"], "parents": [], "consorts": []}, {"id": "kepler", "ko": "요하네스 케플러", "sub": "Johannes Kepler", "life": "1571~1630", "type": "earth", "col": "earth", "sym": "🪐", "symName": "타원 궤도", "role": "행성 운동 법칙을 세운 천문학자", "blurb": "행성이 태양 주위를 타원 궤도로 돌고, 가까울수록 빠르게 움직인다는 세 가지 행성 운동 법칙을 세웠다.", "note": "케플러 법칙은 뒤에 뉴턴의 만유인력 법칙으로 설명되었다.", "tags": ["천문", "요하네스 케플러", "타원궤도", "행성"], "parents": [], "consorts": []}, {"id": "halley", "ko": "할리", "sub": "Edmond Halley", "life": "1656~1742", "type": "earth", "col": "earth", "sym": "☄️", "symName": "혜성", "role": "혜성의 주기를 계산한 천문학자", "blurb": "1705년 혜성이 태양 주위를 오가는 길을 계산해 76년마다 돌아온다는 것을 예측했다.", "note": "그 혜성은 오늘날 '핼리 혜성'으로 불린다. 뉴턴의 『프린키피아』 출판을 도왔다.", "tags": ["천문", "혜성", "핼리혜성"], "parents": [], "consorts": []}, {"id": "herschel", "ko": "허셜", "sub": "William Herschel", "life": "1738~1822", "type": "earth", "col": "earth", "sym": "🔭", "symName": "천왕성", "role": "천왕성을 발견한 천문학자", "blurb": "1781년 직접 만든 망원경으로 하늘을 관찰하다가 태양계의 새로운 행성 천왕성을 발견했다.", "note": "누이 캐롤라인 허셜과 함께 별과 성운을 꼼꼼히 기록했다.", "tags": ["천문", "천왕성", "망원경"], "parents": [], "consorts": []}, {"id": "lyell", "ko": "라이엘", "sub": "Charles Lyell", "life": "1797~1875", "type": "earth", "col": "earth", "sym": "🪨", "symName": "동일과정설", "role": "동일과정설을 주장한 지질학자", "blurb": "지금 일어나는 물·바람·화산의 작용이 아주 오랜 시간 쌓이면 지층을 만든다는 동일과정설을 주장했다.", "note": "『지질학 원리』(1830)를 썼고, 다윈에게 큰 영향을 주었다.", "tags": ["지구과학", "지질학", "동일과정설", "라이엘"], "parents": [], "consorts": []}, {"id": "wegener", "ko": "베게너", "sub": "Alfred Wegener", "life": "1880~1930", "type": "earth", "col": "earth", "sym": "🌍", "symName": "대륙 이동", "role": "대륙 이동설을 주장한 과학자", "blurb": "1912년 대륙들이 오랜 세월에 걸쳐 천천히 움직였다는 대륙 이동설을 주장했다.", "note": "당시에는 인정받지 못했지만, 뒤에 판 구조론으로 이어졌다.", "tags": ["지구과학", "대륙이동", "판구조론"], "parents": [], "consorts": []}, {"id": "hubble", "ko": "허블", "sub": "Edwin Hubble", "life": "1889~1953", "type": "earth", "col": "earth", "sym": "🌌", "symName": "우주팽창", "role": "우주 팽창을 발견한 천문학자", "blurb": "1929년 멀리 있는 은하일수록 더 빠르게 멀어진다는 것을 관찰해 우주가 팽창한다는 것을 보였다.", "note": "허블 우주 망원경은 그의 이름을 딴 것이다.", "tags": ["천문", "우주팽창", "은하", "허블"], "parents": [], "consorts": []}, {"id": "hippocrates", "ko": "히포크라테스", "sub": "Hippocrates", "life": "기원전 460?~370?", "type": "med", "col": "med", "sym": "🩺", "symName": "의학의 아버지", "role": "서양 의학의 아버지", "blurb": "병이 신의 벌이 아니라 몸의 자연스러운 원인에서 생긴다고 보고, 관찰과 기록을 중요하게 여겼다.", "note": "의사가 지켜야 할 약속인 '히포크라테스 선서'는 그의 이름을 딴 것이다.", "tags": ["의학", "히포크라테스", "의학의 아버지"], "parents": [], "consorts": []}, {"id": "galen", "ko": "갈레노스", "sub": "Galen", "life": "129~216? (추정)", "type": "med", "col": "med", "sym": "📜", "symName": "고대 의학", "role": "고대 로마의 의사", "blurb": "해부와 생리, 약에 관한 많은 책을 남겨 1,000년 넘게 서양 의학의 기본이 되었다.", "note": "동물 해부 자료를 사람 몸에 적용해 뒤에 베살리우스가 오류를 바로잡았다.", "tags": ["의학", "고대 로마", "해부"], "parents": [], "consorts": []}, {"id": "vesalius", "ko": "안드레아스 베살리우스", "sub": "Andreas Vesalius", "life": "1514~1564", "type": "med", "col": "med", "sym": "🦴", "symName": "해부학", "role": "인체 해부학을 바로 세운 의사", "blurb": "1543년 사람의 몸을 직접 해부해 관찰한 결과를 정리해 근대 해부학을 세웠다.", "note": "갈레노스의 설명이 사람 몸과 다르다는 것을 밝혔다.", "tags": ["의학", "해부학", "인체", "안드레아스 베살리우스"], "parents": [], "consorts": []}, {"id": "harvey", "ko": "하비", "sub": "William Harvey", "life": "1578~1657", "type": "med", "col": "med", "sym": "❤️", "symName": "혈액 순환", "role": "혈액 순환을 밝힌 의사", "blurb": "1628년 피가 심장에서 나와 온몸을 돌고 다시 심장으로 돌아온다는 혈액 순환을 밝혔다.", "note": "직접 실험과 계산으로 오래된 생각을 바로잡았다.", "tags": ["의학", "혈액순환", "심장"], "parents": [], "consorts": []}, {"id": "jenner", "ko": "제너", "sub": "Edward Jenner", "life": "1749~1823", "type": "med", "col": "med", "sym": "💉", "symName": "천연두 백신", "role": "백신을 처음 만든 의사", "blurb": "1796년 소의 우두를 앓은 사람은 천연두에 걸리지 않는다는 것을 이용해 첫 백신 접종을 했다.", "note": "라틴어로 소를 뜻하는 '백신(vaccine)'이라는 말도 여기서 나왔다.", "tags": ["의학", "백신", "천연두", "예방접종"], "parents": [], "consorts": []}, {"id": "semmelweis", "ko": "셈멜바이스", "sub": "Ignaz Semmelweis", "life": "1818~1865", "type": "med", "col": "med", "sym": "🧼", "symName": "손 씻기", "role": "손 씻기의 중요성을 밝힌 의사", "blurb": "1847년 의사들이 손을 씻고 산모를 돌보면 출산 후 열병으로 죽는 사람이 크게 줄어든다는 것을 보였다.", "note": "당시에는 인정받지 못했지만, 뒤에 세균 이론으로 옳았음이 밝혀졌다.", "tags": ["의학", "손씻기", "감염", "산모"], "parents": [], "consorts": []}, {"id": "koch", "ko": "코흐", "sub": "Robert Koch", "life": "1843~1910", "type": "med", "col": "med", "sym": "🔬", "symName": "결핵균", "role": "결핵균을 찾아낸 의사", "blurb": "1882년 결핵균을, 1883년 콜레라균을 찾아내 병이 미생물 때문에 생긴다는 것을 보여 주었다.", "note": "1905년 노벨 생리·의학상을 받았다.", "tags": ["의학", "결핵", "콜레라", "세균", "노벨상"], "parents": [], "consorts": []}, {"id": "fleming", "ko": "플레밍", "sub": "Alexander Fleming", "life": "1881~1955", "type": "med", "col": "med", "sym": "💊", "symName": "페니실린", "role": "페니실린을 발견한 의사", "blurb": "1928년 푸른곰팡이 주위에서 세균이 죽는 것을 보고 항생제 페니실린을 발견했다.", "note": "페니실린 덕분에 폐렴 같은 감염병을 고칠 수 있게 되었다. 1945년 노벨상을 받았다.", "tags": ["의학", "페니실린", "항생제", "노벨상"], "parents": [], "consorts": []}, {"id": "heojun", "ko": "허준", "sub": "許浚", "hanja": "許浚", "life": "1539~1615", "type": "med", "col": "med", "sym": "🌿", "symName": "동의보감", "role": "『동의보감』을 쓴 조선의 의학자", "blurb": "1610년 우리나라와 중국의 의학 지식을 모아 『동의보감』을 완성했다.", "note": "『동의보감』은 2009년 유네스코 세계기록유산이 되었다.", "tags": ["의학", "조선", "동의보감", "허준"], "parents": [], "consorts": []}, {"id": "kimjeomdong", "ko": "김점동", "sub": "에스더 박 · Esther Kim Pak", "hanja": "金點童", "life": "1876~1910", "type": "med", "col": "med", "sym": "👩‍⚕️", "symName": "한국 첫 여성 의사", "role": "한국 최초의 여성 의사", "blurb": "미국으로 유학해 여자 의과대학을 졸업하고 1900년 귀국해 한국 최초의 서양 의학 여성 의사가 되었다.", "note": "남편 박유산의 성을 따 '박에스더'로도 불린다. 가난한 사람들을 무료로 진료했다고 전한다.", "tags": ["의학", "한국", "여성 의사", "박에스더", "김점동"], "parents": [], "consorts": []}, {"id": "pythagoras", "ko": "피타고라스", "sub": "Pythagoras", "life": "기원전 570?~495?", "type": "tech", "col": "tech", "sym": "📐", "symName": "직각삼각형", "role": "피타고라스 정리를 남긴 수학자", "blurb": "직각삼각형에서 두 변의 제곱의 합이 빗변의 제곱과 같다는 피타고라스 정리로 유명하다.", "note": "그가 직접 발견했는지는 확실하지 않으며, 그의 제자들이 이룬 학파의 업적으로 본다.", "tags": ["수학", "피타고라스", "정리", "도형"], "parents": [], "consorts": []}, {"id": "euclid", "ko": "유클리드", "sub": "Euclid", "life": "기원전 300년경", "type": "tech", "col": "tech", "sym": "🔺", "symName": "기하학 원론", "role": "『기하학 원론』을 쓴 수학자", "blurb": "몇 가지 기본 원리에서 차근차근 증명을 쌓아 올리는 『기하학 원론』을 썼다.", "note": "오늘날 학교에서 배우는 도형의 증명 방식은 유클리드에게서 왔다고 해도 좋다.", "tags": ["수학", "기하학", "원론", "증명"], "parents": [], "consorts": []}, {"id": "babbage", "ko": "배비지", "sub": "Charles Babbage", "life": "1791~1871", "type": "tech", "col": "tech", "sym": "⚙️", "symName": "차분기관", "role": "컴퓨터의 개념을 먼저 생각한 발명가", "blurb": "톱니바퀴로 계산하는 차분기관과 해석기관을 설계해 '프로그램이 가능한 컴퓨터'의 생각을 먼저 내놓았다.", "note": "그의 설계는 당시 기술로는 다 만들지 못했지만, 뒤에 차분기관이 실제로 만들어져 옳았음이 밝혀졌다.", "tags": ["기술", "컴퓨터", "배비지", "계산기"], "parents": [], "consorts": []}, {"id": "ada", "ko": "에이다 러브레이스", "sub": "Ada Lovelace", "life": "1815~1852", "type": "tech", "col": "tech", "sym": "💻", "symName": "첫 프로그램", "role": "최초의 프로그래머로 불리는 수학자", "blurb": "배비지의 해석기관을 위해 계산 순서를 적어 놓은 글을 남겨 세계 최초의 컴퓨터 프로그램으로 인정받는다.", "note": "시인 바이런의 딸이다.", "tags": ["기술", "프로그래머", "컴퓨터", "에이다"], "parents": [], "consorts": []}, {"id": "turing", "ko": "튜링", "sub": "Alan Turing", "life": "1912~1954", "type": "tech", "col": "tech", "sym": "🤖", "symName": "튜링 기계", "role": "컴퓨터 이론을 세운 수학자", "blurb": "1936년 계산이 무엇인지 수학적으로 설명하는 '튜링 기계'를 생각해 현대 컴퓨터 이론의 기초를 놓았다.", "note": "제2차 세계대전 때 독일의 암호를 푸는 일에도 큰 역할을 했다.", "tags": ["기술", "수학", "컴퓨터", "튜링", "암호"], "parents": [], "consorts": []}, {"id": "edison", "ko": "에디슨", "sub": "Thomas Edison", "life": "1847~1931", "type": "tech", "col": "tech", "sym": "💡", "symName": "전구", "role": "전구를 실용화한 발명가", "blurb": "1879년 오래 켜지는 탄소 필라멘트 백열전구를 만들어 빛을 생활 속에 널리 퍼뜨렸다.", "note": "축음기와 전기 발전소도 만들었다. 실패를 거듭해도 다시 도전했다는 이야기가 유명하다.", "tags": ["기술", "전구", "발명", "축음기"], "parents": [], "consorts": []}, {"id": "bell", "ko": "벨", "sub": "Alexander Graham Bell", "life": "1847~1922", "type": "tech", "col": "tech", "sym": "☎️", "symName": "전화", "role": "전화기를 발명한 과학자", "blurb": "1876년 소리를 전기 신호로 바꿔 멀리 보내는 전화기를 발명했다.", "note": "귀가 불편한 사람을 가르치는 일을 하다가 소리를 전기로 보내는 방법을 생각했다.", "tags": ["기술", "전화", "발명", "소리"], "parents": [], "consorts": []}, {"id": "wright", "ko": "라이트 형제", "sub": "Wright brothers", "life": "1867~1912 · 1871~1948", "type": "tech", "col": "tech", "sym": "✈️", "symName": "비행기", "role": "최초의 동력 비행에 성공한 형제", "blurb": "1903년 12월 17일 자전거 가게를 운영하던 두 형제가 직접 만든 비행기로 처음 동력 비행에 성공했다.", "note": "날개를 비틀어 방향을 조절하는 방법을 고안해 비행을 조종할 수 있게 했다.", "tags": ["기술", "비행기", "라이트형제", "발명"], "parents": [], "consorts": []}, {"id": "jangyeongsil", "ko": "장영실", "sub": "蔣英實", "hanja": "蔣英實", "life": "1390?~1450년 이후?", "type": "tech", "col": "tech", "sym": "⏳", "symName": "자격루", "role": "조선의 발명가", "blurb": "세종 때 물로 시간을 알려 주는 자격루, 해시계인 앙부일구, 비의 양을 재는 측우기 등을 만들었다.", "note": "낮은 신분이었지만 뛰어난 재능을 인정받았다. 생몰년은 정확히 알려지지 않았다.", "tags": ["기술", "조선", "장영실", "자격루", "측우기", "앙부일구"], "parents": [], "consorts": []}];
+const STORY = [{"a": "archimedes", "b": "galileo", "label": "고대 원리의 계승", "cat": "influence", "desc": "갈릴레이는 아르키메데스의 저작을 연구하며 부력·지레의 원리를 이어받았다."}, {"a": "archimedes", "b": "pascal", "label": "유체 연구의 계승", "cat": "influence", "desc": "파스칼이 유체의 압력을 연구해 아르키메데스의 부력 연구를 이어갔다."}, {"a": "copernicus", "b": "kepler", "label": "지동설을 이어받음", "cat": "influence", "desc": "케플러가 코페르니쿠스의 지동설을 이어받아 행성 궤도의 법칙을 세웠다."}, {"a": "copernicus", "b": "galileo", "label": "망원경으로 뒷받침", "cat": "influence", "desc": "갈릴레이가 망원경으로 목성의 위성을 보고 지동설을 뒷받침했다."}, {"a": "copernicus", "b": "newton", "label": "행성 운동으로 이어짐", "cat": "influence", "desc": "뉴턴이 지동설을 바탕으로 행성이 태양 주위를 도는 까닭을 만유인력으로 설명했다."}, {"a": "kepler", "b": "newton", "label": "케플러 법칙과 만유인력", "cat": "influence", "desc": "케플러의 행성 운동 법칙이 뉴턴의 만유인력의 법칙을 세우는 바탕이 되었다."}, {"a": "galileo", "b": "newton", "label": "관성 개념의 계승", "cat": "influence", "desc": "뉴턴이 갈릴레이의 관성 개념을 이어받아 운동 법칙으로 정리했다."}, {"a": "halley", "b": "newton", "label": "출판을 도운 친구", "cat": "collab", "desc": "핼리가 뉴턴을 설득하고 『프린키피아』 출판을 도왔다."}, {"a": "newton", "b": "einstein", "label": "역학을 고쳐 씀", "cat": "influence", "desc": "아인슈타인의 상대성 이론이 뉴턴 역학을 더 넓은 범위로 확장했다."}, {"a": "maxwell", "b": "einstein", "label": "빛과 전자기 이론", "cat": "influence", "desc": "아인슈타인이 맥스웰의 전자기 이론에서 광속은 변하지 않는다는 실마리를 얻었다."}, {"a": "planck", "b": "einstein", "label": "양자 가설의 계승", "cat": "influence", "desc": "아인슈타인이 플랑크의 양자 가설을 빛의 성질(광전효과)에 적용했다."}, {"a": "planck", "b": "bohr", "label": "원자 모형에 양자 적용", "cat": "influence", "desc": "보어가 플랑크의 양자 가설을 원자 모형에 적용했다."}, {"a": "volt", "b": "davy", "label": "전지로 새 원소를", "cat": "influence", "desc": "데이비가 볼타 전지를 사용해 전기 분해로 나트륨·칼륨을 찾아냈다."}, {"a": "ampere", "b": "ohm", "label": "전기 회로의 기본 법칙", "cat": "collab", "desc": "앙페르와 옴이 각각 전류와 자기, 전압과 전류의 법칙을 세워 전기 회로의 기초를 만들었다."}, {"a": "ampere", "b": "maxwell", "label": "전자기학의 정리", "cat": "influence", "desc": "맥스웰이 앙페르의 법칙을 포함해 전기와 자기의 법칙을 수식으로 정리했다."}, {"a": "davy", "b": "faraday", "label": "스승 데이비", "cat": "mentor", "desc": "패러데이는 데이비의 실험실에서 일하며 과학자가 되었다."}, {"a": "faraday", "b": "maxwell", "label": "실험에서 이론으로", "cat": "influence", "desc": "맥스웰이 패러데이의 전자기 유도와 장(場) 개념을 수식으로 정리했다."}, {"a": "faraday", "b": "edison", "label": "전기를 생활 속으로", "cat": "influence", "desc": "에디슨이 패러데이의 전기 연구를 바탕으로 전구와 발전기를 실용화했다."}, {"a": "roentgen", "b": "rutherford", "label": "방사선 연구로 이어짐", "cat": "influence", "desc": "뢴트겐이 X선을 발견한 뒤 방사선 연구가 이어져 러더퍼드가 원자핵을 찾아냈다."}, {"a": "roentgen", "b": "marie", "label": "X선과 방사성", "cat": "collab", "desc": "뢴트겐의 X선 발견이 방사성 원소를 연구하던 퀴리 부부의 연구와 이어졌다."}, {"a": "roentgen", "b": "franklin", "label": "X선으로 본 DNA", "cat": "influence", "desc": "뢴트겐이 발견한 X선이 프랭클린이 DNA 사진을 찍는 데 쓰였다."}, {"a": "rutherford", "b": "bohr", "label": "스승 러더퍼드", "cat": "mentor", "desc": "보어가 러더퍼드 밑에서 연구하며 원자 모형을 발전시켰다."}, {"a": "bohr", "b": "heisenberg", "label": "스승 보어", "cat": "mentor", "desc": "하이젠베르크가 보어 밑에서 양자역학을 연구하고 코펜하겐 해석을 함께 이끌었다."}, {"a": "bohr", "b": "schrodinger", "label": "양자역학 해석 논쟁", "cat": "rival", "desc": "보어의 코펜하겐 해석과 슈뢰딩거의 생각을 두고 양자역학의 뜻을 놓고 오래 논쟁했다."}, {"a": "bohr", "b": "einstein", "label": "오래 이어진 논쟁", "cat": "rival", "desc": "양자역학이 세계를 완전히 설명하는지 두고 아인슈타인과 보어가 오랫동안 논쟁했다."}, {"a": "heisenberg", "b": "schrodinger", "label": "두 가지 수학", "cat": "rival", "desc": "같은 양자역학을 하이젠베르크는 행렬로, 슈뢰딩거는 파동으로 나타냈다."}, {"a": "einstein", "b": "hawking", "label": "상대성 이론을 블랙홀에", "cat": "influence", "desc": "호킹이 아인슈타인의 일반 상대성 이론을 블랙홀 연구에 적용했다."}, {"a": "hubble", "b": "einstein", "label": "팽창 우주 논쟁", "cat": "rival", "desc": "허블의 관측이 우주 팽창을 보여 주자, 아인슈타인은 우주상수를 두고 생각을 바꾸었다."}, {"a": "priestley", "b": "lavoisier", "label": "산소와 연소", "cat": "influence", "desc": "프리스틀리가 얻은 '탈플로지스틱 공기'가 라부아지에의 산소·연소 이론으로 이어졌다."}, {"a": "lavoisier", "b": "dalton", "label": "질량 보존에서 원자설로", "cat": "influence", "desc": "라부아지에의 질량 보존 법칙이 돌턴의 원자설로 이어졌다."}, {"a": "dalton", "b": "avogadro", "label": "원자설에서 분자로", "cat": "influence", "desc": "아보가드로가 돌턴의 원자설을 바탕으로 분자 개념을 더했다."}, {"a": "dalton", "b": "kekule", "label": "원자설과 분자 구조", "cat": "influence", "desc": "돌턴의 원자설 위에서 케쿨레가 벤젠 같은 분자의 구조를 연구했다."}, {"a": "avogadro", "b": "einstein", "label": "아보가드로 수", "cat": "influence", "desc": "아인슈타인이 브라운 운동을 설명하며 아보가드로 수를 구하는 방법을 열었다."}, {"a": "dalton", "b": "mendeleev", "label": "원자량과 주기율표", "cat": "influence", "desc": "멘델레예프가 원자량을 기준으로 원소를 늘어놓아 주기율표를 만들었다."}, {"a": "kekule", "b": "mendeleev", "label": "같은 시대 화학의 기초", "cat": "collab", "desc": "케쿨레(분자 구조)와 멘델레예프(주기율표)가 같은 시기에 근대 화학의 기초를 세웠다."}, {"a": "pierre", "b": "marie", "label": "함께 연구한 부부", "cat": "family", "desc": "피에르와 마리 퀴리 부부가 우라늄 광석에서 폴로늄과 라듐을 함께 찾아냈다."}, {"a": "marie", "b": "rutherford", "label": "방사성 연구 동시대", "cat": "collab", "desc": "마리 퀴리와 러더퍼드가 같은 시기에 방사성 원소와 원자핵을 연구했다."}, {"a": "nobel", "b": "marie", "label": "노벨상", "cat": "collab", "desc": "노벨의 유산으로 만든 노벨상을 마리 퀴리가 물리학상과 화학상으로 두 번 받았다."}, {"a": "haber", "b": "einstein", "label": "전쟁과 과학", "cat": "rival", "desc": "하버가 제1차 세계대전 때 독가스 개발에 참여하자 아인슈타인 같은 과학자들이 비판했다."}, {"a": "pauling", "b": "watson", "label": "DNA 구조 경쟁", "cat": "rival", "desc": "폴링도 DNA 구조를 밝히려 했으나 왓슨과 크릭이 먼저 이중나선 모델을 발표했다."}, {"a": "pauling", "b": "crick", "label": "DNA 구조 경쟁", "cat": "rival", "desc": "폴링이 세운 화학 결합 이론이 DNA 구조 연구의 바탕이 되었고, 왓슨·크릭과 경쟁했다."}, {"a": "hooke", "b": "leeuwenhoek", "label": "현미경의 두 선구자", "cat": "collab", "desc": "같은 시기 훅은 세포를, 레벤후크는 미생물을 현미경으로 처음 관찰했다."}, {"a": "hooke", "b": "schleiden", "label": "세포설의 출발", "cat": "influence", "desc": "훅이 세포를 처음 관찰하고 이름 붙인 것이 세포설의 출발이 되었다."}, {"a": "schleiden", "b": "schwann", "label": "세포설을 함께", "cat": "collab", "desc": "슐라이덴은 식물을, 슈반은 동물을 연구해 세포설을 함께 세웠다."}, {"a": "leeuwenhoek", "b": "pasteur", "label": "미생물에서 세균 이론으로", "cat": "influence", "desc": "레벤후크가 본 미생물이 파스퇴르의 세균 연구로 이어졌다."}, {"a": "linnaeus", "b": "darwin", "label": "분류에서 진화로", "cat": "influence", "desc": "린네의 분류 체계를 바탕으로 다윈이 생물이 어떻게 여러 종으로 나뉘는지 연구했다."}, {"a": "lamarck", "b": "darwin", "label": "진화 사상의 선구", "cat": "influence", "desc": "라마르크가 먼저 펼친 진화 사상이 다윈에게 중요한 자극이 되었다."}, {"a": "lyell", "b": "darwin", "label": "긴 시간의 지구", "cat": "influence", "desc": "라이엘의 동일과정설이 지구에 아주 긴 시간이 있었다는 것을 다윈에게 알려 주었다."}, {"a": "darwin", "b": "wallace", "label": "자연 선택 동시 발견", "cat": "collab", "desc": "다윈과 월리스가 거의 같은 시기에 자연 선택에 의한 진화를 생각해 내 1858년 함께 발표했다."}, {"a": "darwin", "b": "mendel", "label": "진화와 유전", "cat": "influence", "desc": "다윈은 유전의 원리를 몰랐고, 멘델의 유전 법칙은 뒤에 진화론과 이어졌다."}, {"a": "mendel", "b": "morgan", "label": "유전 법칙에서 염색체로", "cat": "influence", "desc": "모건의 초파리 연구가 멘델의 유전 법칙을 염색체로 설명했다."}, {"a": "morgan", "b": "watson", "label": "염색체에서 DNA로", "cat": "influence", "desc": "모건의 염색체 이론이 DNA가 유전 물질이라는 연구의 바탕이 되었다."}, {"a": "franklin", "b": "watson", "label": "결정적 단서", "cat": "influence", "desc": "프랭클린의 DNA X선 사진이 왓슨과 크릭의 이중나선 모델을 세우는 단서가 되었다."}, {"a": "franklin", "b": "crick", "label": "결정적 단서", "cat": "influence", "desc": "프랭클린의 X선 회절 자료가 크릭이 이중나선 구조를 검증하는 데 쓰였다."}, {"a": "watson", "b": "crick", "label": "함께 밝힌 이중나선", "cat": "collab", "desc": "왓슨과 크릭이 1953년 함께 DNA의 이중나선 구조를 발표했다."}, {"a": "jenner", "b": "pasteur", "label": "백신의 길을 열다", "cat": "influence", "desc": "제너의 천연두 백신 접종이 파스퇴르의 백신 연구로 이어졌다."}, {"a": "pasteur", "b": "koch", "label": "세균학의 두 거장", "cat": "rival", "desc": "파스퇴르와 코흐가 미생물학을 이끌며 서로 경쟁하고 자극을 주고받았다."}, {"a": "pasteur", "b": "fleming", "label": "세균 연구의 계승", "cat": "influence", "desc": "파스퇴르의 세균 연구가 플레밍의 페니실린 발견으로 이어졌다."}, {"a": "koch", "b": "fleming", "label": "세균학에서 항생제로", "cat": "influence", "desc": "코흐가 세운 세균 연구 방법이 플레밍이 세균을 연구하는 데 바탕이 되었다."}, {"a": "semmelweis", "b": "pasteur", "label": "세균 이론보다 앞선 발견", "cat": "influence", "desc": "셈멜바이스의 손 씻기 주장이 뒤에 파스퇴르 등의 세균 이론으로 옳았음이 밝혀졌다."}, {"a": "galen", "b": "vesalius", "label": "오류를 바로잡다", "cat": "rival", "desc": "베살리우스가 사람 몸을 직접 해부해 갈레노스의 설명이 틀린 곳을 밝혔다."}, {"a": "hippocrates", "b": "galen", "label": "고대 의학의 계승", "cat": "influence", "desc": "갈레노스가 히포크라테스의 의학을 이어받아 정리했다."}, {"a": "vesalius", "b": "harvey", "label": "해부학에서 생리로", "cat": "influence", "desc": "베살리우스의 해부학이 하비가 혈액 순환을 연구하는 바탕이 되었다."}, {"a": "heojun", "b": "kimjeomdong", "label": "한국 의학의 두 세대", "cat": "influence", "desc": "허준이 동의보감으로 모은 한국의 의학 전통 위에 김점동이 서양 의학을 배워 돌아왔다."}, {"a": "eratosthenes", "b": "copernicus", "label": "둥근 지구에서 지동설로", "cat": "influence", "desc": "에라토스테네스가 지구의 크기를 잰 것에서 이어진 둥근 지구의 생각이 코페르니쿠스에게 이어졌다."}, {"a": "eratosthenes", "b": "wegener", "label": "지구를 연구하는 계보", "cat": "influence", "desc": "에라토스테네스가 지구의 크기와 모양을 연구한 지리학의 계보가 베게너의 대륙 이동설로 이어졌다."}, {"a": "halley", "b": "herschel", "label": "혜성과 천왕성", "cat": "collab", "desc": "할리가 혜성의 궤도를 계산한 뒤 허셜이 망원경으로 천왕성을 발견했다."}, {"a": "herschel", "b": "hubble", "label": "은하를 세는 일", "cat": "influence", "desc": "허셜이 별과 성운을 세고 기록한 연구가 허블의 은하 관측으로 이어졌다."}, {"a": "lyell", "b": "wegener", "label": "지구의 긴 역사", "cat": "influence", "desc": "라이엘의 동일과정설이 지구가 아주 오랜 시간에 걸쳐 변해 왔다는 생각을 이어 주었다."}, {"a": "kepler", "b": "hubble", "label": "행성에서 은하로", "cat": "influence", "desc": "케플러가 행성의 운동을 법칙으로 정리한 방식이 허블의 은하 연구로 이어졌다."}, {"a": "pythagoras", "b": "euclid", "label": "원론으로 정리", "cat": "influence", "desc": "유클리드가 『기하학 원론』에서 피타고라스 학파의 정리를 포함해 수학을 체계적으로 정리했다."}, {"a": "euclid", "b": "newton", "label": "증명의 방식", "cat": "influence", "desc": "뉴턴이 『프린키피아』에서 유클리드 기하학의 증명 방식을 따라 태양계의 운동을 설명했다."}, {"a": "babbage", "b": "ada", "label": "해석기관과 첫 프로그램", "cat": "collab", "desc": "에이다가 배비지의 해석기관을 위해 계산 순서를 적어 첫 컴퓨터 프로그램으로 인정받았다."}, {"a": "ada", "b": "turing", "label": "프로그램에서 컴퓨터로", "cat": "influence", "desc": "에이다의 프로그래밍 생각이 튜링의 컴퓨터 이론으로 이어졌다."}, {"a": "babbage", "b": "turing", "label": "계산 기계의 꿈", "cat": "influence", "desc": "배비지가 생각한 기계식 계산기가 튜링의 '계산하는 기계' 이론으로 이어졌다."}, {"a": "bell", "b": "edison", "label": "동시대 발명가", "cat": "collab", "desc": "벨의 전화기와 에디슨의 전구가 같은 시기에 세상을 바꾸었다."}, {"a": "bell", "b": "turing", "label": "소리에서 전기 신호로", "cat": "influence", "desc": "벨이 소리를 전기 신호로 바꾼 발명이 뒤에 통신과 컴퓨터로 이어졌다."}, {"a": "newton", "b": "wright", "label": "하늘로 오르는 원리", "cat": "influence", "desc": "라이트 형제는 뉴턴의 운동 법칙과 양력(공기 흐름의 힘)을 연구해 비행기를 만들었다."}, {"a": "jangyeongsil", "b": "heojun", "label": "조선의 과학과 의학", "cat": "collab", "desc": "장영실이 세종 때 과학 기구를 만들 무렵, 허준은 조선 의학을 『동의보감』으로 정리했다."}, {"a": "archimedes", "b": "jangyeongsil", "label": "물과 기계의 원리", "cat": "influence", "desc": "아르키메데스의 부력·지레 원리가 장영실이 만든 물시계(자격루) 같은 기구에도 담겨 있다."}, {"a": "volt", "b": "ohm", "label": "전지에서 회로 법칙으로", "cat": "influence", "desc": "볼타가 전지를 만든 뒤 옴이 전압·전류·저항 사이의 법칙을 연구했다."}, {"a": "hawking", "b": "planck", "label": "양자와 중력을 합쳐", "cat": "influence", "desc": "호킹은 플랑크의 양자 개념과 상대성 이론을 합쳐 블랙홀 복사를 설명했다."}, {"a": "haber", "b": "nobel", "label": "질소와 화약", "cat": "influence", "desc": "하버의 암모니아 합성은 화약 원료인 질산을 대량으로 만들 수 있게 했다."}, {"a": "galileo", "b": "kepler", "label": "편지를 주고받은 동시대 천문학자", "cat": "collab", "desc": "갈릴레이와 케플러는 망원경 관측과 행성 궤도에 대해 생각을 주고받았다."}, {"a": "hooke", "b": "newton", "label": "빛과 중력을 두고 논쟁", "cat": "rival", "desc": "훅은 뉴턴과 빛의 성질, 만유인력 발견의 우선권을 두고 다투었다."}, {"a": "planck", "b": "schrodinger", "label": "양자 가설 위의 파동역학", "cat": "influence", "desc": "슈뢰딩거가 플랑크·아인슈타인의 양자 생각을 바탕으로 파동역학을 세웠다."}, {"a": "kepler", "b": "einstein", "label": "수성 궤도를 설명", "cat": "influence", "desc": "아인슈타인의 일반 상대성 이론이 케플러·뉴턴으로는 설명되지 않던 수성 궤도의 작은 어긋남을 설명했다."}, {"a": "dalton", "b": "einstein", "label": "원자의 존재를 증명", "cat": "influence", "desc": "아인슈타인이 브라운 운동을 설명해 보이지 않는 원자·분자의 존재를 확인할 길을 열었다."}];
+const EVENTS = [{"id": "ev1", "title": "에라토스테네스의 지구 둘레 계산", "era": "고대", "year": "기원전 3세기", "sum": "두 도시의 해 그림자 차이로 지구 둘레를 계산했다.", "people": ["eratosthenes"], "bg": "고대 그리스 사람들은 이미 지구가 둥글다고 생각했다. 그러나 지구가 얼마나 큰지는 아직 몰랐다.", "flow": "에라토스테네스는 하지 날 정오에 알렉산드리아와 시에네에서 해 그림자의 각도가 다르다는 것을 알았다. 이 차이를 이용해 지구 둘레를 계산했다.", "result": "그 결과는 오늘날 측정한 지구 둘레와 놀랄 만큼 비슷했다.", "links": [{"src": "위키백과", "t": "에라토스테네스", "u": "https://ko.wikipedia.org/wiki/%EC%97%90%EB%9D%BC%ED%86%A0%EC%8A%A4%ED%85%8C%EB%84%A4%EC%8A%A4"}]}, {"id": "ev2", "title": "아르키메데스의 부력 원리", "era": "고대", "year": "기원전 3세기", "sum": "물속에 든 물체는 밀어낸 물의 무게만큼 가벼워진다.", "people": ["archimedes"], "bg": "시라쿠사 왕은 금관에 은이 섞였는지 알아내라고 아르키메데스에게 시켰다.", "flow": "욕조에 들어가 물이 넘치는 것을 본 아르키메데스는 부력의 원리를 깨달았다고 전한다.", "result": "이 원리는 오늘날 배가 뜨는 까닭을 설명하는 기본 원리가 되었다.", "links": [{"src": "위키백과", "t": "아르키메데스", "u": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%A5%B4%ED%82%A4%EB%A9%94%EB%8D%B0%EC%8A%A4"}]}, {"id": "ev3", "title": "코페르니쿠스의 지동설", "era": "과학 혁명", "year": "1543년", "sum": "지구가 태양 주위를 돈다는 지동설을 발표했다.", "people": ["copernicus"], "bg": "오랫동안 사람들은 지구가 우주의 중심이고 해와 별이 지구 주위를 돈다고 믿었다.", "flow": "코페르니쿠스는 행성의 복잡한 움직임을 설명하려다 태양이 중심이고 지구가 도는 모형을 생각했다. 죽기 직전인 1543년 책을 출간했다.", "result": "지동설은 갈릴레이·케플러·뉴턴으로 이어져 천문학의 큰 변화를 이끌었다.", "links": [{"src": "위키백과", "t": "니콜라우스 코페르니쿠스", "u": "https://ko.wikipedia.org/wiki/%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%9A%B0%EC%8A%A4_%EC%BD%94%ED%8E%98%EB%A5%B4%EB%8B%88%EC%BF%A0%EC%8A%A4"}, {"src": "위키백과", "t": "지동설", "u": "https://ko.wikipedia.org/wiki/%EC%A7%80%EB%8F%99%EC%84%A4"}]}, {"id": "ev4", "title": "베살리우스의 인체 해부학", "era": "과학 혁명", "year": "1543년", "sum": "사람 몸을 직접 해부해 근대 해부학을 세웠다.", "people": ["vesalius"], "bg": "1,000년 넘게 갈레노스의 책이 의학의 기준이었지만, 사람 몸과 맞지 않는 부분이 있었다.", "flow": "베살리우스는 사람의 몸을 직접 해부해 관찰한 결과를 그림과 함께 정리해 1543년 책으로 냈다.", "result": "의학은 책을 외우는 학문에서 직접 관찰하는 학문으로 바뀌었다.", "links": [{"src": "위키백과", "t": "안드레아스 베살리우스", "u": "https://ko.wikipedia.org/wiki/%EC%95%88%EB%93%9C%EB%A0%88%EC%95%84%EC%8A%A4_%EB%B2%A0%EC%82%B4%EB%A6%AC%EC%9A%B0%EC%8A%A4"}]}, {"id": "ev5", "title": "케플러의 행성 운동 법칙", "era": "과학 혁명", "year": "1609~1619년", "sum": "행성이 타원 궤도로 움직인다는 세 가지 법칙을 세웠다.", "people": ["kepler"], "bg": "코페르니쿠스의 지동설에서도 행성의 움직임은 여전히 복잡하게 보였다.", "flow": "케플러는 관측 기록을 분석해 행성의 궤도가 원이 아니라 타원이며, 태양에 가까울수록 빠르게 움직인다는 것을 찾았다.", "result": "케플러의 법칙은 뒤에 뉴턴의 만유인력 법칙으로 설명되었다.", "links": [{"src": "위키백과", "t": "요하네스 케플러", "u": "https://ko.wikipedia.org/wiki/%EC%9A%94%ED%95%98%EB%84%A4%EC%8A%A4_%EC%BC%80%ED%94%8C%EB%9F%AC"}, {"src": "위키백과", "t": "케플러의 행성운동법칙", "u": "https://ko.wikipedia.org/wiki/%EC%BC%80%ED%94%8C%EB%9F%AC%EC%9D%98_%ED%96%89%EC%84%B1%EC%9A%B4%EB%8F%99%EB%B2%95%EC%B9%99"}]}, {"id": "ev6", "title": "갈릴레이의 망원경 관측", "era": "과학 혁명", "year": "1610년", "sum": "망원경으로 목성의 위성과 달의 울퉁불퉁한 표면을 보았다.", "people": ["galileo"], "bg": "갈릴레이는 직접 망원경을 만들어 하늘을 관찰했다.", "flow": "1610년 목성 주위를 도는 네 위성, 달의 산과 움푹 파인 곳, 태양 흑점 등을 관찰해 기록했다.", "result": "모든 천체가 지구 주위를 돈다는 오래된 생각이 흔들리고 지동설이 힘을 얻었다.", "links": [{"src": "위키백과", "t": "갈릴레오 갈릴레이", "u": "https://ko.wikipedia.org/wiki/%EA%B0%88%EB%A6%B4%EB%A0%88%EC%98%A4_%EA%B0%88%EB%A6%B4%EB%A0%88%EC%9D%B4"}, {"src": "위키백과", "t": "망원경", "u": "https://ko.wikipedia.org/wiki/%EB%A7%9D%EC%9B%90%EA%B2%BD"}]}, {"id": "ev7", "title": "하비의 혈액 순환 발견", "era": "과학 혁명", "year": "1628년", "sum": "피가 심장에서 나와 온몸을 돌고 다시 돌아온다는 것을 밝혔다.", "people": ["harvey"], "bg": "당시에는 피가 몸속에서 끊임없이 새로 만들어지며 사라진다는 생각도 있었다.", "flow": "하비는 실험과 계산으로 피가 심장에서 나와 동맥·정맥을 지나 다시 심장으로 돌아온다는 것을 보여 주었다.", "result": "혈액 순환의 발견은 생리학이 과학으로 발전하는 출발점이 되었다.", "links": [{"src": "위키백과", "t": "윌리엄 하비", "u": "https://ko.wikipedia.org/wiki/%EC%9C%8C%EB%A6%AC%EC%97%84_%ED%95%98%EB%B9%84"}]}, {"id": "ev8", "title": "훅의 세포 발견", "era": "과학 혁명", "year": "1665년", "sum": "현미경으로 코르크에서 작은 방 모양 칸을 보고 '세포'라 이름 지었다.", "people": ["hooke", "leeuwenhoek"], "bg": "17세기에 망원경과 함께 현미경이 발달해 눈으로 보지 못하던 세계를 볼 수 있게 되었다.", "flow": "훅은 얇게 자른 코르크를 현미경으로 보다가 작은 칸들을 발견해 '세포'라 불렀다. 같은 시기 레벤후크는 미생물을 관찰했다.", "result": "세포는 생물을 연구하는 기본 단위가 되었다.", "links": [{"src": "위키백과", "t": "로버트 훅", "u": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%B2%84%ED%8A%B8_%ED%9B%85"}, {"src": "위키백과", "t": "세포", "u": "https://ko.wikipedia.org/wiki/%EC%84%B8%ED%8F%AC"}]}, {"id": "ev9", "title": "뉴턴의 만유인력과 운동 법칙", "era": "과학 혁명", "year": "1687년", "sum": "사과가 떨어지는 힘과 행성이 도는 힘이 같은 만유인력임을 밝혔다.", "people": ["newton", "halley", "kepler"], "bg": "케플러가 행성의 운동 법칙을 찾았지만, 행성이 왜 그렇게 움직이는지는 설명하지 못했다.", "flow": "뉴턴은 운동 3법칙과 만유인력의 법칙을 세워 낙하와 행성의 운동을 하나의 법칙으로 설명하고 1687년 『프린키피아』를 냈다.", "result": "하늘과 땅의 움직임을 같은 법칙으로 설명한 큰 변화였다. 핼리가 출판을 도왔다.", "links": [{"src": "위키백과", "t": "아이작 뉴턴", "u": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%9D%B4%EC%9E%91_%EB%89%B4%ED%84%B4"}, {"src": "위키백과", "t": "만유인력의 법칙", "u": "https://ko.wikipedia.org/wiki/%EB%A7%8C%EC%9C%A0%EC%9D%B8%EB%A0%A5%EC%9D%98_%EB%B2%95%EC%B9%99"}]}, {"id": "ev10", "title": "제너의 천연두 백신", "era": "계몽·산업", "year": "1796년", "sum": "소의 우두를 앓은 사람은 천연두에 면역이 있다는 것을 이용해 백신을 만들었다.", "people": ["jenner"], "bg": "천연두는 해마다 많은 사람을 죽음으로 몰고 간 무서운 병이었다.", "flow": "제너는 1796년 소의 우두를 앓은 사람에게 천연두 바이러스를 접종해 병에 걸리지 않는다는 것을 확인했다.", "result": "이것이 세계 최초의 백신 접종이 되었고, 오늘날 예방접종의 출발점이 되었다.", "links": [{"src": "위키백과", "t": "에드워드 제너", "u": "https://ko.wikipedia.org/wiki/%EC%97%90%EB%93%9C%EC%9B%8C%EB%93%9C_%EC%A0%9C%EB%84%88"}, {"src": "위키백과", "t": "백신", "u": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%8B%A0"}]}, {"id": "ev11", "title": "볼타의 전지", "era": "계몽·산업", "year": "1800년", "sum": "금속판을 겹쳐 쌓아 처음으로 계속 흐르는 전기를 얻었다.", "people": ["volt", "davy"], "bg": "갈바니는 개구리 다리가 움직이는 실험을 보고 동물 전기를 주장했고, 볼타는 다른 원인을 생각했다.", "flow": "볼타는 아연과 구리판을 소금물에 적신 천과 함께 겹쳐 쌓아 전지를 만들었다.", "result": "전기를 마음대로 얻을 수 있게 되면서 전기 분해와 전기 화학 연구가 시작되었다.", "links": [{"src": "위키백과", "t": "알레산드로 볼타", "u": "https://ko.wikipedia.org/wiki/%EC%95%8C%EB%A0%88%EC%82%B0%EB%93%9C%EB%A1%9C_%EB%B3%BC%ED%83%80"}, {"src": "위키백과", "t": "볼타 전지", "u": "https://ko.wikipedia.org/wiki/%EB%B3%BC%ED%83%80_%EC%A0%84%EC%A7%80"}]}, {"id": "ev12", "title": "패러데이의 전자기 유도", "era": "19세기", "year": "1831년", "sum": "자석과 코일이 서로 움직이면 전류가 흐르는 것을 발견했다.", "people": ["faraday"], "bg": "앙페르의 연구로 전류가 자기장을 만든다는 것은 알려졌지만, 반대로 자석으로 전기를 만들 수 있는지는 몰랐다.", "flow": "패러데이는 자석을 코일 안에서 움직이면 전류가 흐르는 것을 확인했다.", "result": "이 발견으로 발전기와 전동기가 만들어져 전기를 널리 쓰는 시대가 열렸다.", "links": [{"src": "위키백과", "t": "마이클 패러데이", "u": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9D%B4%ED%81%B4_%ED%8C%A8%EB%9F%AC%EB%8D%B0%EC%9D%B4"}, {"src": "위키백과", "t": "전자기 유도", "u": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%9E%90%EA%B8%B0_%EC%9C%A0%EB%8F%84"}]}, {"id": "ev13", "title": "다윈의 종의 기원", "era": "19세기", "year": "1859년", "sum": "자연 선택에 의한 진화론을 발표했다.", "people": ["darwin", "wallace", "lyell"], "bg": "비글호 항해에서 모은 화석과 섬 생물을 연구하던 다윈은 생물이 변할 수 있다는 생각을 키웠다.", "flow": "다윈은 환경에 더 잘 맞는 생물이 살아남아 자손을 남긴다는 자연 선택의 원리를 세우고, 1859년 『종의 기원』을 출간했다.", "result": "진화론은 생물학의 기본 이론이 되었고, 생명을 바라보는 방식을 크게 바꾸었다.", "links": [{"src": "위키백과", "t": "찰스 다윈", "u": "https://ko.wikipedia.org/wiki/%EC%B0%B0%EC%8A%A4_%EB%8B%A4%EC%9C%88"}, {"src": "위키백과", "t": "종의 기원", "u": "https://ko.wikipedia.org/wiki/%EC%A2%85%EC%9D%98_%EA%B8%B0%EC%9B%90"}]}, {"id": "ev14", "title": "멘델의 유전법칙", "era": "19세기", "year": "1866년", "sum": "완두콩 실험으로 유전 형질이 정해진 비율로 나타나는 것을 밝혔다.", "people": ["mendel"], "bg": "당시에는 부모의 형질이 섞이듯 자손에게 전달된다고 생각했다.", "flow": "멘델은 완두콩을 7년 동안 길러 우성·열성의 법칙과 분리의 법칙 등을 찾아 1866년 논문으로 발표했다.", "result": "그 논문은 오래 잊혔다가 1900년 무렵 다시 발견되어 유전학의 출발점이 되었다.", "links": [{"src": "위키백과", "t": "그레고어 멘델", "u": "https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%A0%88%EA%B3%A0%EC%96%B4_%EB%A9%98%EB%8D%B8"}, {"src": "위키백과", "t": "멘델의 유전법칙", "u": "https://ko.wikipedia.org/wiki/%EB%A9%98%EB%8D%B8%EC%9D%98_%EC%9C%A0%EC%A0%84%EB%B2%95%EC%B9%99"}]}, {"id": "ev15", "title": "멘델레예프의 주기율표", "era": "19세기", "year": "1869년", "sum": "원소의 성질이 주기적으로 나타난다는 것을 표로 정리했다.", "people": ["mendeleev"], "bg": "알려진 원소가 60여 종을 넘기자 이들을 어떻게 정리할지가 큰 문제였다.", "flow": "멘델레예프는 원자량 순서로 원소를 늘어놓아 성질이 되풀이되는 것을 보고 주기율표를 만들었다.", "result": "아직 발견되지 않은 원소의 자리를 비워 두고 성질을 예측해 뒤에 맞혔다.", "links": [{"src": "위키백과", "t": "드미트리 멘델레예프", "u": "https://ko.wikipedia.org/wiki/%EB%93%9C%EB%AF%B8%ED%8A%B8%EB%A6%AC_%EB%A9%98%EB%8D%B8%EB%A0%88%EC%98%88%ED%94%84"}, {"src": "위키백과", "t": "주기율표", "u": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EA%B8%B0%EC%9C%A8%ED%91%9C"}]}, {"id": "ev16", "title": "벨의 전화기 발명", "era": "19세기", "year": "1876년", "sum": "소리를 전기 신호로 바꿔 멀리 보내는 전화기를 만들었다.", "people": ["bell", "edison"], "bg": "전신기로는 글로 쓴 메시지만 보낼 수 있었다.", "flow": "벨은 1876년 소리를 전기 신호로 바꿔 전선으로 보내는 전화기를 발명했다.", "result": "전화는 사람들이 멀리 있는 사람과 바로 이야기할 수 있게 했다.", "links": [{"src": "위키백과", "t": "알렉산더 그레이엄 벨", "u": "https://ko.wikipedia.org/wiki/%EC%95%8C%EB%A0%89%EC%82%B0%EB%8D%94_%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%97%84_%EB%B2%A8"}, {"src": "위키백과", "t": "전화", "u": "https://ko.wikipedia.org/wiki/%EC%A0%84%ED%99%94"}]}, {"id": "ev17", "title": "에디슨의 백열전구", "era": "19세기", "year": "1879년", "sum": "오래 켜지는 탄소 필라멘트 전구를 만들어 빛을 널리 퍼뜨렸다.", "people": ["edison", "faraday"], "bg": "전기가 발견되었지만 가정에서 쓸 만큼 오래가는 전등은 아직 없었다.", "flow": "에디슨은 탄소 필라멘트를 사용해 40시간 넘게 켜지는 전구를 만들고 발전소와 배전망도 꾸렸다.", "result": "전구 덕분에 도시의 밤이 밝아지고 전기를 쓰는 생활이 널리 퍼졌다.", "links": [{"src": "위키백과", "t": "토머스 에디슨", "u": "https://ko.wikipedia.org/wiki/%ED%86%A0%EB%A8%B8%EC%8A%A4_%EC%97%90%EB%94%94%EC%8A%A8"}, {"src": "위키백과", "t": "백열등", "u": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%97%B4%EB%93%B1"}]}, {"id": "ev18", "title": "뢴트겐의 X선 발견", "era": "19세기", "year": "1895년", "sum": "손 뼈가 비치는 알 수 없는 빛 X선을 발견했다.", "people": ["roentgen"], "bg": "19세기 말 여러 물리학자가 진공관에 전기를 흘려 보내는 실험을 하고 있었다.", "flow": "뢴트겐은 1895년 어두운 방에서 방전관 실험을 하다가 손 뼈가 비치는 형광 화면을 보고 이 빛을 X선이라 이름 지었다.", "result": "1901년 첫 노벨 물리학상을 받았고, X선은 오늘날 병원 영상 검사의 기본이 되었다.", "links": [{"src": "위키백과", "t": "빌헬름 콘라트 뢴트겐", "u": "https://ko.wikipedia.org/wiki/%EB%B9%8C%ED%97%AC%EB%A6%84_%EC%BD%98%EB%9D%BC%ED%8A%B8_%EB%A2%B4%ED%8A%B8%EA%B2%90"}, {"src": "위키백과", "t": "엑스선", "u": "https://ko.wikipedia.org/wiki/%EC%97%91%EC%8A%A4%EC%84%A0"}]}, {"id": "ev19", "title": "퀴리 부부의 폴로늄·라듐 발견", "era": "19세기", "year": "1898년", "sum": "우라늄 광석에서 방사성 원소 폴로늄과 라듐을 찾아냈다.", "people": ["marie", "pierre"], "bg": "베크렐이 우라늄에서 스스로 빛을 내는 성질(방사성)을 발견했다.", "flow": "마리와 피에르 퀴리는 몇 톤의 우라늄 광석을 정제해 1898년 폴로늄과 라듐을 찾아냈다.", "result": "마리 퀴리는 물리학상과 화학상을 받았고, 방사선은 의학 검사와 치료에 쓰이게 되었다.", "links": [{"src": "위키백과", "t": "마리 퀴리", "u": "https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A6%AC_%ED%80%B4%EB%A6%AC"}, {"src": "위키백과", "t": "라듐", "u": "https://ko.wikipedia.org/wiki/%EB%9D%BC%EB%93%90"}]}, {"id": "ev20", "title": "플랑크의 양자 가설", "era": "20세기", "year": "1900년", "sum": "에너지가 아주 작은 덩어리(양자)로 나뉜다는 가설을 세웠다.", "people": ["planck", "einstein"], "bg": "뜨거운 물체가 내는 빛의 성질을 기존 물리학으로 설명하지 못하는 문제가 있었다.", "flow": "플랑크는 에너지가 연속적이 아니라 정해진 덩어리로 나온다고 생각하면 설명이 된다는 것을 보였다.", "result": "양자 가설은 아인슈타인을 거쳐 양자역학의 출발점이 되었다.", "links": [{"src": "위키백과", "t": "막스 플랑크", "u": "https://ko.wikipedia.org/wiki/%EB%A7%89%EC%8A%A4_%ED%94%8C%EB%9E%91%ED%81%AC"}, {"src": "위키백과", "t": "양자역학", "u": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%9E%90%EC%97%AD%ED%95%99"}]}, {"id": "ev21", "title": "아인슈타인의 특수 상대성 이론과 광전효과", "era": "20세기", "year": "1905년", "sum": "시간과 공간은 관찰자에 따라 달라질 수 있음을 보이고, 빛이 입자처럼 행동한다는 것을 설명했다.", "people": ["einstein", "planck"], "bg": "빛의 속도는 어디서 재도 같다는 실험 결과가 뉴턴의 생각과 충돌했다.", "flow": "1905년 아인슈타인은 특수 상대성 이론을 발표하고, 빛의 에너지가 덩어리로 나온다는 것을 설명해 광전효과를 풀었다.", "result": "현대 물리학의 두 기둥인 상대성 이론과 양자역학의 문을 열었다.", "links": [{"src": "위키백과", "t": "알베르트 아인슈타인", "u": "https://ko.wikipedia.org/wiki/%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%8A%B8_%EC%95%84%EC%9D%B8%EC%8A%88%ED%83%80%EC%9D%B8"}, {"src": "위키백과", "t": "특수 상대성이론", "u": "https://ko.wikipedia.org/wiki/%ED%8A%B9%EC%88%98_%EC%83%81%EB%8C%80%EC%84%B1%EC%9D%B4%EB%A1%A0"}, {"src": "위키백과", "t": "광전 효과", "u": "https://ko.wikipedia.org/wiki/%EA%B4%91%EC%A0%84_%ED%9A%A8%EA%B3%BC"}]}, {"id": "ev22", "title": "러더퍼드의 원자핵 발견", "era": "20세기", "year": "1911년", "sum": "알파입자 산란 실험으로 원자 가운데 작고 무거운 원자핵이 있다는 것을 밝혔다.", "people": ["rutherford", "bohr"], "bg": "원자는 전하를 띤 작은 구덩이 같은 것이라는 모형이 널리 받아들여지고 있었다.", "flow": "러더퍼드는 알파입자를 얇은 금박에 쏘았을 때 대부분은 통과하지만 일부가 크게 휘는 것을 보고 원자핵을 생각했다.", "result": "보어가 이 원자핵 모형을 발전시켜 원자 구조를 설명했다.", "links": [{"src": "위키백과", "t": "어니스트 러더퍼드", "u": "https://ko.wikipedia.org/wiki/%EC%96%B4%EB%8B%88%EC%8A%A4%ED%8A%B8_%EB%9F%AC%EB%8D%94%ED%8D%BC%EB%93%9C"}, {"src": "위키백과", "t": "원자핵", "u": "https://ko.wikipedia.org/wiki/%EC%9B%90%EC%9E%90%ED%95%B5"}]}, {"id": "ev23", "title": "베게너의 대륙 이동설", "era": "20세기", "year": "1912년", "sum": "대륙들이 오랜 세월에 걸쳐 천천히 움직였다고 주장했다.", "people": ["wegener"], "bg": "대서양을 사이에 둔 남아메리카와 아프리카 해안선이 비슷하다는 점이 오래전부터 눈에 띄었다.", "flow": "베게너는 해안선 모양과 화석, 빙하 흔적을 근거로 대륙이 하나였다가 갈라졌다는 대륙 이동설을 주장했다.", "result": "당시에는 인정받지 못했으나 뒤에 판 구조론으로 이어졌다.", "links": [{"src": "위키백과", "t": "알프레트 베게너", "u": "https://ko.wikipedia.org/wiki/%EC%95%8C%ED%94%84%EB%A0%88%ED%8A%B8_%EB%B2%A0%EA%B2%8C%EB%84%88"}, {"src": "위키백과", "t": "대륙 이동설", "u": "https://ko.wikipedia.org/wiki/%EB%8C%80%EB%A5%99_%EC%9D%B4%EB%8F%99%EC%84%A4"}]}, {"id": "ev24", "title": "아인슈타인의 일반 상대성 이론", "era": "20세기", "year": "1915년", "sum": "무거운 물체가 시간과 공간을 휘게 한다고 설명했다.", "people": ["einstein"], "bg": "특수 상대성 이론에 중력(만유인력)을 어떻게 넣을지가 큰 숙제였다.", "flow": "아인슈타인은 가속도와 중력이 구별되지 않는다는 생각에서 출발해 1915년 일반 상대성 이론을 완성했다.", "result": "1919년 개기일식 관측으로 빛이 휘는 것이 확인되었고, 이 이론은 우주와 블랙홀 연구의 기본이 되었다.", "links": [{"src": "위키백과", "t": "일반 상대성이론", "u": "https://ko.wikipedia.org/wiki/%EC%9D%BC%EB%B0%98_%EC%83%81%EB%8C%80%EC%84%B1%EC%9D%B4%EB%A1%A0"}, {"src": "위키백과", "t": "알베르트 아인슈타인", "u": "https://ko.wikipedia.org/wiki/%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%8A%B8_%EC%95%84%EC%9D%B8%EC%8A%88%ED%83%80%EC%9D%B8"}]}, {"id": "ev25", "title": "플레밍의 페니실린 발견", "era": "20세기", "year": "1928년", "sum": "푸른곰팡이가 세균을 죽이는 것을 보고 항생제 페니실린을 발견했다.", "people": ["fleming", "koch"], "bg": "세균이 일으키는 감염병을 고칠 약이 아직 없어 폐렴 같은 병이 목숨을 앗아 갔다.", "flow": "플레밍은 1928년 배양 접시에 떨어진 푸른곰팡이 주위에서 세균이 사라진 것을 보고 페니실린을 찾아냈다.", "result": "페니실린은 인류의 많은 생명을 구한 첫 항생제가 되었다.", "links": [{"src": "위키백과", "t": "알렉산더 플레밍", "u": "https://ko.wikipedia.org/wiki/%EC%95%8C%EB%A0%89%EC%82%B0%EB%8D%94_%ED%94%8C%EB%A0%88%EB%B0%8D"}, {"src": "위키백과", "t": "페니실린", "u": "https://ko.wikipedia.org/wiki/%ED%8E%98%EB%8B%88%EC%8B%A4%EB%A6%B0"}]}, {"id": "ev26", "title": "허블의 우주 팽창 발견", "era": "20세기", "year": "1929년", "sum": "멀리 있는 은하일수록 더 빠르게 멀어진다는 것을 관찰했다.", "people": ["hubble", "einstein"], "bg": "1920년대까지 사람들은 우리 은하가 우주 전체라고 생각하는 경우가 많았다.", "flow": "허블은 은하까지의 거리와 빛의 적색 이동을 비교해 은하가 멀수록 빠르게 멀어진다는 것을 보여 주었다.", "result": "우주가 팽창한다는 사실이 밝혀져 아인슈타인도 우주 모형을 고치게 되었다.", "links": [{"src": "위키백과", "t": "에드윈 허블", "u": "https://ko.wikipedia.org/wiki/%EC%97%90%EB%93%9C%EC%9C%88_%ED%97%88%EB%B8%94"}, {"src": "위키백과", "t": "우주팽창", "u": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EC%A3%BC%ED%8C%BD%EC%B0%BD"}]}, {"id": "ev27", "title": "왓슨·크릭의 DNA 이중나선", "era": "20세기", "year": "1953년", "sum": "DNA가 두 가닥이 꼬인 이중나선 구조라는 것을 밝혔다.", "people": ["watson", "crick", "franklin"], "bg": "유전 정보가 세포 속 어디에, 어떤 모양으로 들어 있는지가 큰 비밀이었다.", "flow": "프랭클린의 X선 사진 등 여러 연구 자료를 바탕으로 왓슨과 크릭이 1953년 이중나선 모델을 발표했다.", "result": "유전 정보가 어떻게 복사되는지 설명할 길이 열려 분자생물학의 시대가 시작되었다.", "links": [{"src": "위키백과", "t": "DNA", "u": "https://ko.wikipedia.org/wiki/DNA"}, {"src": "위키백과", "t": "제임스 D. 왓슨", "u": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%9E%84%EC%8A%A4_D._%EC%99%93%EC%8A%A8"}, {"src": "위키백과", "t": "프랜시스 크릭", "u": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%9E%9C%EC%8B%9C%EC%8A%A4_%ED%81%AC%EB%A6%AD"}]}, {"id": "ev28", "title": "튜링 기계와 컴퓨터 이론", "era": "20세기", "year": "1936년", "sum": "계산이 무엇인지 수학적으로 설명하는 '튜링 기계'를 생각했다.", "people": ["turing", "ada"], "bg": "수학에는 풀 수 있는 문제와 풀 수 없는 문제가 있다는 것을 증명하려는 연구가 있었다.", "flow": "튜링은 1936년 종이 위에 상상한 간단한 기계(튜링 기계)로 모든 계산을 설명하는 방법을 제시했다.", "result": "이 생각은 오늘날 컴퓨터의 원리가 되었다.", "links": [{"src": "위키백과", "t": "앨런 튜링", "u": "https://ko.wikipedia.org/wiki/%EC%95%A8%EB%9F%B0_%ED%8A%9C%EB%A7%81"}, {"src": "위키백과", "t": "튜링 기계", "u": "https://ko.wikipedia.org/wiki/%ED%8A%9C%EB%A7%81_%EA%B8%B0%EA%B3%84"}]}, {"id": "ev29", "title": "라이트 형제의 첫 동력 비행", "era": "20세기", "year": "1903년", "sum": "1903년 12월 17일, 사람을 태운 동력 비행기가 처음으로 하늘을 날았다.", "people": ["wright", "newton"], "bg": "19세기 말 여러 발명가가 글라이더와 비행기를 만들려고 도전했지만 조종이 어려웠다.", "flow": "라이트 형제는 풍동 실험으로 날개 모양을 연구하고, 날개를 비틀어 방향을 바꾸는 방법을 고안해 1903년 첫 동력 비행에 성공했다.", "result": "비행은 12초, 36미터를 날았고 이것이 오늘날 항공기의 출발점이 되었다.", "links": [{"src": "위키백과", "t": "라이트 형제", "u": "https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%9D%B4%ED%8A%B8_%ED%98%95%EC%A0%9C"}, {"src": "위키백과", "t": "라이트 플라이어", "u": "https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%9D%B4%ED%8A%B8_%ED%94%8C%EB%9D%BC%EC%9D%B4%EC%96%B4"}]}, {"id": "ev30", "title": "김점동, 한국 최초의 여성 의사", "era": "20세기", "year": "1900년", "sum": "김점동이 미국 유학 후 의사가 되어 한국 최초의 서양 의학 여성 의사가 되었다.", "people": ["kimjeomdong", "heojun"], "bg": "19세기 말 조선에는 여성 의사가 거의 없어 여성 환자가 진료받기 어려웠다.", "flow": "김점동은 1895년 미국으로 유학해 여자 의과대학을 졸업하고 1900년 의사가 되어 귀국했다.", "result": "그는 여성과 가난한 사람들을 진료하며 한국 의학의 새 길을 열었다.", "links": [{"src": "위키백과", "t": "에스더 박", "u": "https://ko.wikipedia.org/wiki/%EC%97%90%EC%8A%A4%EB%8D%94_%EB%B0%95"}]}];
+// ══════════════════════════════════════════════════════════════
+//  인덱스
+// ══════════════════════════════════════════════════════════════
+const byId = {};
+const children = {};
+P.forEach(p => { byId[p.id] = p; children[p.id] = []; });
+P.forEach(p => (p.parents || []).forEach(pid => { if (children[pid]) children[pid].push(p.id); }));
+const colByKey = {};
+COLS.forEach(c => colByKey[c.key] = c);
+const labelOf = id => { const p = byId[id]; return p ? p.ko + (p.sub ? ' (' + p.sub + ')' : '') : id; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function norm(s){
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s·\-_.,()\/·「」『』]/g, '');
+}
+P.forEach(p => {
+  const era = colByKey[p.col] ? colByKey[p.col].title : '';
+  p._keys = [p.ko, p.sub || '', p.hanja || '', era, p.role || ''].concat(p.tags || []).map(norm).filter(Boolean);
+});
+
+// ══════════════════════════════════════════════════════════════
+//  관계(엣지)
+// ══════════════════════════════════════════════════════════════
+const EDGES = [];
+P.forEach(c => (c.parents || []).forEach(pid => {
+  if (!byId[pid]) return;
+  EDGES.push({ a: pid, b: c.id, kind: 'family', sub: 'parent', cat: 'family', label: '부모·자녀' });
+}));
+const seenSpouse = new Set();
+P.forEach(p => (p.consorts || []).forEach(oid => {
+  if (!byId[oid]) return;
+  const k = [p.id, oid].sort().join('|');
+  if (seenSpouse.has(k)) return;
+  seenSpouse.add(k);
+  EDGES.push({ a: p.id, b: oid, kind: 'family', sub: 'spouse', cat: 'family', label: '배우자' });
+}));
+STORY.forEach(s => {
+  if (!byId[s.a] || !byId[s.b]) return;
+  EDGES.push({ a: s.a, b: s.b, kind: 'story', cat: s.cat || 'politics', label: s.label, desc: s.desc, ev: s.ev || null });
+});
+const DEGREE = {};
+EDGES.forEach(e => { DEGREE[e.a] = (DEGREE[e.a] || 0) + 1; DEGREE[e.b] = (DEGREE[e.b] || 0) + 1; });
+
+function edgesBetween(a, b){
+  return EDGES.filter(e => (e.a === a && e.b === b) || (e.a === b && e.b === a));
+}
+function activeEdges(){
+  return graph.cat === 'all' ? EDGES : EDGES.filter(e => e.cat === graph.cat);
+}
+function incidentByOther(id, list){
+  const src = list || activeEdges();
+  const map = new Map();
+  src.forEach((e, idx) => {
+    if (e.a !== id && e.b !== id) return;
+    const other = e.a === id ? e.b : e.a;
+    if (!byId[other]) return;
+    let o = map.get(other);
+    if (!o) { o = { id: other, fam: false, story: false, cats: [], labels: [], descs: [], edges: [] }; map.set(other, o); }
+    o.edges.push(e);
+    if (!o.cats.includes(e.cat)) o.cats.push(e.cat);
+    if (e.kind === 'story') {
+      o.story = true;
+      if (!o.labels.includes(e.label)) o.labels.push(e.label);
+      if (e.desc && !o.descs.includes(e.desc)) o.descs.push(e.desc);
+    } else {
+      o.fam = true;
+      const l = e.sub === 'spouse' ? '배우자' : '부모·자녀';
+      if (!o.labels.includes(l)) o.labels.push(l);
+    }
+  });
+  return Array.from(map.values());
+}
+function edgeTag(e, me){
+  if (e.kind === 'story') return e.label;
+  if (e.sub === 'spouse') return '배우자';
+  return e.a === me ? '자녀' : '부모';
+}
+function edgeDesc(e, me){
+  if (e.kind === 'story') return e.desc;
+  const other = e.a === me ? e.b : e.a;
+  if (e.sub === 'spouse') return labelOf(me) + '와 ' + labelOf(other) + '는 배우자';
+  if (e.a === me) return labelOf(other) + '의 부모';
+  return labelOf(other) + '의 자녀';
+}
+function catColor(cat){
+  return {"family": "#9db5e1", "mentor": "#b896ff", "influence": "#8ed18a", "rival": "#e07a6a", "collab": "#e8c778"}[cat] || '#8ea8d8';
+}
+function catLabel(cat){
+  const f = REL_CATS.find(c => c.key === cat);
+  return f ? f.label : '';
+}
+
+// ══════════════════════════════════════════════════════════════
+//  DOM 유틸
+// ══════════════════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+function El(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function chipHtml(id){
+  const p = byId[id]; if (!p) return '';
+  const t = TYPES[p.type];
+  return `<button type="button" class="chip" data-pid="${p.id}"><span class="dot" style="background:${t.color}"></span>${esc(p.ko)}${p.sub ? `<span class="csub"> ${esc(p.sub)}</span>` : ''}</button>`;
+}
+function evChipHtml(id){
+  const ev = EVENTS.find(x => x.id === id); if (!ev) return '';
+  return `<button type="button" class="chip evChip" data-ev="${ev.id}"><span class="eraDot">📜</span>${esc(ev.title)}</button>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  상태
+// ══════════════════════════════════════════════════════════════
+const state = { tab: 'board', sheet: null, stack: [], open: false, era: 'all' };
+
+// ══════════════════════════════════════════════════════════════
+//  인물 탭 (시대별 열)
+// ══════════════════════════════════════════════════════════════
+const colEls = {};
+function buildBoard(){
+  const board = $('board');
+  board.innerHTML = '';
+  COLS.forEach(def => {
+    const list = P.filter(p => p.col === def.key);
+    const col = El('section', 'col');
+    col.dataset.col = def.key;
+    col.style.setProperty('--cc', def.color);
+    const head = El('div', 'colHead');
+    head.appendChild(El('span', 'colIcon', def.icon));
+    const tw = El('div', 'colTw');
+    tw.appendChild(El('div', 'colTitle', def.title));
+    tw.appendChild(El('div', 'colSub', def.sub + ' · ' + def.period));
+    head.appendChild(tw);
+    head.appendChild(El('span', 'colCount', list.length + '명'));
+    const fold = El('button', 'foldBtn', '접기 ▾');
+    fold.type = 'button';
+    fold.setAttribute('aria-label', def.title + ' 열 접기/펼치기');
+    fold.addEventListener('click', () => {
+      const c = col.classList.toggle('collapsed');
+      fold.textContent = c ? '펼치기 ▸' : '접기 ▾';
+    });
+    head.appendChild(fold);
+    col.appendChild(head);
+
+    const body = El('div', 'colBody');
+    list.forEach((p, i) => body.appendChild(makeCard(p, i)));
+    col.appendChild(body);
+    board.appendChild(col);
+    colEls[def.key] = { col, fold };
+  });
+  applyEraFilter();
+}
+function makeCard(p, idx){
+  const t = TYPES[p.type];
+  const card = El('div', 'card');
+  card.dataset.id = p.id;
+  card.dataset.type = p.type;
+  card.style.setProperty('--tc', t.color);
+  card.style.setProperty('--i', Math.min(idx * 8, 360));
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', p.ko + ' 상세 보기');
+
+  const em = El('div', 'em', p.sym);
+  em.setAttribute('aria-hidden', 'true');
+  card.appendChild(em);
+
+  const body = El('div', 'cbody');
+  const nm = El('div', 'nm');
+  nm.appendChild(El('span', 'nmk', p.ko));
+  if (p.sub) nm.appendChild(El('span', 'subn', p.sub));
+  const badge = El('span', 'badge', t.label);
+  nm.appendChild(badge);
+  body.appendChild(nm);
+  const life = El('div', 'life', p.life);
+  body.appendChild(life);
+  body.appendChild(El('div', 'sym', '상징 · ' + p.symName));
+  body.appendChild(El('div', 'dom', p.role));
+
+  const kids = children[p.id] || [];
+  if (kids.length){
+    const kb = El('button', 'kidsBtn', '자녀 ' + kids.length + ' ▾');
+    kb.type = 'button';
+    kb.setAttribute('aria-expanded', 'false');
+    kb.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const open = card.classList.toggle('open');
+      kb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      kb.textContent = '자녀 ' + kids.length + (open ? ' ▴' : ' ▾');
+    });
+    body.appendChild(kb);
+  }
+  card.appendChild(body);
+
+  if (kids.length){
+    const kd = El('div', 'kids');
+    kids.forEach(id => {
+      const pp = byId[id];
+      const c = El('button', 'chip kid');
+      c.type = 'button';
+      c.dataset.pid = id;
+      const dot = El('span', 'dot');
+      dot.style.background = TYPES[pp.type].color;
+      c.appendChild(dot);
+      c.appendChild(document.createTextNode(pp.ko));
+      c.addEventListener('click', ev => { ev.stopPropagation(); openPerson(id); });
+      kd.appendChild(c);
+    });
+    card.appendChild(kd);
+  }
+
+  card.addEventListener('click', () => openPerson(p.id));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPerson(p.id); }
+  });
+  return card;
+}
+function buildEraBar(){
+  const bar = $('eraBar');
+  bar.innerHTML = '';
+  const items = [{ key:'all', label:'전체 분야' }].concat(COLS.map(c => ({ key:c.key, label:c.title })));
+  items.forEach(it => {
+    const b = El('button', 'eraBtn' + (state.era === it.key ? ' on' : ''), it.label);
+    b.type = 'button';
+    b.dataset.era = it.key;
+    b.addEventListener('click', () => { state.era = it.key; buildEraBar(); applyEraFilter(); });
+    bar.appendChild(b);
+  });
+}
+function applyEraFilter(){
+  const board = $('board');
+  const solo = state.era !== 'all';
+  board.classList.toggle('solo', solo);
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.hidden = solo && state.era !== def.key;
+  });
+}
+function setAllCols(collapsed){
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.classList.toggle('collapsed', collapsed);
+    o.fold.textContent = collapsed ? '펼치기 ▸' : '접기 ▾';
+  });
+}
+function highlightCard(id){
+  const card = document.querySelector('.card[data-id="' + id + '"]');
+  if (!card) return;
+  if (state.tab === 'board' && !state.open){
+    try { card.scrollIntoView({ behavior:'smooth', block:'center', inline:'center' }); } catch(e) { card.scrollIntoView(); }
+  }
+  card.classList.remove('flash');
+  void card.offsetWidth;
+  card.classList.add('flash');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  상세 시트
+// ══════════════════════════════════════════════════════════════
+const overlayEl = $('overlay');
+const sheetEl = $('sheet');
+
+function openSheet(){
+  overlayEl.hidden = false;
+  sheetEl.hidden = false;
+  state.open = true;
+  document.body.classList.add('noScroll');
+  requestAnimationFrame(() => { overlayEl.classList.add('show'); sheetEl.classList.add('show'); });
+}
+function closeSheet(){
+  overlayEl.classList.remove('show');
+  sheetEl.classList.remove('show');
+  state.open = false;
+  state.sheet = null;
+  state.stack = [];
+  document.body.classList.remove('noScroll');
+  setTimeout(() => { if (!state.open){ overlayEl.hidden = true; sheetEl.hidden = true; } }, 230);
+}
+function pushState(){
+  if (state.open && state.sheet) state.stack.push(state.sheet);
+}
+function openPerson(id){
+  if (!byId[id]) return;
+  if (state.era !== 'all' && byId[id].col !== state.era){
+    state.era = 'all'; buildEraBar(); applyEraFilter();
+  }
+  if (state.open) pushState();
+  state.sheet = { type:'person', id };
+  renderPerson();
+  openSheet();
+  highlightCard(id);
+}
+function openEvent(id){
+  if (!EVENTS.find(e => e.id === id)) return;
+  if (state.open) pushState();
+  state.sheet = { type:'event', id };
+  renderEvent();
+  openSheet();
+}
+function goBack(){
+  const st = state.stack.pop();
+  if (!st) return;
+  state.sheet = st;
+  if (st.type === 'person') renderPerson(); else renderEvent();
+}
+function backBtnHtml(){
+  if (!state.stack.length) return '';
+  return '<button type="button" class="backBtn" data-back aria-label="뒤로">←</button>';
+}
+function sectionTitle(t){ return `<div class="secTitle">${t}</div>`; }
+function familyRow(label, ids, emptyText){
+  if (!ids || !ids.length){
+    return emptyText ? `<div class="famRow"><span class="famLabel">${label}</span><span class="empty">${emptyText}</span></div>` : '';
+  }
+  return `<div class="famRow"><span class="famLabel">${label}</span><div class="chips">${ids.map(chipHtml).join('')}</div></div>`;
+}
+function storyCardHtml(e, me){
+  const other = e.a === me ? e.b : e.a;
+  const evBtn = e.ev ? `<button type="button" class="lnk" data-ev="${e.ev}">사건 보기 ▸</button>` : '';
+  return `<div class="relCard"><div class="relTop"><span class="tag story">${esc(e.label)}</span>${chipHtml(other)}${evBtn}</div><p class="desc">${esc(e.desc)}</p></div>`;
+}
+
+function renderPerson(){
+  const p = byId[state.sheet.id];
+  const t = TYPES[p.type];
+  const col = colByKey[p.col];
+  const parents = p.parents || [];
+  const spouses = p.consorts || [];
+  const kids = children[p.id] || [];
+  const storyRels = EDGES.filter(e => e.kind === 'story' && (e.a === p.id || e.b === p.id));
+  const evs = EVENTS.filter(ev => ev.people.includes(p.id));
+  const subLine = [p.sub, col ? col.title : ''].filter(Boolean).join(' · ');
+
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:${t.color}">${p.sym}</div>`;
+  html += `<div class="sheetTitleWrap"><h2 class="sheetName">${esc(p.ko)}${p.hanja ? ` <small>${esc(p.hanja)}</small>` : ''}</h2>`;
+  html += `<div class="sheetSub">${esc(subLine || p.role)}</div>`;
+  html += `<div class="sheetBadges"><span class="badge" style="--tc:${t.color}">${t.label}</span></div></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+
+  html += `<div class="sheetTop"><span class="fact">🕰 <b>활동 시기</b> ${esc(p.life)}</span><span class="fact">🏛 <b>시대</b> ${esc(col ? col.title : '')}</span><span class="fact">${p.sym} <b>상징</b> ${esc(p.symName)}</span></div>`;
+  html += `<p class="blurb">${esc(p.blurb)}</p>`;
+  html += `<div class="sheetTop"><span class="fact">✦ <b>역할</b> ${esc(p.role)}</span></div>`;
+
+  if (parents.length || spouses.length || kids.length){
+    html += sectionTitle('가족');
+    if (parents.length) html += familyRow('부모', parents, '');
+    html += familyRow('배우자', spouses, '');
+    html += familyRow('자녀', kids, '');
+  }
+
+  if (storyRels.length){
+    html += sectionTitle('엮인 관계 · 사건');
+    html += storyRels.map(e => storyCardHtml(e, p.id)).join('');
+  }
+  if (evs.length){
+    html += sectionTitle('관련 사건');
+    html += `<div class="chips">${evs.map(ev => evChipHtml(ev.id)).join('')}</div>`;
+  }
+  if (p.note){
+    html += sectionTitle('더 알아보기');
+    html += `<p class="note">${esc(p.note)}</p>`;
+  }
+
+  html += `<div class="sheetActions"><button type="button" class="btn gold" data-center="${p.id}">🕸 관계 지도에서 보기</button></div>`;
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+function evLinksHtml(links){
+  if (!links || !links.length) return '';
+  let h = '<div class="evLinks">';
+  links.forEach(l => {
+    const icon = l.src === '위키백과' ? '🌐' : '📚';
+    h += `<a class="extLink" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer"><span class="extIcon" aria-hidden="true">${icon}</span><span class="extTxt"><span class="extSrc">${esc(l.src)}</span><span class="extName">${esc(l.t)}</span></span><span class="extArrow" aria-hidden="true">↗</span></a>`;
+  });
+  h += '</div><p class="evSrcNote">외부 사전·백과 문서로 새 창에서 열립니다.</p>';
+  return h;
+}
+
+function renderEvent(){
+  const ev = EVENTS.find(e => e.id === state.sheet.id);
+  const rels = EDGES.filter(e => e.kind === 'story' && e.ev === ev.id);
+  const idx = EVENTS.indexOf(ev) + 1;
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:#e8c778">📜</div>`;
+  html += `<div class="sheetTitleWrap"><div class="evTopLine"><span class="evNo">사건 ${String(idx).padStart(2,'0')}</span><span class="evEra">${esc(ev.era)}</span><span class="evYear">${esc(ev.year)}</span></div>`;
+  html += `<h2 class="sheetName evSheetTitle">${esc(ev.title)}</h2></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+  html += `<p class="blurb">${esc(ev.sum)}</p>`;
+  html += `<div class="evStory">
+    <div class="evBlock bg"><div class="evBlockHead"><span class="evStep" aria-hidden="true">1</span><span class="evBlockTitle">배경 · 원인</span></div><p>${esc(ev.bg || '')}</p></div>
+    <div class="evBlock flow"><div class="evBlockHead"><span class="evStep" aria-hidden="true">2</span><span class="evBlockTitle">전개</span></div><p>${esc(ev.flow || '')}</p></div>
+    <div class="evBlock result"><div class="evBlockHead"><span class="evStep" aria-hidden="true">3</span><span class="evBlockTitle">결과 · 영향</span></div><p>${esc(ev.result || '')}</p></div>
+  </div>`;
+  html += sectionTitle('참여 인물');
+  html += `<div class="chips">${ev.people.map(chipHtml).join('')}</div>`;
+  if (rels.length){
+    html += sectionTitle('엮인 관계');
+    html += rels.map(s => `<div class="relCard"><div class="relTop"><span class="tag story">${esc(s.label)}</span>${chipHtml(s.a)}${chipHtml(s.b)}</div><p class="desc">${esc(s.desc)}</p></div>`).join('');
+  }
+  if (ev.links && ev.links.length){
+    html += sectionTitle('더 알아보기');
+    html += evLinksHtml(ev.links);
+  }
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+sheetEl.addEventListener('click', e => {
+  const t = e.target.closest('[data-pid],[data-ev],[data-close],[data-back],[data-center]');
+  if (!t) return;
+  if (t.hasAttribute('data-close')) closeSheet();
+  else if (t.hasAttribute('data-back')) goBack();
+  else if (t.hasAttribute('data-pid')) openPerson(t.getAttribute('data-pid'));
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+  else if (t.hasAttribute('data-center')) { const id = t.getAttribute('data-center'); closeSheet(); goGraph(id); }
+});
+overlayEl.addEventListener('click', closeSheet);
+
+// ══════════════════════════════════════════════════════════════
+//  검색
+// ══════════════════════════════════════════════════════════════
+const qEl = $('q');
+const resEl = $('results');
+const clearEl = $('qclear');
+let resList = [];
+let resSel = -1;
+
+function runSearch(){
+  const raw = qEl.value.trim();
+  if (!raw){ resEl.hidden = true; resEl.innerHTML = ''; resList = []; resSel = -1; return; }
+  const terms = raw.split(/\s+/).map(norm).filter(Boolean);
+  const hits = [];
+  P.forEach(p => {
+    if (!terms.every(t => p._keys.some(k => k.includes(t)))) return;
+    let score = 0;
+    terms.forEach(t => {
+      if (p._keys.some(k => k === t)) score += 100;
+      else if (p._keys.some(k => k.startsWith(t))) score += 40;
+      else score += 5;
+      if (p.type === 'phys') score += 2;
+    });
+    hits.push({ p, score });
+  });
+  hits.sort((a, b) => b.score - a.score || a.p.ko.localeCompare(b.p.ko));
+  resList = hits.slice(0, 18).map(h => h.p);
+  resSel = resList.length ? 0 : -1;
+  renderResults();
+}
+function renderResults(){
+  if (!resList.length){ resEl.innerHTML = '<div class="noRes">일치하는 인물이 없습니다.</div>'; resEl.hidden = false; return; }
+  resEl.innerHTML = resList.map((p, i) => {
+    const t = TYPES[p.type];
+    const col = colByKey[p.col];
+    const sub = [col ? col.title : '', p.life].filter(Boolean).join(' · ');
+    return `<button type="button" class="resItem${i === resSel ? ' sel' : ''}" data-pid="${p.id}"><span class="e">${p.sym}</span><span class="rtxt"><span class="rname">${esc(p.ko)}${p.sub ? ` <small>${esc(p.sub)}</small>` : ''} <span class="badge" style="--tc:${t.color}">${t.label}</span></span><span class="rsub">${esc(sub)}</span></span></button>`;
+  }).join('');
+  resEl.hidden = false;
+}
+function chooseResult(id){
+  resEl.hidden = true;
+  qEl.blur();
+  openPerson(id);
+}
+resEl.addEventListener('click', e => {
+  const b = e.target.closest('.resItem');
+  if (b) chooseResult(b.dataset.pid);
+});
+qEl.addEventListener('input', () => { clearEl.hidden = !qEl.value; runSearch(); });
+qEl.addEventListener('focus', () => { if (qEl.value.trim()) runSearch(); });
+qEl.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown'){ e.preventDefault(); if (resList.length){ resSel = (resSel + 1) % resList.length; renderResults(); } }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); if (resList.length){ resSel = (resSel - 1 + resList.length) % resList.length; renderResults(); } }
+  else if (e.key === 'Enter'){ e.preventDefault(); if (resList.length){ const p = resList[resSel >= 0 ? resSel : 0]; chooseResult(p.id); } }
+  else if (e.key === 'Escape'){ resEl.hidden = true; qEl.blur(); }
+});
+clearEl.addEventListener('click', () => { qEl.value = ''; clearEl.hidden = true; resEl.hidden = true; qEl.focus(); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('.searchWrap')) resEl.hidden = true;
+});
+
+// ══════════════════════════════════════════════════════════════
+//  사건 탭
+// ══════════════════════════════════════════════════════════════
+let evFilter = '전체';
+function buildEventsFilter(){
+  const wrap = $('eventsFilter');
+  wrap.innerHTML = '';
+  EV_ERAS.forEach(era => {
+    const b = El('button', 'eraBtn' + (era === evFilter ? ' on' : ''), era);
+    b.type = 'button';
+    b.dataset.era = era;
+    wrap.appendChild(b);
+  });
+}
+$('eventsFilter').addEventListener('click', e => {
+  const b = e.target.closest('.eraBtn'); if (!b) return;
+  evFilter = b.dataset.era;
+  Array.from($('eventsFilter').querySelectorAll('.eraBtn')).forEach(x => x.classList.toggle('on', x.dataset.era === evFilter));
+  renderEvents();
+});
+function renderEvents(){
+  const box = $('events');
+  const list = EVENTS.filter(ev => evFilter === '전체' || ev.era === evFilter);
+  box.innerHTML = list.map(ev => {
+    const n = EVENTS.indexOf(ev) + 1;
+    const relCount = EDGES.filter(s => s.kind === 'story' && s.ev === ev.id).length;
+    const linkCount = (ev.links || []).length;
+    return `<article class="evCard" data-ev="${ev.id}" tabindex="0" role="button" aria-label="${esc(ev.title)} 사건 보기">
+      <div class="evHead"><span class="evNo">${String(n).padStart(2,'0')}</span><h3 class="evTitle">${esc(ev.title)}</h3><span class="evEra">${esc(ev.era)}</span></div>
+      <div class="evYear" style="margin-top:2px">${esc(ev.year)}</div>
+      <p class="evSum">${esc(ev.sum)}</p>
+      <div class="evMeta"><span>👥 ${ev.people.length}명</span><span>🔗 관계 ${relCount}</span>${linkCount ? `<span>📚 자료 ${linkCount}</span>` : ''}<span class="evMore">배경·전개·결과 ▸</span></div>
+    </article>`;
+  }).join('');
+}
+$('events').addEventListener('click', e => {
+  const c = e.target.closest('.evCard'); if (c) openEvent(c.dataset.ev);
+});
+$('events').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' '){ const c = e.target.closest('.evCard'); if (c){ e.preventDefault(); openEvent(c.dataset.ev); } }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  관계 지도 (SVG)
+// ══════════════════════════════════════════════════════════════
+const NS = 'http://www.w3.org/2000/svg';
+const gSvg = $('graph');
+const graph = {
+  mode: 'ego',       // 'ego' | 'all'
+  center: 'newton',
+  fullSel: null,
+  cat: 'all',
+  vb: { x:0, y:0, w:1000, h:1000 },
+  fitSize: 1000,
+  fullPos: null,
+  fullSize: 1600,
+};
+function S(tag, attrs, text){
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs){ if (attrs[k] !== '' && attrs[k] != null) e.setAttribute(k, attrs[k]); }
+  if (text != null) e.textContent = text;
+  return e;
+}
+function clearSvg(){
+  while (gSvg.firstChild) gSvg.removeChild(gSvg.firstChild);
+}
+function applyVB(){
+  const vb = graph.vb;
+  gSvg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+}
+function fitView(){ graph.vb = { x:0, y:0, w:graph.fitSize, h:graph.fitSize }; applyVB(); }
+function zoomAt(f, sx, sy){
+  const vb = graph.vb;
+  const minW = Math.max(120, graph.fitSize * 0.10);
+  const maxW = graph.fitSize * 1.8;
+  const nw = Math.min(maxW, Math.max(minW, vb.w / f));
+  const k = nw / vb.w;
+  graph.vb = { x: sx - (sx - vb.x) * k, y: sy - (sy - vb.y) * k, w: nw, h: nw };
+  applyVB();
+}
+function zoomByCenter(f){
+  const vb = graph.vb;
+  zoomAt(f, vb.x + vb.w / 2, vb.y + vb.h / 2);
+}
+function clientToSvg(cx, cy, vb){
+  const r = gSvg.getBoundingClientRect();
+  const v = vb || graph.vb;
+  const s = Math.min(r.width / v.w, r.height / v.h);
+  const ox = (r.width - v.w * s) / 2;
+  const oy = (r.height - v.h * s) / 2;
+  return { x: v.x + (cx - r.left - ox) / s, y: v.y + (cy - r.top - oy) / s };
+}
+
+// 포인터 팬·줌
+const ptrs = new Map();
+let dragState = null, pinchState = null, dragMoved = false;
+gSvg.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  dragMoved = false;
+  if (ptrs.size === 1){
+    dragState = { x: e.clientX, y: e.clientY, vb: { ...graph.vb } };
+  } else if (ptrs.size === 2){
+    const a = Array.from(ptrs.values());
+    pinchState = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, vb: { ...graph.vb } };
+    dragState = null;
+  }
+});
+function onPtrMove(e){
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2 && pinchState){
+    const a = Array.from(ptrs.values());
+    const nd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1;
+    const f = nd / pinchState.d;
+    const mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
+    const vb0 = pinchState.vb;
+    const base = clientToSvg(mx, my, vb0);
+    const minW = Math.max(120, graph.fitSize * 0.10);
+    const maxW = graph.fitSize * 1.8;
+    const nw = Math.min(maxW, Math.max(minW, vb0.w / f));
+    const k = nw / vb0.w;
+    graph.vb = { x: base.x - (base.x - vb0.x) * k, y: base.y - (base.y - vb0.y) * k, w: nw, h: nw };
+    applyVB();
+    dragMoved = true;
+  } else if (ptrs.size === 1 && dragState){
+    const dx = e.clientX - dragState.x, dy = e.clientY - dragState.y;
+    if (Math.abs(dx) + Math.abs(dy) > 5) dragMoved = true;
+    if (dragMoved){
+      const r = gSvg.getBoundingClientRect();
+      const s = Math.max(0.0001, Math.min(r.width / dragState.vb.w, r.height / dragState.vb.h));
+      graph.vb = { x: dragState.vb.x - dx / s, y: dragState.vb.y - dy / s, w: dragState.vb.w, h: dragState.vb.h };
+      applyVB();
+    }
+  }
+}
+function onPtrEnd(e){
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinchState = null;
+  if (ptrs.size === 0) dragState = null;
+}
+window.addEventListener('pointermove', onPtrMove);
+window.addEventListener('pointerup', onPtrEnd);
+window.addEventListener('pointercancel', onPtrEnd);
+gSvg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const pt = clientToSvg(e.clientX, e.clientY);
+  zoomAt(e.deltaY < 0 ? 1.15 : 0.87, pt.x, pt.y);
+}, { passive: false });
+
+// ── 인물 중심 레이아웃 (충돌 회피 원형) ──────────────────────
+function seeded(i){ const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function layoutEgo(neigh, size){
+  const cx = size / 2, cy = size / 2, n = neigh.length;
+  const R = size * 0.325;
+  const pts = neigh.map((o, i) => {
+    const a = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
+    const rr = R * (i % 2 ? 0.94 : 1.04);
+    return { id: o.id, x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr };
+  });
+  return { cx, cy, pts };
+}
+
+function nodeGroup(id, x, y, r, fsEm, fsName, opts){
+  opts = opts || {};
+  const p = byId[id];
+  const t = TYPES[p.type];
+  const g = S('g', { class: 'g-node', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  g.dataset.pid = id;
+  if (opts.center){
+    g.appendChild(S('circle', { r: r * 1.35, fill: 'rgba(232,199,120,.07)', stroke: 'rgba(232,199,120,.22)', 'stroke-width': r * 0.06 }));
+  }
+  g.appendChild(S('circle', {
+    r: r,
+    fill: opts.dim ? 'rgba(20,30,52,.7)' : 'rgba(17,24,40,.94)',
+    stroke: opts.highlight ? '#f7e3ae' : (opts.center ? '#e8c778' : t.color),
+    'stroke-width': opts.center ? r * 0.13 : (opts.highlight ? r * 0.12 : r * 0.09),
+    'fill-opacity': opts.dim ? 0.45 : 1,
+    opacity: opts.dim ? 0.35 : 1
+  }));
+  g.appendChild(S('text', { y: fsEm * 0.35, 'text-anchor': 'middle', 'font-size': fsEm, opacity: opts.dim ? 0.5 : 1 }, p.sym));
+  const nm = p.ko + (p.sub ? ` (${p.sub})` : '');
+  g.appendChild(S('text', {
+    y: r + fsName * 1.02, 'text-anchor': 'middle', 'font-size': fsName,
+    fill: opts.center ? '#f7e3ae' : (opts.highlight ? '#fff4d6' : '#dbe3f3'),
+    stroke: '#080b12', 'stroke-width': fsName * 0.32, 'paint-order': 'stroke',
+    'font-weight': opts.center || opts.highlight ? 700 : 500,
+    opacity: opts.dim ? 0.3 : 1
+  }, nm));
+  return g;
+}
+
+function edgeLabelGroup(x, y, text, fs, color, otherId, maxChars){
+  let tx = text;
+  if (tx.length > maxChars) tx = tx.slice(0, maxChars - 1) + '…';
+  const w = tx.split('').reduce((a, ch) => a + (ch.charCodeAt(0) > 255 ? 1.0 : 0.58), 0) * fs + fs * 0.9;
+  const g = S('g', { class: 'g-edge-label', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  if (otherId) g.dataset.other = otherId;
+  g.appendChild(S('rect', { x: -w / 2, y: -fs * 0.92, width: w, height: fs * 1.84, rx: fs * 0.55, fill: '#0b1220', stroke: color, 'stroke-opacity': 0.55, 'stroke-width': fs * 0.08, opacity: 0.94 }));
+  g.appendChild(S('text', { y: fs * 0.02, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fs, fill: '#f4e7c8', 'font-weight': 600 }, tx));
+  return g;
+}
+
+function renderEgo(){
+  const centerId = byId[graph.center] ? graph.center : 'newton';
+  graph.center = centerId;
+  const p = byId[centerId];
+  const list = activeEdges();
+  const neigh = incidentByOther(centerId, list);
+  const n = neigh.length;
+  const size = Math.max(760, Math.round(300 + n * 54));
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const { cx, cy, pts } = layoutEgo(neigh, size);
+  const fsName = size * 0.029, fsEdge = size * 0.023, fsEm = size * 0.031, rNode = size * 0.028, rCenter = size * 0.047;
+
+  const bg = S('g');
+  bg.appendChild(S('circle', { cx: cx, cy: cy, r: size * 0.48, fill: 'rgba(232,199,120,.02)' }));
+  gSvg.appendChild(bg);
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g');
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mainCat = o.cats.length === 1 ? o.cats[0] : (o.cats.includes('family') ? 'family' : o.cats[0]);
+    const color = catColor(mainCat);
+    const line = S('line', {
+      x1: cx, y1: cy, x2: pt.x.toFixed(1), y2: pt.y.toFixed(1),
+      stroke: color, 'stroke-width': size * 0.0028, 'stroke-opacity': o.story ? 0.62 : 0.45,
+      'stroke-dasharray': o.story && !o.fam ? `${size * 0.008} ${size * 0.007}` : '',
+      'stroke-linecap': 'round'
+    });
+    line.dataset.other = o.id;
+    line.style.cursor = 'pointer';
+    eLayer.appendChild(line);
+  });
+  gSvg.appendChild(eLayer);
+
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mainCat = o.cats.length === 1 ? o.cats[0] : (o.cats.includes('family') ? 'family' : o.cats[0]);
+    const color = catColor(mainCat);
+    const t = (i % 2 === 0) ? 0.56 : 0.70;
+    const lx = cx + (pt.x - cx) * t, ly = cy + (pt.y - cy) * t;
+    lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), fsEdge, color, o.id, 12));
+  });
+  gSvg.appendChild(lLayer);
+
+  neigh.forEach((o, i) => nLayer.appendChild(nodeGroup(o.id, pts[i].x, pts[i].y, rNode, fsEm, fsName, {})));
+  nLayer.appendChild(nodeGroup(centerId, cx, cy, rCenter, fsEm * 1.35, fsName * 1.12, { center: true }));
+  gSvg.appendChild(nLayer);
+
+  const gi = $('graphInfo');
+  gi.innerHTML = `<span class="who">${p.sym} ${esc(labelOf(centerId))}</span><span class="whoSub">${esc(p.role)}</span>
+    <button type="button" class="miniBtn gold" data-open="${centerId}">상세 카드</button>
+    <span class="gHint">인물을 누르면 중심이 바뀜 · 선/라벨을 누르면 관계 설명 · 핀치로 확대</span>`;
+  buildRelList(centerId, list);
+}
+
+// 전체 지도 — 시대별 6개 군집(필리스파이럴) 배치
+const CLUSTERS = [
+  { key:"phys", x:330, y:360, r:195, color:"#7fb0e8" },
+  { key:"chem", x:800, y:330, r:179, color:"#f39244" },
+  { key:"bio", x:1270, y:380, r:186, color:"#8ed18a" },
+  { key:"earth", x:340, y:1120, r:163, color:"#63c9ea" },
+  { key:"med", x:800, y:1120, r:171, color:"#f0a0c0" },
+  { key:"tech", x:1270, y:1140, r:167, color:"#e9c86e" },
+];
+function computeFullPositions(){
+  const pos = {};
+  CLUSTERS.forEach(c => {
+    const list = P.filter(p => p.col === c.key);
+    const n = list.length;
+    list.forEach((p, i) => {
+      const ang = i * 2.39996323 + (c.key.length * 1.3);
+      const rr = n > 1 ? c.r * Math.sqrt(i / (n - 1)) : 0;
+      pos[p.id] = {
+        x: Math.min(graph.fullSize - 20, Math.max(20, c.x + Math.cos(ang) * rr)),
+        y: Math.min(graph.fullSize - 20, Math.max(20, c.y + Math.sin(ang) * rr)),
+      };
+    });
+  });
+  // 겹침 완화 — 같은 군집끼리 최소 간격을 벌리고 군집 중심으로 살짝 당긴다
+  const ids = Object.keys(pos);
+  const MIN = 56;
+  for (let it = 0; it < 90; it++){
+    const cool = 1 - it / 90;
+    for (let i = 0; i < ids.length; i++){
+      for (let j = i + 1; j < ids.length; j++){
+        const a = pos[ids[i]], b = pos[ids[j]];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        if (d < MIN){
+          const push = (MIN - d) * 0.5 * cool;
+          const ux = dx / d, uy = dy / d;
+          a.x -= ux * push; a.y -= uy * push;
+          b.x += ux * push; b.y += uy * push;
+        }
+      }
+    }
+    ids.forEach(id => {
+      const p = pos[id];
+      p.x = Math.min(graph.fullSize - 15, Math.max(15, p.x));
+      p.y = Math.min(graph.fullSize - 15, Math.max(15, p.y));
+    });
+  }
+  return pos;
+}
+function renderFull(){
+  if (!graph.fullPos) graph.fullPos = computeFullPositions();
+  const pos = graph.fullPos;
+  const size = graph.fullSize;
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const list = activeEdges();
+  const sel = graph.fullSel && byId[graph.fullSel] ? graph.fullSel : null;
+  const neighMap = sel ? new Map(incidentByOther(sel, list).map(o => [o.id, o])) : null;
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g'), bLayer = S('g');
+
+  CLUSTERS.forEach(c => {
+    const col = colByKey[c.key];
+    bLayer.appendChild(S('circle', { cx: c.x, cy: c.y, r: c.r + 20, fill: 'rgba(255,255,255,.018)', stroke: 'rgba(255,255,255,.06)', 'stroke-width': 1.2, 'stroke-dasharray': '4 6' }));
+    bLayer.appendChild(S('text', { x: c.x, y: c.y - c.r - 45, 'text-anchor': 'middle', 'font-size': 26, fill: c.color, opacity: 0.85, 'font-weight': 700, style: 'font-family:serif' }, col ? col.title : ''));
+  });
+  gSvg.appendChild(bLayer);
+
+  const pairDrawn = new Set();
+  list.forEach(e => {
+    const pa = pos[e.a], pb = pos[e.b]; if (!pa || !pb) return;
+    const key = [e.a, e.b].sort().join('|');
+    const related = sel && (e.a === sel || e.b === sel);
+    const story = e.kind === 'story';
+    const baseOp = sel ? (related ? 0.8 : 0.045) : (story ? 0.2 : 0.13);
+    if (pairDrawn.has(key) && !related) return;
+    pairDrawn.add(key);
+    const color = related ? catColor(e.cat) : (story ? '#8a7a5a' : '#465a82');
+    eLayer.appendChild(S('line', {
+      x1: pa.x.toFixed(1), y1: pa.y.toFixed(1), x2: pb.x.toFixed(1), y2: pb.y.toFixed(1),
+      stroke: color,
+      'stroke-width': related ? 2.8 : 1,
+      'stroke-opacity': baseOp,
+      'stroke-dasharray': story && related ? '5 4' : '',
+      'stroke-linecap': 'round'
+    }));
+  });
+  gSvg.appendChild(eLayer);
+
+  if (sel && neighMap){
+    neighMap.forEach(o => {
+      const a = pos[sel], b = pos[o.id]; if (!a || !b) return;
+      const lx = a.x + (b.x - a.x) * 0.58, ly = a.y + (b.y - a.y) * 0.58;
+      const mainCat = o.cats.includes('family') ? 'family' : o.cats[0];
+      lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), 12, catColor(mainCat), o.id, 10));
+    });
+  }
+  gSvg.appendChild(lLayer);
+
+  const major = id => { const p = byId[id]; const d = DEGREE[id] || 0; return p.type === 'phys' || d >= 4; };
+  P.forEach(p => {
+    const pt = pos[p.id]; if (!pt) return;
+    const isSel = sel === p.id;
+    const isNeigh = neighMap && neighMap.has(p.id);
+    const dim = sel && !isSel && !isNeigh;
+    const r = isSel ? 22 : isNeigh ? 18 : 15;
+    const g = nodeGroup(p.id, pt.x, pt.y, r, isSel ? 22 : 15.5, 12.5, { center: isSel, highlight: isNeigh, dim });
+    if (!major(p.id) && !isSel && !isNeigh){
+      const texts = g.querySelectorAll('text');
+      if (texts.length > 1) texts[1].remove();
+    }
+    nLayer.appendChild(g);
+  });
+  gSvg.appendChild(nLayer);
+
+  const gi = $('graphInfo');
+  if (sel){
+    const p = byId[sel]; const t = TYPES[p.type];
+    gi.innerHTML = `<span class="who">${p.sym} ${esc(labelOf(sel))}</span><span class="whoSub">${esc(p.role)}</span>
+      <button type="button" class="miniBtn gold" data-open="${sel}">상세 카드</button>
+      <button type="button" class="miniBtn" data-ego="${sel}">인물 중심으로 ▸</button>
+      <span class="gHint">${t.label} · 관계 ${incidentByOther(sel, list).length}명</span>`;
+    buildRelList(sel, list);
+  } else {
+    gi.innerHTML = '<span class="whoSub">인물을 누르면 연결된 관계와 설명이 표시됩니다. · 핀치/휠로 확대, 드래그로 이동</span>';
+    $('graphList').innerHTML = '';
+  }
+}
+
+// 관계 목록
+function buildRelList(id, list){
+  const src = list || activeEdges();
+  const all = src.filter(e => e.a === id || e.b === id);
+  if (!all.length){ $('graphList').innerHTML = ''; return; }
+  const story = all.filter(e => e.kind === 'story');
+  const fam = all.filter(e => e.kind !== 'story');
+  const ordered = story.concat(fam);
+  const box = $('graphList');
+  const rows = ordered.map(e => {
+    const other = e.a === id ? e.b : e.a;
+    const tag = edgeTag(e, id);
+    const desc = edgeDesc(e, id);
+    const otherP = byId[other];
+    return `<div class="relRow${e.kind === 'story' ? ' storyRow' : ''}" data-other="${other}">
+      <div class="top"><span class="tag ${e.kind === 'story' ? 'story' : ''}">${esc(tag)}</span>${chipHtml(other)}<span class="rowArrow">${otherP ? otherP.sym : ''}</span></div>
+      <p class="desc">${esc(desc)}${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">사건 ▸</button>` : ''}</p>
+    </div>`;
+  }).join('');
+  box.innerHTML = `<div class="relHead"><span>관계 <b>${ordered.length}</b> · 사건·인연 ${story.length} · 가족 ${fam.length}</span><span class="relHeadHint">줄을 누르면 관계 설명</span></div>` + rows;
+}
+function showPairInfo(aId, bId){
+  if (!aId || !bId) return;
+  const list = edgesBetween(aId, bId);
+  const a = byId[aId], b = byId[bId];
+  if (!a || !b || !list.length) return;
+  const gi = $('graphInfo');
+  const rows = list.map(e => {
+    const tag = e.kind === 'story' ? e.label : (e.sub === 'spouse' ? '배우자' : '부모·자녀');
+    const desc = e.kind === 'story' ? e.desc : (e.sub === 'spouse' ? '배우자 관계' : '부모·자녀 관계');
+    return `<span class="tag ${e.kind === 'story' ? 'story' : ''}">${esc(tag)}</span> <span class="pairDesc">${esc(desc)}</span>${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">사건 보기 ▸</button>` : ''}`;
+  });
+  gi.innerHTML = `<span class="who">${a.sym} ${esc(a.ko)}</span><span class="pairDash">—</span><span class="who">${b.sym} ${esc(b.ko)}</span>
+    <button type="button" class="miniBtn" data-open="${aId}">${esc(a.ko)} 카드</button>
+    <button type="button" class="miniBtn" data-open="${bId}">${esc(b.ko)} 카드</button>
+    <div class="pairLines">${rows.map(r => `<div class="pairLine">${r}</div>`).join('')}</div>`;
+}
+
+// 그래프 클릭
+gSvg.addEventListener('click', e => {
+  if (dragMoved){ dragMoved = false; return; }
+  const node = e.target.closest('.g-node');
+  if (node){
+    const id = node.dataset.pid;
+    if (graph.mode === 'ego'){
+      if (id === graph.center) openPerson(id);
+      else { graph.center = id; renderEgo(); }
+    } else {
+      graph.fullSel = id;
+      graph.center = id;
+      renderFull();
+    }
+    return;
+  }
+  const lbl = e.target.closest('[data-other]');
+  if (lbl){
+    const other = lbl.dataset.other;
+    const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+    showPairInfo(a, other);
+  }
+});
+$('graphInfo').addEventListener('click', e => {
+  const t = e.target.closest('[data-open],[data-ego],[data-ev]');
+  if (!t) return;
+  if (t.hasAttribute('data-open')) openPerson(t.getAttribute('data-open'));
+  else if (t.hasAttribute('data-ego')){ goGraph(t.getAttribute('data-ego')); }
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+});
+$('graphList').addEventListener('click', e => {
+  const evb = e.target.closest('[data-ev]');
+  if (evb){ e.stopPropagation(); openEvent(evb.getAttribute('data-ev')); return; }
+  const chip = e.target.closest('.chip[data-pid]');
+  if (chip){ openPerson(chip.getAttribute('data-pid')); return; }
+  const row = e.target.closest('.relRow');
+  if (row){
+    const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+    if (a) showPairInfo(a, row.dataset.other);
+  }
+});
+
+// 관계 유형 필터
+function buildRelBar(){
+  const bar = $('relBar');
+  bar.innerHTML = '';
+  REL_CATS.forEach(c => {
+    const b = El('button', 'relBtn' + (graph.cat === c.key ? ' on' : ''));
+    if (c.key !== 'all'){
+      const dot = El('span');
+      dot.style.cssText = 'display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px';
+      dot.style.background = catColor(c.key);
+      b.appendChild(dot);
+    }
+    b.appendChild(document.createTextNode(c.label));
+    b.type = 'button';
+    b.dataset.cat = c.key;
+    b.addEventListener('click', () => {
+      graph.cat = c.key;
+      Array.from(bar.querySelectorAll('.relBtn')).forEach(x => x.classList.toggle('on', x.dataset.cat === c.key));
+      renderGraph();
+    });
+    bar.appendChild(b);
+  });
+}
+
+function renderGraph(){
+  if (graph.mode === 'ego') renderEgo(); else renderFull();
+}
+function goGraph(id){
+  if (id && byId[id]){ graph.center = id; graph.fullSel = id; }
+  graph.mode = 'ego';
+  updateGraphCtrl();
+  showTab('graph');
+  renderEgo();
+}
+function updateGraphCtrl(){
+  $('modeEgo').classList.toggle('on', graph.mode === 'ego');
+  $('modeAll').classList.toggle('on', graph.mode === 'all');
+}
+$('modeEgo').addEventListener('click', () => { graph.mode = 'ego'; updateGraphCtrl(); renderEgo(); });
+$('modeAll').addEventListener('click', () => { graph.mode = 'all'; graph.fullSel = graph.center; updateGraphCtrl(); renderFull(); });
+$('zoomIn').addEventListener('click', () => zoomByCenter(1.25));
+$('zoomOut').addEventListener('click', () => zoomByCenter(0.8));
+$('zoomFit').addEventListener('click', fitView);
+
+// ══════════════════════════════════════════════════════════════
+//  탭 전환 · 초기화
+// ══════════════════════════════════════════════════════════════
+const tabBtns = Array.from(document.querySelectorAll('.tab'));
+function showTab(name){
+  state.tab = name;
+  tabBtns.forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  ['board','graph','events'].forEach(k => {
+    const pane = $('tab-' + k);
+    if (pane) pane.hidden = (k !== name);
+  });
+  if (name === 'graph') renderGraph();
+  if (name === 'events') renderEvents();
+  window.scrollTo({ top: 0 });
+}
+tabBtns.forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+$('expandAll').addEventListener('click', () => setAllCols(false));
+$('collapseAll').addEventListener('click', () => setAllCols(true));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (!resEl.hidden){ resEl.hidden = true; qEl.blur(); }
+    else if (state.open) closeSheet();
+  }
+});
+
+function init(){
+  buildEraBar();
+  buildBoard();
+  buildEventsFilter();
+  buildRelBar();
+  renderEvents();
+  const stat = $('statLine');
+  if (stat) stat.textContent = `${P.length}명 · 관계 ${EDGES.length} · 사건 ${EVENTS.length}`;
+  updateGraphCtrl();
+}
+init();
+
+</script>
+</body>
+</html>
