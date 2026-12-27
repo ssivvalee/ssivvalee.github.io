@@ -541,7 +541,8 @@ main{position:relative;z-index:1}
 .gSteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .gStep{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;background:#0f1a31;padding:10px 11px}
 .gStepN{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#24365c;border:1px solid var(--line2);color:var(--gold2);font-weight:700;font-size:13px}
-.gStep b{display:block;font-size:13.5px;color:#fff4d8;margin-bottom:2px}
+.gStep > div > b{display:block;font-size:13.5px;color:#fff4d8;margin-bottom:2px}
+.gStep p b{display:inline;font-size:inherit;color:var(--gold2);margin:0}
 .gStep p{margin:0;font-size:12.6px;line-height:1.65;color:#cbd5e8;word-break:keep-all}
 .gGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .gTile{border:1px solid var(--line);border-radius:12px;background:#0f1a31;padding:9px 10px}
