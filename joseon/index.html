@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a15">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="조선 왕조 계보 — 태조부터 순종까지 27대 왕과 왕비·신하·학자·무신·개화파까지 125명, 관계 244개, 사건 36개를 한눈에 보는 인터랙티브 관계 지도·연표. 오프라인에서도 열리는 한 파일 사이트.">
+<title>조선 왕조 계보 — 27대 왕과 인물관계도</title>
+<style>:root{
+  --bg:#070c18; --panel:#101a30; --panel2:#0e172c; --card:#141f38; --card2:#1a2947;
+  --line:#27375a; --line2:#3b4f7c; --text:#f4ecd9; --muted:#a9b7d1; --dim:#7e8cab;
+  --gold:#e9c86e; --gold2:#f8e4ac; --hero:#f39244;
+  --tc:#e9c86e; --cc:#e9c86e;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Nanum Myeongjo","AppleMyungjo",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);line-height:1.45;
+  background:
+    radial-gradient(1000px 520px at 78% -8%, rgba(58,88,150,.34), transparent 60%),
+    radial-gradient(820px 520px at -10% 18%, rgba(110,72,160,.22), transparent 62%),
+    radial-gradient(900px 600px at 50% 108%, rgba(160,110,50,.13), transparent 65%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6;
+  background-image:
+    radial-gradient(1.3px 1.3px at 22px 34px, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(1px 1px at 140px 88px, rgba(255,255,255,.4), transparent 100%),
+    radial-gradient(1.2px 1.2px at 280px 190px, rgba(255,240,200,.5), transparent 100%),
+    radial-gradient(1px 1px at 420px 60px, rgba(255,255,255,.35), transparent 100%),
+    radial-gradient(1.5px 1.5px at 520px 300px, rgba(200,220,255,.45), transparent 100%),
+    radial-gradient(1px 1px at 90px 330px, rgba(255,255,255,.35), transparent 100%),
+    radial-gradient(1.1px 1.1px at 360px 420px, rgba(255,255,255,.3), transparent 100%),
+    radial-gradient(1px 1px at 600px 140px, rgba(255,255,255,.35), transparent 100%);
+  background-size:640px 520px;background-repeat:repeat;
+}
+body.noScroll{overflow:hidden}
+a{color:var(--gold)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── 상단 바 ── */
+header.top{
+  position:sticky;top:0;z-index:70;
+  background:linear-gradient(180deg, rgba(7,12,24,.985), rgba(7,12,24,.94));
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 22px rgba(0,0,0,.35);
+  padding-top:env(safe-area-inset-top);
+}
+.inner{max-width:1500px;margin:0 auto;padding:8px 14px 0}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:0}
+.mark{
+  width:35px;height:35px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(circle at 32% 26%, #fff0c0, #e9c86e 45%, #a37420 85%);
+  color:#241a05;font-family:Georgia,serif;font-weight:700;font-size:20px;line-height:1;
+  box-shadow:0 0 20px rgba(233,200,110,.35), inset 0 0 0 1px rgba(255,255,255,.4);
+}
+.brandTxt{min-width:0}
+h1{
+  margin:0;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.005em;line-height:1.2;
+  background:linear-gradient(92deg,#fff4d6 10%,#e9c86e 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;
+}
+.sub{margin:1px 0 0;font-size:10.5px;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.searchWrap{position:relative;flex:1 1 240px;min-width:150px}
+.searchIcon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.65;pointer-events:none}
+#q{
+  width:100%;padding:10px 36px 10px 33px;border-radius:12px;border:1px solid var(--line2);
+  background:#0b1327;color:var(--text);font-size:15px;outline:none;transition:border-color .15s, box-shadow .15s;
+  min-height:42px;
+}
+#q::placeholder{color:#7b89a6}
+#q:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,200,110,.18)}
+#q::-webkit-search-cancel-button{display:none}
+#qclear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
+  border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;
+}
+.results{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:85;background:#0c1529;
+  border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 46px rgba(0,0,0,.6);
+  max-height:62vh;overflow:auto;padding:6px;overscroll-behavior:contain;
+}
+.resItem{
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:10px;border:0;
+  background:transparent;color:var(--text);text-align:left;cursor:pointer;font-size:14.5px;
+}
+.resItem:hover,.resItem.sel{background:#182643}
+.resItem .e{font-size:21px;width:30px;text-align:center;flex:0 0 auto}
+.resItem .rtxt{display:flex;flex-direction:column;min-width:0}
+.resItem .rname{font-weight:700}
+.resItem .rname small{color:var(--muted);font-weight:500;font-size:11.5px}
+.resItem .rsub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noRes{padding:12px 10px;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;margin-top:7px}
+.tab{
+  flex:1;padding:9px 6px 8px;border:0;background:transparent;color:var(--muted);
+  font-size:14.5px;font-weight:700;letter-spacing:.01em;border-bottom:2.5px solid transparent;cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s;border-radius:8px 8px 0 0;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.tab.on{color:var(--gold2);border-bottom-color:var(--gold);background:linear-gradient(180deg,transparent,rgba(233,200,110,.07))}
+
+main{position:relative;z-index:1}
+
+/* ── 계보도 ── */
+.toolbar{
+  max-width:1500px;margin:0 auto;padding:8px 14px 2px;display:flex;align-items:center;gap:8px;
+}
+.legend{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;padding-bottom:2px;scrollbar-width:none}
+.legend::-webkit-scrollbar{display:none}
+.lg{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);
+  background:#0e172c;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;flex:0 0 auto;
+}
+.lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.toolBtns{display:flex;gap:6px;flex:0 0 auto}
+.tbtn{
+  font-size:11.5px;color:var(--muted);background:#0e172c;border:1px solid var(--line);
+  border-radius:9px;padding:6px 9px;cursor:pointer;white-space:nowrap;min-height:32px;
+}
+.tbtn:hover{color:var(--text);border-color:var(--line2)}
+.hint{max-width:1500px;margin:0 auto;padding:2px 16px 0;font-size:11px;color:var(--dim);line-height:1.5}
+.hint b{color:var(--muted);font-weight:600}
+.boardWrap{max-width:1500px;margin:0 auto}
+.board{
+  display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:8px 14px 22px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-color:var(--line2) transparent;
+}
+.board::-webkit-scrollbar{height:8px}
+.board::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
+.col{
+  flex:0 0 min(86vw, 336px);min-width:0;scroll-snap-align:start;
+  display:flex;flex-direction:column;gap:8px;
+}
+.colHead{
+  display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:14px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--cc) 20%, #0e172c), #0e172c 72%);
+  border:1px solid color-mix(in srgb, var(--cc) 48%, var(--line));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.colIcon{font-size:19px;flex:0 0 auto;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--cc) 55%, transparent))}
+.colTw{min-width:0;flex:1 1 auto}
+.colTitle{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.01em;line-height:1.2;color:#fff6e2}
+.colSub{font-size:10.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.colCount{font-size:10.5px;background:#0a1224;border:1px solid var(--line);padding:2px 7px;border-radius:999px;color:var(--muted);flex:0 0 auto}
+.foldBtn{
+  font-size:11px;border:1px solid var(--line);background:#0a1224;color:var(--muted);
+  border-radius:8px;padding:5px 8px;cursor:pointer;flex:0 0 auto;min-height:30px;
+}
+.foldBtn:hover{color:var(--text);border-color:var(--line2)}
+.col.collapsed .colBody{display:none}
+.col.collapsed{flex-basis:min(86vw, 336px)}
+.colBody{display:flex;flex-direction:column;gap:7px}
+
+.card{
+  position:relative;display:grid;grid-template-columns:42px 1fr;column-gap:9px;align-items:start;
+  padding:9px 11px 9px 10px;border-radius:14px;cursor:pointer;
+  background:linear-gradient(155deg, var(--card2), var(--card) 62%);
+  border:1px solid var(--line);border-left:4px solid var(--tc);
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+  transition:transform .16s ease, border-color .16s ease, box-shadow .2s ease;
+  animation:rise .45s both;animation-delay:calc(var(--i) * 1ms);
+  -webkit-tap-highlight-color:transparent;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card:hover{border-color:var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.42)}
+.card:active{transform:scale(.988)}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{
+  0%,55%{box-shadow:0 0 0 2px var(--gold), 0 0 28px rgba(233,200,110,.55)}
+  100%{box-shadow:0 4px 14px rgba(0,0,0,.28)}
+}
+.card .em{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px;line-height:1;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 38%, #1a2744), #0b1428 78%);
+  border:1px solid color-mix(in srgb, var(--tc) 45%, transparent);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.35);
+  -webkit-user-select:none;user-select:none;
+}
+.cbody{min-width:0;display:flex;flex-direction:column;gap:1px}
+.card .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.25}
+.card .nmk{font-weight:700;font-size:15.5px;letter-spacing:-.01em;color:#fff8ea}
+.card .subn{font-weight:500;font-size:11px;color:var(--muted)}
+.badge{
+  font-size:9.5px;font-weight:700;padding:1.5px 6px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb, var(--tc) 20%, transparent);color:var(--tc);
+  border:1px solid color-mix(in srgb, var(--tc) 42%, transparent);letter-spacing:.02em;
+}
+.card .sym{font-size:11px;color:var(--gold);opacity:.9;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .dom{font-size:11.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.kidsBtn{
+  align-self:flex-start;margin-top:3px;font-size:11px;color:var(--muted);background:#0b1428;
+  border:1px solid var(--line);border-radius:8px;padding:3px 8px;cursor:pointer;line-height:1.3;
+}
+.kidsBtn:hover{color:var(--gold2);border-color:var(--line2)}
+.card .kids{
+  grid-column:1/-1;display:none;flex-wrap:wrap;gap:5px;padding-top:6px;margin-top:5px;
+  border-top:1px dashed var(--line);
+}
+.card.open .kids{display:flex}
+.card[data-type="hero"]{
+  background:linear-gradient(155deg, #3a2a1c, #1a2034 68%);
+  border-left-color:var(--hero);
+  box-shadow:0 4px 16px rgba(0,0,0,.3), inset 0 0 0 1px rgba(243,146,68,.08);
+}
+.card[data-type="hero"] .em{
+  background:radial-gradient(circle at 30% 25%, #ffd08c, #7c3d11 82%);
+  border-color:rgba(255,200,130,.55);
+}
+.card[data-type="hero"] .nmk{color:#ffe7c4}
+.card[data-type="hero"] .badge.heroBadge{
+  background:linear-gradient(92deg,#f39244,#ffcf8a);color:#2a1505;border-color:transparent;
+  box-shadow:0 0 10px rgba(243,146,68,.35);
+}
+.card[data-type="hero"] .dom{color:#d9c4ab}
+.card[data-type="olympian"]{background:linear-gradient(155deg, #242a4a, #161f38 62%)}
+.card[data-type="primordial"] .nmk{color:#dbe6f7}
+
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line2);background:#0d1730;color:var(--text);
+  cursor:pointer;transition:border-color .14s, background .14s;max-width:100%;
+}
+.chip:hover{border-color:var(--gold);background:#152340}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.chip .csub{color:var(--muted);font-size:.88em}
+.chip.kid{font-size:11.5px;padding:3px 8px}
+.chip.evChip{white-space:normal;text-align:left;border-radius:10px;border-color:#5c4a26;background:#221a0e;color:#f4dfb8}
+.chip.evChip:hover{border-color:var(--gold)}
+.chip .eraDot{font-size:11px}
+
+/* ── 상세 시트 ── */
+.overlay{position:fixed;inset:0;background:rgba(3,6,13,.78);z-index:90;opacity:0;transition:opacity .2s ease}
+.overlay.show{opacity:1}
+.sheet{
+  position:fixed;z-index:100;left:0;right:0;bottom:0;margin:0 auto;width:min(700px,100%);
+  max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  background:linear-gradient(170deg,#1a2745,#0e172c 46%);
+  border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:0 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 60px rgba(0,0,0,.65);
+  transform:translateY(26px);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+}
+.sheet.show{transform:none;opacity:1}
+@media(min-width:760px){
+  .sheet{bottom:16px;border-radius:22px;border-bottom:1px solid var(--line2);max-height:86vh}
+}
+.sheetGrab{width:44px;height:4px;border-radius:99px;background:#5a6b92;margin:9px auto 5px}
+.sheetHead{display:flex;align-items:flex-start;gap:11px;padding-top:4px}
+.backBtn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#0e172c;color:var(--gold2);
+  font-size:15px;cursor:pointer;flex:0 0 auto;margin-top:14px;
+}
+.sheetEm{
+  width:62px;height:62px;border-radius:17px;display:grid;place-items:center;font-size:34px;line-height:1;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 42%, #1a2744), #0b1428 80%);
+  border:1px solid color-mix(in srgb, var(--tc) 50%, transparent);
+  box-shadow:inset 0 0 18px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+}
+.sheetTitleWrap{flex:1 1 auto;min-width:0}
+.sheetName{font-family:var(--serif);font-size:23px;font-weight:700;margin:2px 0 0;line-height:1.18;letter-spacing:-.005em;color:#fff7e6;overflow-wrap:anywhere}
+.sheetName small{font-size:.55em;color:var(--muted);font-weight:500;font-family:var(--sans)}
+.sheetSub{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+.sheetBadges{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.sheetTop{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 2px}
+.fact{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;background:#0d1730;
+  border:1px solid var(--line);padding:5px 9px;border-radius:10px;line-height:1.35;max-width:100%;
+}
+.fact b{color:var(--gold2);font-weight:600;font-size:10.5px;letter-spacing:.04em}
+.blurb{font-size:14px;line-height:1.55;margin:10px 0 2px;color:#eae3d1}
+.secTitle{
+  font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:17px 0 8px;
+  display:flex;align-items:center;gap:9px;text-transform:uppercase;
+}
+.secTitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.famRow{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
+.famLabel{flex:0 0 76px;font-size:11px;color:var(--gold);padding-top:5px;letter-spacing:.02em;line-height:1.3}
+.famRow .chips{flex:1 1 auto;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.empty{font-size:12px;color:var(--dim);padding-top:4px}
+.relCard{
+  border:1px solid var(--line);border-radius:12px;background:#0c1529;padding:8px 10px;margin-bottom:6px;
+}
+.relTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.relCard .desc{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#c3cfe4}
+.tag{
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;
+  background:#1a2a49;color:#bcd0f5;border:1px solid var(--line2);letter-spacing:.01em;
+}
+.tag.story{background:#3a2a1a;color:#ffd59c;border-color:#6b4a26}
+.lnk{
+  border:0;background:transparent;color:var(--gold);font-size:11.5px;cursor:pointer;padding:0 2px;
+  text-decoration:underline;text-underline-offset:2px;
+}
+.note{
+  font-size:12.5px;line-height:1.6;color:#bcc8de;background:#0c1529;
+  border-left:3px solid var(--line2);border-radius:0 10px 10px 0;padding:8px 10px;margin:0;
+}
+.sheetActions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line2);background:#101a30;color:var(--text);font-size:13px;font-weight:600;
+  padding:9px 14px;border-radius:11px;cursor:pointer;min-height:42px;
+}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(92deg,#e9c86e,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.btn.gold:hover{filter:brightness(1.06)}
+.evTopLine{display:flex;align-items:center;gap:7px;margin-top:3px;flex-wrap:wrap}
+.evNo{font-family:Georgia,serif;color:var(--gold);font-size:12px;letter-spacing:.05em}
+.evEra{
+  font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);
+  color:var(--muted);background:#0d1730;white-space:nowrap;
+}
+.evSheetTitle{font-size:21px;margin-top:4px}
+.closeBtn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0e172c;
+  color:var(--text);font-size:15px;cursor:pointer;flex:0 0 auto;margin-left:4px;
+}
+.closeBtn:hover{border-color:var(--line2)}
+
+/* ── 사건 탭 ── */
+.eventsHead{max-width:900px;margin:0 auto;padding:12px 14px 0}
+.paneTitle{font-family:var(--serif);font-size:21px;margin:0 0 9px;color:var(--gold2);letter-spacing:.01em}
+.eventsFilter{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.eventsFilter::-webkit-scrollbar{display:none}
+.eraBtn{
+  font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+  background:#0e172c;color:var(--muted);white-space:nowrap;cursor:pointer;min-height:30px;
+}
+.eraBtn.on{background:linear-gradient(180deg,#3a2d12,#2a2008);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.events{max-width:900px;margin:0 auto;padding:10px 14px 34px;display:flex;flex-direction:column;gap:10px}
+.evCard{
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;
+  background:linear-gradient(155deg,#182541,#101a2f 65%);
+  transition:border-color .16s, transform .16s, box-shadow .2s;
+  animation:rise .4s both;-webkit-tap-highlight-color:transparent;
+}
+.evCard:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line));transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.evHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.evTitle{font-family:var(--serif);font-weight:700;font-size:16.5px;margin:0;line-height:1.3;color:#fff7e6;flex:1 1 auto;min-width:0}
+.evHead .evEra{margin-left:auto}
+.evSum{font-size:12.8px;color:#cbd5e8;margin:6px 0 8px;line-height:1.55}
+.evMeta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--dim);flex-wrap:wrap}
+.evMore{margin-left:auto;color:var(--gold)}
+
+/* ── 사건 상세: 배경·전개·결과 · 링크 ── */
+.evWiki{display:inline-flex;align-items:center;gap:3px;color:var(--gold);text-decoration:none;font-weight:700;font-size:11px;line-height:1.3;padding:2px 8px;border:1px solid #4a3c20;border-radius:999px;background:#1a160d;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.evWiki:hover{border-color:var(--gold);background:#241d0f}
+.evStory{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.evSec{position:relative;border:1px solid var(--line);border-radius:13px;background:linear-gradient(160deg,#13203a,#0d162b);padding:10px 12px 11px 15px;overflow:hidden}
+.evSec::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--sec,var(--gold))}
+.evSecTitle{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--sec,var(--gold2))}
+.evSecTitle i{width:7px;height:7px;border-radius:50%;background:var(--sec,var(--gold));display:inline-block;flex:0 0 auto}
+.evSec p{margin:0;font-size:13.6px;line-height:1.72;color:#e7e1d3;word-break:keep-all;overflow-wrap:anywhere}
+.evSec.bg{--sec:#7fb0f0}
+.evSec.flow{--sec:#e9c86e}
+.evSec.result{--sec:#6fd6a4}
+.evNote{margin-top:9px;border:1px dashed #6b5a35;border-radius:12px;background:#1a160d;padding:9px 11px}
+.evNoteTag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#241a05;background:linear-gradient(92deg,#e9c86e,#c79a3a);border-radius:999px;padding:2px 8px;margin-bottom:5px}
+.evNote p{margin:0;font-size:12.6px;line-height:1.65;color:#dbd1b8;word-break:keep-all;overflow-wrap:anywhere}
+.evLinks{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.evLink{display:flex;align-items:center;gap:10px;text-decoration:none;border:1px solid #4a3c20;border-radius:12px;background:linear-gradient(160deg,#1b2438,#12192c);padding:9px 11px;color:var(--text);min-height:48px;transition:border-color .15s, background .15s, transform .15s;-webkit-tap-highlight-color:transparent}
+.evLink:hover{border-color:var(--gold);background:linear-gradient(160deg,#222d47,#151e35);transform:translateY(-1px)}
+.evLinkIc{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#2a2110;border:1px solid #5c4a26;font-size:16px}
+.evLinkBody{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.evLinkT{font-size:13.6px;font-weight:700;color:#fff4d8;line-height:1.35}
+.evLinkK{font-size:10.5px;color:var(--gold);letter-spacing:.03em;margin-top:2px}
+.evLinkGo{flex:0 0 auto;font-size:15px;color:var(--gold)}
+@media (max-width:640px){
+  .evSec{padding:9px 10px 10px 13px}
+  .evSec p{font-size:13.2px}
+  .evLink{min-height:46px;padding:8px 10px;gap:8px}
+  .evMeta{gap:6px 8px}
+}
+
+/* ── 관계 지도 ── */
+.graphBar{
+  max-width:1200px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:11px;overflow:hidden;background:#0c1529}
+.seg button{
+  border:0;background:transparent;color:var(--muted);padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;
+}
+.seg button.on{background:linear-gradient(180deg,#2b3f6b,#1b2b4d);color:var(--gold2)}
+.gctrl{margin-left:auto;display:flex;gap:6px}
+.gctrl button{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#0e172c;
+  color:var(--text);font-size:17px;cursor:pointer;line-height:1;
+}
+.gctrl button#zoomFit{width:auto;padding:0 11px;font-size:12px}
+.gctrl button:hover{border-color:var(--line2)}
+.graphWrap{max-width:1200px;margin:0 auto;padding:0 10px}
+#graph{
+  display:block;width:100%;height:min(62vh, 600px);min-height:330px;
+  background:radial-gradient(circle at 50% 45%, #14203a, #091021 74%);
+  border:1px solid var(--line);border-radius:18px;
+  touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#graph:active{cursor:grabbing}
+#graph text{
+  font-family:var(--sans);pointer-events:none;-webkit-user-select:none;user-select:none;
+}
+.g-node{cursor:pointer}
+.g-edge-label{cursor:pointer}
+.gHint{margin-left:auto;font-size:10.5px;color:var(--dim);line-height:1.4}
+.graphInfo{
+  max-width:1200px;margin:10px auto 0;padding:0 14px;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted);min-height:36px;
+}
+.graphInfo .who{color:var(--gold2);font-weight:700;font-size:15px}
+.graphInfo .whoSub{color:var(--muted)}
+.pairDash{color:var(--dim)}
+.pairLines{flex-basis:100%;display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.pairLine{font-size:12.5px;color:#cbd6ea;display:flex;flex-wrap:wrap;align-items:center;gap:5px;line-height:1.45}
+.pairDesc{color:var(--muted)}
+.miniBtn{
+  border:1px solid var(--line2);background:#0e172c;color:var(--text);font-size:11.5px;
+  padding:5px 9px;border-radius:9px;cursor:pointer;min-height:30px;white-space:nowrap;
+}
+.miniBtn:hover{border-color:var(--gold)}
+.miniBtn.gold{background:linear-gradient(92deg,#e9c86e,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.graphList{max-width:1200px;margin:8px auto 34px;padding:0 14px;display:flex;flex-direction:column;gap:6px}
+.relHead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);padding:3px 3px 2px}
+.relHead b{color:var(--gold2)}
+.relHeadHint{color:var(--dim)}
+.relRow{
+  display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:12px;background:#0d162b;cursor:pointer;transition:border-color .14s, background .14s;
+}
+.relRow:hover{border-color:var(--line2);background:#101b33}
+.relRow.storyRow{border-left:3px solid #8a6535}
+.relRow .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rowArrow{margin-left:auto;font-size:17px;opacity:.85}
+.relRow .desc{margin:0;font-size:12.5px;color:#bcc8de;line-height:1.45}
+
+/* ── 꼬리말 ── */
+.foot{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:10px 16px 30px;border-top:1px solid rgba(255,255,255,.05)}
+.foot p{margin:8px 0 0;font-size:11px;color:var(--dim);line-height:1.6;text-align:center}
+
+/* ── 반응형 ── */
+@media (max-width:640px){
+  .inner{padding:7px 10px 0}
+  h1{font-size:15.5px}
+  .sub{font-size:9.5px}
+  .mark{width:31px;height:31px;font-size:17px}
+  .searchWrap{flex:1 1 100%;order:3}
+  .bar{gap:8px}
+  .tabs{margin-top:4px}
+  .tab{font-size:13.5px;padding:8px 4px 7px}
+  .toolbar{padding:8px 10px 2px}
+  .hint{padding:2px 12px 0}
+  .board{padding:8px 10px 20px;gap:10px}
+  .col{flex-basis:min(88vw, 336px)}
+  .legend .lg{font-size:10.5px}
+  .sheet{padding:0 13px calc(16px + env(safe-area-inset-bottom))}
+  .sheetName{font-size:20px}
+  .sheetEm{width:54px;height:54px;font-size:29px}
+  .famLabel{flex-basis:64px;font-size:10.5px}
+  #graph{height:min(58vh, 520px);min-height:320px}
+  .gHint{flex-basis:100%;margin-left:0}
+  .graphList{padding:0 10px}
+  .evCard{padding:11px 12px}
+  .evTitle{font-size:15.5px}
+}
+@media (min-width:1240px){
+  .col{flex:1 1 250px;max-width:360px}
+  .board{overflow-x:visible}
+  .boardWrap{padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
+/* ── MCU 인물관계도 추가 스타일 ── */
+.filterRow{max-width:1500px;margin:0 auto;padding:6px 14px 0;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.filterRow::-webkit-scrollbar{display:none}
+.fLabel{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--gold);padding-right:2px}
+.fChips{display:flex;gap:6px;flex-wrap:nowrap}
+.fchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#0e172c;color:var(--muted);white-space:nowrap;cursor:pointer;min-height:30px}
+.fchip i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.fchip:hover{border-color:var(--line2);color:var(--text)}
+.fchip.on{background:linear-gradient(180deg,#2b3f6b,#1b2b4d);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.fchip.kchip.on{background:linear-gradient(180deg,#233150,#16223c)}
+.fchip.dim{opacity:.48;text-decoration:line-through}
+.graphKinds{padding-top:0}
+.board.single{align-items:flex-start}
+.board.single .col{flex:1 1 100%;max-width:760px;margin:0 auto}
+.tag.k-family{background:#16243f;color:#c3d5f5;border-color:#3f5d8f}
+.tag.k-sworn{background:#3a2d10;color:#f6df9f;border-color:#7a5e22}
+.tag.k-bond{background:#3a2238;color:#f3c0e4;border-color:#7d4a7c}
+.tag.k-mentor{background:#12302e;color:#a8ede2;border-color:#2f7a72}
+.tag.k-rival{background:#3d1a1c;color:#ffb3ad;border-color:#8f3a3a}
+.relLab{font-size:11.5px;font-weight:700;color:#f3e7cd}
+.relCard.k-family,.relCard.k-sworn,.relCard.k-bond,.relCard.k-mentor,.relCard.k-rival{border-left-width:3px;border-left-style:solid}
+.relRow.k-family,.relRow.k-sworn,.relRow.k-bond,.relRow.k-mentor,.relRow.k-rival{border-left-width:3px;border-left-style:solid}
+.relGroupTitle{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#d7e1f4;margin:12px 0 6px;letter-spacing:.02em}
+.relGroupTitle i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.relGroupTitle span{font-size:10.5px;font-weight:600;color:var(--dim);background:#0d1730;border:1px solid var(--line);border-radius:999px;padding:0 7px}
+@media (max-width:640px){
+  .filterRow{padding:6px 10px 0}
+  .board.single .col{max-width:100%}
+}
+
+.graphWrap{max-width:900px}
+#graph{height:min(70vh, 680px)}
+#graphReset{width:auto;padding:0 11px;font-size:12px}
+@media (max-width:640px){ .graphWrap{padding:0 10px} #graph{height:min(60vh, 560px)} }
+
+
+/* ── MCU 인물관계도 추가 스타일 ── */
+.abilityBox{border:1px solid var(--line2);border-radius:13px;background:linear-gradient(160deg,#162644,#0e1830);padding:10px 12px;margin:10px 0 2px}
+.abilityBox .abTitle{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold);margin-bottom:4px}
+.abilityBox p{margin:0;font-size:13.4px;line-height:1.65;color:#f0e8d6;word-break:keep-all;overflow-wrap:anywhere}
+.tab{font-size:13.5px;padding:9px 4px 8px}
+@media (max-width:640px){ .tab{font-size:12px;padding:8px 1px 7px} h1{font-size:15px} }
+.tag.k-ally{background:#3a2d10;color:#f6df9f;border-color:#7a5e22}
+.tag.k-romance{background:#3a2238;color:#f3c0e4;border-color:#7d4a7c}
+.relCard.k-ally,.relCard.k-romance,.relCard.k-family,.relCard.k-mentor,.relCard.k-rival{border-left-width:3px;border-left-style:solid}
+.relRow.k-ally,.relRow.k-romance,.relRow.k-family,.relRow.k-mentor,.relRow.k-rival{border-left-width:3px;border-left-style:solid}
+/* ── 세력·팀 탭 ── */
+.guide{max-width:960px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:14px}
+.gHero{border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(155deg,#1a2946,#0f1930 70%);box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.gKicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#241a05;background:linear-gradient(92deg,#e9c86e,#c79a3a);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.gLead{font-size:14px;line-height:1.75;color:#e7e1d3;margin:0 0 12px;word-break:keep-all}
+.gLead b{color:var(--gold2)}
+.gFacts{display:flex;flex-wrap:wrap;gap:6px}
+.gFact{font-size:11.5px;color:#cbd5e8;background:#0d1730;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.gFact b{color:#fff4d8}
+.gSec{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#131f38,#0c152a);padding:14px 14px 12px}
+.gH{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--serif);font-size:17px;color:var(--gold2);letter-spacing:.01em;line-height:1.3}
+.gNo{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:13px;font-weight:700;color:#241a05;background:radial-gradient(circle at 32% 26%,#fff0c0,#e9c86e 45%,#a37420 85%)}
+.gSub{font-size:12.4px;color:var(--muted);margin:-4px 0 10px;line-height:1.65;word-break:keep-all}
+.gSteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gStep{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;background:#0f1a31;padding:10px 11px}
+.gStepN{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#24365c;border:1px solid var(--line2);color:var(--gold2);font-weight:700;font-size:13px}
+.gStep > div > b{display:block;font-size:13.5px;color:#fff4d8;margin-bottom:2px}
+.gStep p b{display:inline;font-size:inherit;color:var(--gold2);margin:0}
+.gStep p{margin:0;font-size:12.6px;line-height:1.65;color:#cbd5e8;word-break:keep-all}
+.gGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gTile{border:1px solid var(--line);border-radius:12px;background:#0f1a31;padding:9px 10px}
+.gTile .t{font-size:13px;font-weight:700;color:#fff4d8;display:flex;align-items:center;gap:6px}
+.gTile .d{font-size:11.8px;line-height:1.55;color:#b9c6dd;margin-top:3px;word-break:keep-all}
+.gList{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.gList li{font-size:12.8px;line-height:1.65;color:#d7e1f4;word-break:keep-all}
+.gList b{color:var(--gold2)}
+.gTable{width:100%;border-collapse:collapse;font-size:12.4px}
+.gTable th,.gTable td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.55}
+.gTable th{background:#14233f;color:var(--gold2);font-size:11.5px;white-space:nowrap}
+.gTable td{color:#d7e1f4}
+.gTable td b{color:#fff4d8}
+.gTableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.gWarn{border:1px dashed #6b5a35;border-radius:12px;background:#1a160d;padding:9px 11px;font-size:12.2px;line-height:1.6;color:#dbd1b8;margin-top:8px}
+.gLinks{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.gGloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.gTerm{border:1px solid var(--line);border-radius:12px;background:#0f1a31;padding:8px 10px;margin:0}
+.gTerm dt{font-size:12.8px;font-weight:700;color:#fff4d8}
+.gTerm dd{margin:3px 0 0;font-size:11.8px;line-height:1.6;color:#b9c6dd;word-break:keep-all}
+.gChipLink{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+@media (max-width:640px){ .guide{padding:10px 10px 34px} .gSec{padding:12px 11px 10px} .gH{font-size:15.5px} .gTable{font-size:11.6px} .gTable th,.gTable td{padding:6px 6px} .gLead{font-size:13.4px} }
+@media (min-width:1240px){
+  .board{overflow-x:auto}
+  .col{flex:1 0 232px;max-width:360px;min-width:232px}
+}
+
+
+/* ── 조선 왕조 계보 테마 ── */
+:root{ --bg:#0d0a15; }
+body{
+  background:
+    radial-gradient(1000px 520px at 78% -8%, rgba(190,140,60,.26), transparent 60%),
+    radial-gradient(820px 520px at -10% 18%, rgba(150,45,55,.22), transparent 62%),
+    radial-gradient(900px 600px at 50% 108%, rgba(120,80,30,.16), transparent 65%),
+    var(--bg);
+}
+header.top{ background:linear-gradient(180deg, rgba(13,10,21,.985), rgba(13,10,21,.94)); }
+.tag.k-throne{background:#3a2d10;color:#f6df9f;border-color:#7a5e22}
+.relCard.k-throne,.relRow.k-throne{border-left-width:3px;border-left-style:solid}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <div class="bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">👑</span>
+        <div class="brandTxt">
+          <h1>조선 왕조 계보</h1>
+          <p class="sub" id="statLine">태조부터 순종까지 27대 왕 · 왕비 · 신하 · 학자 · 사건 연표</p>
+        </div>
+      </div>
+      <div class="searchWrap">
+        <span class="searchIcon" aria-hidden="true">🔍</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="인물 검색 — 세종, 이순신, 정약용, 명성황후…" aria-label="인물 이름 검색">
+        <button id="qclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        <div id="results" class="results" hidden role="listbox" aria-label="검색 결과"></div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab on" data-tab="board" role="tab" aria-selected="true" type="button">👑 인물</button>
+      <button class="tab" data-tab="graph" role="tab" aria-selected="false" type="button">🕸 관계 지도</button>
+      <button class="tab" data-tab="events" role="tab" aria-selected="false" type="button">📜 사건 연표</button>
+      <button class="tab" data-tab="guide" role="tab" aria-selected="false" type="button">📖 왕 계보</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section id="tab-board" class="tabpane" role="tabpanel" aria-label="분류별 인물">
+    <div class="toolbar">
+      <div class="legend" id="facLegend" aria-label="분류 색 안내"></div>
+      <div class="toolBtns">
+        <button id="expandAll" class="tbtn" type="button">열 모두 펼치기</button>
+        <button id="collapseAll" class="tbtn" type="button">열 모두 접기</button>
+      </div>
+    </div>
+    <div class="filterRow">
+      <span class="fLabel">분류</span>
+      <div id="facFilter" class="fChips" role="group" aria-label="분류 필터"></div>
+    </div>
+    <div class="filterRow">
+      <span class="fLabel">관계 유형</span>
+      <div id="kindFilter" class="fChips" role="group" aria-label="관계 유형 필터"></div>
+    </div>
+    <p class="hint">카드를 누르면 상세 · 카드의 <b>관계 ▾</b>는 연결 인물 펼치기 · <b>분류</b>로 열을 고르고 <b>관계 유형</b>으로 보드와 관계 지도에 그릴 선을 고릅니다 · 27대 왕 계승표는 <b>📖 왕 계보</b> 탭에</p>
+    <div class="boardWrap">
+      <div id="board" class="board" aria-label="분류별 인물"></div>
+    </div>
+  </section>
+
+  <section id="tab-graph" class="tabpane" role="tabpanel" aria-label="관계 지도" hidden>
+    <div class="graphBar">
+      <div class="seg" role="group" aria-label="지도 방식">
+        <button id="modeEgo" class="on" type="button">인물 중심</button>
+        <button id="modeAll" type="button">전체 지도</button>
+      </div>
+      <div class="gctrl">
+        <button id="zoomOut" type="button" aria-label="축소">－</button>
+        <button id="zoomIn" type="button" aria-label="확대">＋</button>
+        <button id="zoomFit" type="button">맞춤</button>
+        <button id="graphReset" type="button">초기화</button>
+      </div>
+    </div>
+    <div class="filterRow graphKinds">
+      <span class="fLabel">관계 유형</span>
+      <div id="kindFilterGraph" class="fChips" role="group" aria-label="관계 유형 필터"></div>
+    </div>
+    <div class="graphWrap">
+      <svg id="graph" role="img" aria-label="조선 인물 관계 그래프" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div id="graphInfo" class="graphInfo"></div>
+    <div id="graphList" class="graphList"></div>
+  </section>
+
+  <section id="tab-events" class="tabpane" role="tabpanel" aria-label="사건 연표" hidden>
+    <div class="eventsHead">
+      <h2 class="paneTitle">사건 연표</h2>
+      <div id="eventsFilter" class="eventsFilter" role="group" aria-label="시대 필터"></div>
+    </div>
+    <div id="events" class="events"></div>
+  </section>
+
+  <section id="tab-guide" class="tabpane" role="tabpanel" aria-label="조선 왕 계보 안내" hidden>
+  <div class="guide">
+    <div class="gHero">
+      <div class="gKicker">📖 왕 계보</div>
+      <h2 class="paneTitle">조선 왕조 계보 한눈에 보기</h2>
+      <p class="gLead">조선은 <b>1392년 태조 이성계</b>가 건국해 <b>1910년 순종</b>이 황위에서 물러날 때까지 <b>518년</b> 동안 <b>27대</b>의 왕이 이어졌습니다. 이 페이지는 왕 27명을 포함해 왕비·왕족·재상·학자·무신·개화파까지 <b>125명</b>, 관계 <b>244개</b>, 사건 <b>36개</b>를 한 파일에 담았어요. 아래 표에서 <b>왕 이름을 누르면</b> 상세 카드가 열립니다.</p>
+      <div class="gFacts">
+        <span class="gFact">👑 왕 <b>27대</b></span>
+        <span class="gFact">⏳ 기간 <b>1392 ~ 1910 (518년)</b></span>
+        <span class="gFact">🧑‍🤝‍🧑 인물 <b>125명</b></span>
+        <span class="gFact">🔗 관계 <b>244개</b></span>
+        <span class="gFact">📜 사건 <b>36개</b></span>
+        <span class="gFact">✅ 자료 확인 <b>2026-12-28</b></span>
+      </div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">1</span>27대 왕 계승표</h3>
+      <p class="gSub">‘계승’ 칸은 직전 왕과의 관계를 나타냅니다. 왕위는 대개 <b>아들</b>에게 이어졌지만, <b>숙부·동생·조카·반정</b>으로 왕이 바뀐 경우가 많습니다.</p>
+      <div class="gTableWrap"><table class="gTable">
+        <tr><th>대수</th><th>왕</th><th>재위</th><th>계승</th><th>한 줄 요약</th></tr>
+        <tr><td><b>1대</b></td><td><button type="button" class="gChipLink" data-pid="taejo">태조</button></td><td>1392–1398</td><td>건국(개국)</td><td>고려를 무너뜨리고 조선을 세움</td></tr>
+        <tr><td><b>2대</b></td><td><button type="button" class="gChipLink" data-pid="jeongjong">정종</button></td><td>1398–1400</td><td>아들(둘째)</td><td>제1차 왕자의 난 뒤 즉위, 2년 만에 양위</td></tr>
+        <tr><td><b>3대</b></td><td><button type="button" class="gChipLink" data-pid="taejong">태종</button></td><td>1400–1418</td><td>동생</td><td>두 차례 왕자의 난으로 권력 장악, 왕권 강화</td></tr>
+        <tr><td><b>4대</b></td><td><button type="button" class="gChipLink" data-pid="sejong">세종</button></td><td>1418–1450</td><td>아들(셋째)</td><td>훈민정음 창제, 과학·국방·문화의 전성기</td></tr>
+        <tr><td><b>5대</b></td><td><button type="button" class="gChipLink" data-pid="munjong">문종</button></td><td>1450–1452</td><td>아들</td><td>학문·과학에 밝았으나 2년 만에 사망</td></tr>
+        <tr><td><b>6대</b></td><td><button type="button" class="gChipLink" data-pid="danjong">단종</button></td><td>1452–1455</td><td>아들</td><td>12세 즉위, 계유정난으로 폐위</td></tr>
+        <tr><td><b>7대</b></td><td><button type="button" class="gChipLink" data-pid="sejo">세조</button></td><td>1455–1468</td><td>숙부(찬탈)</td><td>계유정난으로 즉위, 《경국대전》 착수</td></tr>
+        <tr><td><b>8대</b></td><td><button type="button" class="gChipLink" data-pid="yejong">예종</button></td><td>1468–1469</td><td>아들(차남)</td><td>1년 남짓 재위</td></tr>
+        <tr><td><b>9대</b></td><td><button type="button" class="gChipLink" data-pid="seongjong">성종</button></td><td>1469–1494</td><td>조카(덕종의 아들)</td><td>《경국대전》 반포, 사림 등용</td></tr>
+        <tr><td><b>10대</b></td><td><button type="button" class="gChipLink" data-pid="yeonsangun">연산군</button></td><td>1494–1506</td><td>아들</td><td>무오·갑자사화, 중종반정으로 폐위</td></tr>
+        <tr><td><b>11대</b></td><td><button type="button" class="gChipLink" data-pid="jungjong">중종</button></td><td>1506–1544</td><td>반정(성종의 아들)</td><td>중종반정, 조광조 개혁 추진·좌절</td></tr>
+        <tr><td><b>12대</b></td><td><button type="button" class="gChipLink" data-pid="injong">인종</button></td><td>1544–1545</td><td>아들</td><td>1년 재위</td></tr>
+        <tr><td><b>13대</b></td><td><button type="button" class="gChipLink" data-pid="myeongjong">명종</button></td><td>1545–1567</td><td>아들(이복동생)</td><td>문정왕후 수렴청정, 을사사화</td></tr>
+        <tr><td><b>14대</b></td><td><button type="button" class="gChipLink" data-pid="seonjo">선조</button></td><td>1567–1608</td><td>조카(중종의 손자)</td><td>임진왜란, 붕당 정치</td></tr>
+        <tr><td><b>15대</b></td><td><button type="button" class="gChipLink" data-pid="gwanghaegun">광해군</button></td><td>1608–1623</td><td>아들</td><td>전후 복구·대동법 기초, 인조반정으로 폐위</td></tr>
+        <tr><td><b>16대</b></td><td><button type="button" class="gChipLink" data-pid="injo">인조</button></td><td>1623–1649</td><td>반정(광해군의 조카)</td><td>정묘·병자호란, 삼전도 항복</td></tr>
+        <tr><td><b>17대</b></td><td><button type="button" class="gChipLink" data-pid="hyojong">효종</button></td><td>1649–1659</td><td>아들</td><td>북벌론, 나선 정벌</td></tr>
+        <tr><td><b>18대</b></td><td><button type="button" class="gChipLink" data-pid="hyeonjong">현종</button></td><td>1659–1674</td><td>아들</td><td>예송논쟁</td></tr>
+        <tr><td><b>19대</b></td><td><button type="button" class="gChipLink" data-pid="sukjong">숙종</button></td><td>1674–1720</td><td>아들</td><td>환국 정치, 장희빈·인현왕후</td></tr>
+        <tr><td><b>20대</b></td><td><button type="button" class="gChipLink" data-pid="gyeongjong">경종</button></td><td>1720–1724</td><td>아들</td><td>4년 재위, 신임옥사</td></tr>
+        <tr><td><b>21대</b></td><td><button type="button" class="gChipLink" data-pid="yeongjo">영조</button></td><td>1724–1776</td><td>이복동생</td><td>탕평책, 임오화변</td></tr>
+        <tr><td><b>22대</b></td><td><button type="button" class="gChipLink" data-pid="jeongjo">정조</button></td><td>1776–1800</td><td>손자</td><td>규장각, 수원 화성, 개혁 정치</td></tr>
+        <tr><td><b>23대</b></td><td><button type="button" class="gChipLink" data-pid="sunjo">순조</button></td><td>1800–1834</td><td>아들</td><td>세도정치 시작, 신유박해·홍경래의 난</td></tr>
+        <tr><td><b>24대</b></td><td><button type="button" class="gChipLink" data-pid="heonjong">헌종</button></td><td>1834–1849</td><td>손자</td><td>8세 즉위, 세도정치</td></tr>
+        <tr><td><b>25대</b></td><td><button type="button" class="gChipLink" data-pid="cheoljong">철종</button></td><td>1849–1863</td><td>왕족(강화도)</td><td>임술농민봉기, 동학 성장</td></tr>
+        <tr><td><b>26대</b></td><td><button type="button" class="gChipLink" data-pid="gojong">고종</button></td><td>1863–1907</td><td>왕족</td><td>개항, 대한제국 선포, 1907년 퇴위</td></tr>
+        <tr><td><b>27대</b></td><td><button type="button" class="gChipLink" data-pid="sunjong">순종</button></td><td>1907–1910</td><td>아들</td><td>대한제국 마지막 황제, 한일병합</td></tr>
+      </table></div>
+      <div class="gWarn">⚠️ <b>재위 기간</b>은 《조선왕조실록》의 즉위·승하 연도를 기준으로 한 해 단위로 적었습니다.<br>⏳ 조선 왕의 재위는 대부분 <b>아들</b>에게 이어졌고, 왕자의 난(1398·1400)·계유정난(1453)·중종반정(1506)·인조반정(1623)처럼 <b>정변이 왕위를 바꾼</b> 경우도 컸습니다.</div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">2</span>추존왕 — 왕위에 오르지 못하고 사후에 왕이 된 사람들</h3>
+      <div class="gTableWrap"><table class="gTable">
+        <tr><th>묘호</th><th>이름</th><th>관계</th><th>추존</th></tr>
+        <tr><td><b>목조</b></td><td>이안사</td><td>태조의 고조부</td><td>태조 때 추존</td></tr>
+        <tr><td><b>익조</b></td><td>이행리</td><td>태조의 증조부</td><td>태조 때 추존</td></tr>
+        <tr><td><b>도조</b></td><td>이춘</td><td>태조의 조부</td><td>태조 때 추존</td></tr>
+        <tr><td><b>환조</b></td><td>이자춘</td><td>태조의 아버지</td><td>태조 때 추존</td></tr>
+        <tr><td><b>덕종</b></td><td><button type="button" class="gChipLink" data-pid="deokjong">의경세자 이장</button></td><td>세조의 장남, 성종의 아버지</td><td>성종 때 추존</td></tr>
+        <tr><td><b>진종</b></td><td>효장세자 이행</td><td>영조의 장남, 정조의 양아버지</td><td>정조 때 추존</td></tr>
+        <tr><td><b>장조</b></td><td><button type="button" class="gChipLink" data-pid="sado">사도세자 이선</button></td><td>영조의 아들, 정조의 아버지</td><td>1899년(고종) 추존</td></tr>
+        <tr><td><b>문조</b></td><td><button type="button" class="gChipLink" data-pid="munjo">효명세자 이영</button></td><td>순조의 아들, 헌종의 아버지</td><td>헌종 때 추존</td></tr>
+      </table></div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">3</span>왕위 계승의 큰 갈래</h3>
+      <ul class="gList">
+        <li><b>태조 → 정종 → 태종 → 세종 → 문종 → 단종</b>: 태조의 아들들(이방과·이방원)과 그 후손으로 이어지는 초기 왕통. 세종 대에 문종과 수양대군(세조)이 태어났습니다.</li>
+        <li><b>세조 → 예종 → 성종 → 연산군 → 중종</b>: 덕종(의경세자)의 아들 성종이 예종을 이었고, 성종의 두 아들 연산군·중종이 이어졌습니다.</li>
+        <li><b>중종 → 인종 → 명종 → 선조</b>: 인종·명종은 중종의 아들이고, 선조는 중종의 손자(덕흥대원군의 아들)입니다.</li>
+        <li><b>선조 → 광해군 → 인조 → 효종 → 현종 → 숙종</b>: 광해군은 선조의 아들이지만 인조반정으로 폐위됐고, 인조 이후 효종·현종·숙종으로 이어집니다.</li>
+        <li><b>숙종 → 경종 → 영조 → 정조 → 순조 → 헌종</b>: 영조는 경종의 이복동생, 정조는 영조의 손자(사도세자의 아들), 헌종은 순조의 손자입니다.</li>
+        <li><b>헌종 → 철종 → 고종 → 순종</b>: 철종은 사도세자의 후손으로 강화도에서 즉위했고, 고종·순종 부자로 대한제국이 끝납니다.</li>
+      </ul>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">4</span>자주 나오는 용어</h3>
+      <div class="gGloss">
+        <div class="gTerm"><dt>왕자의 난</dt><dd>1398년(제1차)과 1400년(제2차) 이방원이 일으킨 왕위 다툼. 정도전·신덕왕후 세력이 제거되고 태종이 집권했습니다.</dd></div>
+        <div class="gTerm"><dt>계유정난 (1453)</dt><dd>수양대군이 김종서 등을 제거하고 실권을 장악한 사건. 1455년 단종에게서 왕위를 받아 세조가 됐습니다.</dd></div>
+        <div class="gTerm"><dt>사화</dt><dd>훈구 세력이 사림을 탄압한 4차례의 사건 — 무오(1498)·갑자(1504)·기묘(1519)·을사(1545).</dd></div>
+        <div class="gTerm"><dt>예송논쟁</dt><dd>효종·효종비의 상복 기간을 둘러싼 서인·남인의 예법 논쟁(1659·1674).</dd></div>
+        <div class="gTerm"><dt>환국</dt><dd>숙종 때 정권이 통째로 뒤바뀐 사건 — 경신(1680)·기사(1689)·갑술(1694) 환국.</dd></div>
+        <div class="gTerm"><dt>탕평책</dt><dd>영조·정조가 붕당을 완화하고 인재를 고루 등용하려 한 정책.</dd></div>
+        <div class="gTerm"><dt>세도정치</dt><dd>순조 때 김조순(안동 김씨) 이후 외척 가문이 권력을 독점한 정치.</dd></div>
+        <div class="gTerm"><dt>훈민정음</dt><dd>세종이 1443년 창제하고 1446년 반포한 한글. 《훈민정음 해례》가 함께 전해집니다.</dd></div>
+        <div class="gTerm"><dt>대동법</dt><dd>공물을 쌀(베)로 내게 바꾼 제도. 광해군 때 경기에 처음 시행돼 숙종 때 전국으로 확대됐습니다.</dd></div>
+        <div class="gTerm"><dt>실학</dt><dd>조선 후기 현실 문제를 연구한 학문. 정약용·박지원·박제가·이덕무·유득공·홍대용 등이 대표적입니다.</dd></div>
+      </div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">5</span>이 관계도에 담은 것 · 뺀 것</h3>
+      <ul class="gList">
+        <li><b>담은 것:</b> 태조부터 순종까지 <b>27대 왕</b> 전원과 주요 왕비·세자·대원군·황실 가족, 주요 재상·학자·의병장·개화파 인물.</li>
+        <li><b>뺀 것:</b> 영화·드라마·웹툰의 창작 인물, 후궁·공주 대부분과 지방 관리, 조선 밖 인물(명·청·일본).</li>
+        <li><b>추정 표시:</b> 출생·사망 연대가 정확하지 않은 인물은 ‘생몰 ?–?’, ‘?–1565’처럼 불확실 표시를 했습니다. 설화·야사는 ‘~라고 전한다’로 적었습니다.</li>
+        <li><b>기준:</b> ‘분류’는 대표 분류 기준이라 왕비이면서 정치에 관여한 인물(문정왕후 등)도 왕비·왕족 열에 넣었습니다. 한 인물이 여러 관계를 가질 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">6</span>출처 · 확인 방법</h3>
+      <p class="gSub">2026-12-28에 확인한 자료를 바탕으로 했고, 각 인물·사건 카드의 <b>📖 출처</b> 링크로 한국어 위키백과 문서를 열 수 있습니다.</p>
+      <ul class="gList">
+        <li><b>한국어 위키백과</b> — 조선의 왕·왕비·신하·학자·사건 문서.</li>
+        <li><b>《조선왕조실록》</b>에 실린 재위·사건 연도.</li>
+        <li><b>연표 기준</b> — 연도는 서력 기준으로 적었습니다. ‘훈민정음 창제 1443 · 반포 1446’처럼 알려진 연도를 함께 적었습니다.</li>
+      </ul>
+      <div class="gWarn">이 페이지는 외부 라이브러리·외부 이미지 없이 한 파일로 동작하며, 오프라인에서도 열립니다. 자료 확인일 2026-12-28.</div>
+    </div>
+  </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>조선 왕조 계보 · 인물 125명 · 관계 244개 · 사건 36개 (1392~1910) · 자료 확인 2026-12-28<br>출처: 한국어 위키백과, 《조선왕조실록》 관련 문서 · 외부 라이브러리·외부 이미지 없이 한 파일로 동작 — 오프라인에서도 열립니다.</p>
+</footer>
+
+<div id="overlay" class="overlay" hidden></div>
+<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="상세 정보" hidden></aside>
+
+<script>
+'use strict';
+const P = [{"id":"taejo","ko":"태조","en":"Taejo of Joseon","alias":"조선 태조","alt":["이성계","태조대왕","이단"],"fac":"kings","role":"조선 제1대 왕 · 건국 군주","appears":"재위 1392–1398 (1392년 7월 즉위)","sym":"🏹","blurb":"고려 말 무신으로 왜구를 물리치고 위화도에서 회군해 조선을 세운 건국 군주.","ability":"위화도 회군(1388)으로 권력을 잡고 1392년 조선을 건국. 한양 천도(1394)와 《경국대전》 편찬 착수, 불교 억제와 성리학 장려.","note":"말년에 아들 이방원(태종)과 왕위 다툼을 벌였고, 두 차례 왕자의 난 뒤 상왕으로 물러났다.","wiki":"https://ko.wikipedia.org/wiki/%ED%83%9C%EC%A1%B0_%28%EC%A1%B0%EC%84%A0%29"},{"id":"jeongjong","ko":"정종","en":"Jeongjong of Joseon","alias":"조선 정종","alt":["이방과","영안대군"],"fac":"kings","role":"조선 제2대 왕 · 태조의 둘째 아들","appears":"재위 1398–1400","sym":"🛡","blurb":"제1차 왕자의 난 뒤 즉위한 태조의 둘째 아들. 2년 만에 동생 이방원에게 왕위를 넘겼다.","ability":"1398년 이방원에게 추대돼 즉위했고, 제2차 왕자의 난(1400) 뒤 태종에게 양위했다. 개경 환도를 시도했다.","note":"왕위에 오른 것은 둘째 아들이었지만 실권은 동생 이방원에게 있었다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%95%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"taejong","ko":"태종","en":"Taejong of Joseon","alias":"조선 태종","alt":["이방원","정안대군","방원"],"fac":"kings","role":"조선 제3대 왕 · 강력한 왕권 정립","appears":"재위 1400–1418","sym":"⚔️","blurb":"두 차례 왕자의 난을 이끌고 즉위해 왕권을 강고히 다진 조선 초기의 강한 군주.","ability":"왕자의 난(1398·1400)으로 권력을 장악, 사병 혁파와 호패법 시행, 6조 직계제로 왕권 강화. 《조선왕조실록》 편찬을 시작했다.","note":"왕위를 아들에게 물려준 뒤에도 상왕으로 군사 지휘권을 쥐고 있었다.","wiki":"https://ko.wikipedia.org/wiki/%ED%83%9C%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"sejong","ko":"세종","en":"Sejong the Great","alias":"세종대왕","alt":["이도","세종대왕","대왕 세종"],"fac":"kings","role":"조선 제4대 왕 · 훈민정음 창제","appears":"재위 1418–1450","sym":"📜","blurb":"훈민정음을 창제하고 집현전을 통해 학문·과학·국방을 꽃피운 조선 최고의 성군.","ability":"훈민정음 창제(1443)·반포(1446), 집현전 확대, 장영실을 통한 측우기·자격루 등 과학 기기 제작, 4군 6진 개척, 《농사직설》 편찬.","note":"태종의 셋째 아들로, 형 양녕대군을 대신해 세자가 되어 즉위했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%84%B8%EC%A2%85"},{"id":"munjong","ko":"문종","en":"Munjong of Joseon","alias":"조선 문종","alt":["이향","향"],"fac":"kings","role":"조선 제5대 왕 · 세종의 장남","appears":"재위 1450–1452","sym":"🔭","blurb":"세종의 장남으로 학문과 과학에 능했으나 2년 남짓 재위하고 세상을 떴다.","ability":"세종 때부터 정사를 보좌했고, 화차·철선 등 국방 기술 연구를 장려했다. 재위 중 《고려사》 편찬이 완성됐다.","note":"어린 아들 단종이 즉위하면서 계유정난의 씨앗이 마련됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%AC%B8%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"danjong","ko":"단종","en":"Danjong of Joseon","alias":"조선 단종","alt":["이홍위","노산군","홍위"],"fac":"kings","role":"조선 제6대 왕 · 12세 즉위, 폐위","appears":"재위 1452–1455","sym":"🕯","blurb":"12세에 즉위했지만 숙부 수양대군에게 왕위를 빼앗기고 노산군으로 강등됐다.","ability":"문종의 외아들. 계유정난(1453)으로 실권을 잃고 1455년 세조에게 양위했다.","note":"폐위 뒤 영월로 유배됐고, 1698년(숙종)에 복위되어 묘호를 ‘단종’으로 받았다.","wiki":"https://ko.wikipedia.org/wiki/%EB%8B%A8%EC%A2%85"},{"id":"sejo","ko":"세조","en":"Sejo of Joseon","alias":"조선 세조","alt":["이유","수양대군","수양"],"fac":"kings","role":"조선 제7대 왕 · 계유정난","appears":"재위 1455–1468","sym":"🗡","blurb":"계유정난으로 조카 단종을 몰아내고 즉위한 왕. 왕권 강화와 《경국대전》 편찬에 힘썼다.","ability":"계유정난(1453), 6조 직계제 부활, 집현전 폐지, 《경국대전》 편찬 착수, 진관 체제 정비, 남방·북방 정벌.","note":"‘뛰어난 군주인가 찬탈자인가’라는 평가가 갈리는 왕이다.","wiki":"https://ko.wikipedia.org/wiki/%EC%84%B8%EC%A1%B0_%28%EC%A1%B0%EC%84%A0%29"},{"id":"yejong","ko":"예종","en":"Yejong of Joseon","alias":"조선 예종","alt":["이황","예종"],"fac":"kings","role":"조선 제8대 왕 · 세조의 차남","appears":"재위 1468–1469","sym":"❄️","blurb":"세조의 둘째 아들로 1년 남짓 재위하다 세상을 떠났다.","ability":"《경국대전》 편찬을 이어갔고, 남이의 옥사를 통해 훈구 공신 세력을 견제하려 했다.","note":"형 덕종(의경세자)이 일찍 죽어 즉위했고, 의붓어머니 정희왕후의 수렴청정을 받았다. 뒤를 조카 성종이 이었다.","wiki":"https://ko.wikipedia.org/wiki/%EC%98%88%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"seongjong","ko":"성종","en":"Seongjong of Joseon","alias":"조선 성종","alt":["이혈","성종"],"fac":"kings","role":"조선 제9대 왕 · 《경국대전》 완성","appears":"재위 1469–1494","sym":"📖","blurb":"덕종(의경세자)의 아들로 즉위해 《경국대전》을 완성하고 유교 통치 체제를 다졌다.","ability":"《경국대전》 반포(1485), 홍문관 설치, 김종직 등 사림을 등용해 사림 정치의 기반을 마련했다.","note":"연산군의 아버지. 할머니 인수대비와 정희왕후의 수렴청정을 받다가 친정을 시작했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%84%B1%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"yeonsangun","ko":"연산군","en":"Yeonsangun of Joseon","alias":"연산군","alt":["이융","연산"],"fac":"kings","role":"조선 제10대 왕 · 폭정과 폐위","appears":"재위 1494–1506","sym":"🎭","blurb":"생모 폐비 윤씨의 죽음에 복수하듯 사화를 일으키고 폭정을 펼치다 폐위됐다.","ability":"무오사화(1498)·갑자사화(1504)를 일으키고, 집현전·성균관을 폐지하며 연산군의 폭정을 이어 갔다.","note":"중종반정(1506)으로 폐위되어 강화도로 유배됐고, 이듬해 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%97%B0%EC%82%B0%EA%B5%B0"},{"id":"jungjong","ko":"중종","en":"Jungjong of Joseon","alias":"조선 중종","alt":["이역","중종"],"fac":"kings","role":"조선 제11대 왕 · 중종반정","appears":"재위 1506–1544","sym":"🔄","blurb":"박원종 등이 일으킨 중종반정으로 즉위해 조광조의 개혁을 지지했지만 기묘사화로 좌절했다.","ability":"현량과 실시, 조광조 등 사림 등용, 소격서 폐지 시도, 6조 직계제를 폐지하고 의정부 중심으로 정국을 운영했다.","note":"성종의 둘째 아들(진성대군). 첫 왕비 단경왕후는 폐출됐고, 장경왕후·문정왕후가 왕비가 됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A4%91%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"injong","ko":"인종","en":"Injong of Joseon","alias":"조선 인종","alt":["이호","인종"],"fac":"kings","role":"조선 제12대 왕 · 1년 재위","appears":"재위 1544–1545","sym":"🕊","blurb":"중종의 아들로 즉위했으나 이듬해 세상을 떠났다.","ability":"사림을 다시 등용하고 개혁을 시도했으나 성과를 내기 전에 승하했다.","note":"장경왕후의 아들로 명종의 이복형이다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"myeongjong","ko":"명종","en":"Myeongjong of Joseon","alias":"조선 명종","alt":["이환","명종"],"fac":"kings","role":"조선 제13대 왕 · 문정왕후 수렴청정","appears":"재위 1545–1567","sym":"🌀","blurb":"12세에 즉위해 어머니 문정왕후가 8년간 수렴청정했고, 을사사화의 피바람이 불었다.","ability":"을사사화(1545), 문정왕후·윤원형의 외척 세력 장악. 말년에 사림을 등용하고 현량과를 실시했다.","note":"인종의 이복동생. 후사 없이 세상을 떠나 선조가 뒤를 이었다.","wiki":"https://ko.wikipedia.org/wiki/%EB%AA%85%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"seonjo","ko":"선조","en":"Seonjo of Joseon","alias":"조선 선조","alt":["이균","선조"],"fac":"kings","role":"조선 제14대 왕 · 임진왜란","appears":"재위 1567–1608","sym":"🚩","blurb":"임진왜란(1592)을 맞은 왕. 개혁을 시도했으나 전란과 붕당 정치로 고초를 겪었다.","ability":"성혼·이이·이황 등 사림을 등용하고 조광조·이언적을 추증, 임진왜란 때 의병과 수군을 지휘했다.","note":"의인왕후·인목왕후의 남편이자 광해군과 영창대군의 아버지.","wiki":"https://ko.wikipedia.org/wiki/%EC%84%A0%EC%A1%B0"},{"id":"gwanghaegun","ko":"광해군","en":"Gwanghaegun of Joseon","alias":"광해군","alt":["이혼","광해"],"fac":"kings","role":"조선 제15대 왕 · 전후 복구와 대동법","appears":"재위 1608–1623","sym":"🧱","blurb":"임진왜란과 정묘호란 사이 전후 복구에 힘쓰며 대동법을 실시했지만 인조반정으로 폐위됐다.","ability":"전란 뒤 궁궐·서적 복구, 대동법의 기초(경기 시행 1608), 양전 사업, 명·청 사이 중립 외교.","note":"인조반정(1623)으로 폐위되어 강화·제주로 유배돼 생을 마쳤다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B4%91%ED%95%B4%EA%B5%B0"},{"id":"injo","ko":"인조","en":"Injo of Joseon","alias":"조선 인조","alt":["이종","인조"],"fac":"kings","role":"조선 제16대 왕 · 병자호란","appears":"재위 1623–1649","sym":"🔥","blurb":"인조반정으로 즉위했지만 정묘호란·병자호란을 겪고 삼전도에서 청에 항복했다.","ability":"반정 공신 세력을 견제하고, 병자호란(1636–1637) 뒤 청에 대한 적개심과 북벌론의 바탕을 만들었다.","note":"소현세자·봉림대군(효종)의 아버지. 반정 뒤 광해군 때의 정책을 되돌렸다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%A1%B0"},{"id":"hyojong","ko":"효종","en":"Hyojong of Joseon","alias":"조선 효종","alt":["이호","봉림대군","효종"],"fac":"kings","role":"조선 제17대 왕 · 북벌론","appears":"재위 1649–1659","sym":"🌾","blurb":"봉림대군 시절 청에 볼모로 갔다 돌아와 즉위, 송시열 등과 북벌을 꿈꿨다.","ability":"북벌 준비(어영청 확대, 성곽 수리), 청의 요청으로 나선 정벌(1654·1658)에 조총 부대를 파견했다.","note":"형 소현세자가 의문의 죽음을 맞은 뒤 왕위에 올랐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%9A%A8%EC%A2%85"},{"id":"hyeonjong","ko":"현종","en":"Hyeonjong of Joseon","alias":"조선 현종","alt":["이연","현종"],"fac":"kings","role":"조선 제18대 왕 · 예송논쟁","appears":"재위 1659–1674","sym":"⚖️","blurb":"효종의 아들. 즉위 직후 예송논쟁으로 서인과 남인이 정면 충돌했다.","ability":"기해예송(1659)과 갑인예송(1674)의 당사자. 《현종개수실록》이 편찬됐다.","note":"예송논쟁은 이후 환국 정치로 이어졌다.","wiki":"https://ko.wikipedia.org/wiki/%ED%98%84%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"sukjong","ko":"숙종","en":"Sukjong of Joseon","alias":"조선 숙종","alt":["이순","숙종"],"fac":"kings","role":"조선 제19대 왕 · 환국 정치","appears":"재위 1674–1720","sym":"🎲","blurb":"46년 재위 동안 환국으로 정국을 뒤흔들었고, 장희빈·인현왕후 등이 등장한다.","ability":"경신환국(1680)·기사환국(1689)·갑술환국(1694), 대동법 전국 확대(1708), 백두산정계비 건립(1712).","note":"장희빈 소생 경종과 숙빈 최씨 소생 영조가 이복 형제다.","wiki":"https://ko.wikipedia.org/wiki/%EC%88%99%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"gyeongjong","ko":"경종","en":"Gyeongjong of Joseon","alias":"조선 경종","alt":["이윤","경종"],"fac":"kings","role":"조선 제20대 왕 · 4년 재위","appears":"재위 1720–1724","sym":"🌙","blurb":"장희빈의 아들로 즉위했으나 병약해 4년 만에 세상을 떠났다.","ability":"신임옥사(1721–1722)로 노론 4대신이 처형됐다.","note":"이복동생 영조가 뒤를 이었다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"yeongjo","ko":"영조","en":"Yeongjo of Joseon","alias":"조선 영조","alt":["이금","영조"],"fac":"kings","role":"조선 제21대 왕 · 탕평책","appears":"재위 1724–1776","sym":"🧓","blurb":"52년 재위로 탕평책을 펼쳤지만 아들 사도세자를 뒤주에 가둬 죽인 비극을 겪었다.","ability":"탕평비 건립(1742), 《속대전》 편찬, 균역법 실시(1750), 격쟁 부활.","note":"사도세자 사망(1762) 뒤 손자 정조가 즉위했다. 조선 왕 중 가장 오래 재위했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%98%81%EC%A1%B0"},{"id":"jeongjo","ko":"정조","en":"Jeongjo of Joseon","alias":"조선 정조","alt":["이산","정조"],"fac":"kings","role":"조선 제22대 왕 · 개혁 군주","appears":"재위 1776–1800","sym":"⭐","blurb":"사도세자의 아들로 즉위해 규장각과 수원 화성을 짓고 개혁 정치를 펼쳤다.","ability":"규장각 설치(1776), 《대전통편》 편찬, 신해통공(1791), 수원 화성 건설(1794–1796), 장용영 설치, 정약용·박지원 등 실학자를 등용했다.","note":"아버지 사도세자를 ‘장조’로 추존하려 했으나 이뤄내지 못했고, 1899년(고종)에 추존됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%95%EC%A1%B0"},{"id":"sunjo","ko":"순조","en":"Sunjo of Joseon","alias":"조선 순조","alt":["이공","순조"],"fac":"kings","role":"조선 제23대 왕 · 세도정치","appears":"재위 1800–1834","sym":"🌱","blurb":"11세에 즉위해 순원왕후의 수렴청정과 김조순 등 외척의 세도정치가 시작됐다.","ability":"홍경래의 난(1811) 진압, 1801년 신유박해로 천주교를 탄압하고 정약용 등을 유배했다.","note":"문조(효명세자)의 아버지, 헌종의 할아버지.","wiki":"https://ko.wikipedia.org/wiki/%EC%88%9C%EC%A1%B0"},{"id":"heonjong","ko":"헌종","en":"Heonjong of Joseon","alias":"조선 헌종","alt":["이환","헌종"],"fac":"kings","role":"조선 제24대 왕 · 세도정치","appears":"재위 1834–1849","sym":"📚","blurb":"8세에 즉위해 삼정의 문란이 극심해진 시기의 왕. 후사 없이 23세에 세상을 떠났다.","ability":"문조의 아들. 안동 김씨·풍양 조씨의 세도 속에 왕권이 약화됐다.","note":"자녀가 없어 강화도에서 살던 왕족 철종이 뒤를 이었다.","wiki":"https://ko.wikipedia.org/wiki/%ED%97%8C%EC%A2%85"},{"id":"cheoljong","ko":"철종","en":"Cheoljong of Joseon","alias":"조선 철종","alt":["이변","철종"],"fac":"kings","role":"조선 제25대 왕 · 강화도에서 즉위","appears":"재위 1849–1863","sym":"🧺","blurb":"세도에 밀려 강화도에서 농사를 짓던 왕족이었는데 헌종의 뒤를 이어 즉위했다.","ability":"임술농민봉기(1862)와 삼정이정청 설치, 동학의 성장(최제우 1860).","note":"사도세자의 후손으로, 왕위에 오른 뒤에도 안동 김씨 세도정치가 이어졌다.","wiki":"https://ko.wikipedia.org/wiki/%EC%B2%A0%EC%A2%85"},{"id":"gojong","ko":"고종","en":"Gojong of Joseon","alias":"고종 (대한제국)","alt":["이재황","고종","광무제"],"fac":"kings","role":"조선 제26대 왕 · 대한제국 초대 황제","appears":"재위 1863–1907 (대한제국 황제 1897–1907)","sym":"🏛","blurb":"흥선대원군의 아들로 즉위해 갑오개혁·대한제국을 거치며 개항기 격동을 통치했다.","ability":"대한제국 선포(1897), 광무개혁, 을사늑약(1905) 반대, 헤이그 특사 파견(1907).","note":"1907년 헤이그 특사 사건을 계기로 일본에 의해 강제 퇴위됐고, 1919년 승하했다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%A2%85_%28%EB%8C%80%ED%95%9C%EC%A0%9C%EA%B5%AD%29"},{"id":"sunjong","ko":"순종","en":"Sunjong of Joseon","alias":"순종 (대한제국)","alt":["이척","순종","융희제"],"fac":"kings","role":"조선 제27대 왕 · 대한제국 마지막 황제","appears":"재위 1907–1910","sym":"🕯","blurb":"대한제국의 마지막 황제. 1910년 한일병합으로 황위에서 물러났다.","ability":"재위 중 친일 세력 처벌을 요구했으나 일본의 압박에 밀렸다.","note":"일제강점기에 ‘이왕’으로 불렸고, 1926년 승하했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%88%9C%EC%A2%85_%28%EB%8C%80%ED%95%9C%EC%A0%9C%EA%B5%AD%29"},{"id":"sinui","ko":"신의왕후 한씨","en":"Queen Sinui","alias":"태조 원비","alt":["한씨","신의왕후"],"fac":"royal","role":"태조의 원비 · 정종·태종의 어머니","appears":"생몰 1337–1391","sym":"💮","blurb":"이성계의 첫 아내. 개국 전에 세상을 떠나 왕비가 되지 못했지만 아들들이 왕위에 올랐다.","ability":"아들 정종·태종을 낳았다.","note":"태조가 1392년 즉위하자 ‘신의왕후’로 추존됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%9D%98%EC%99%95%ED%9B%84"},{"id":"sindeok","ko":"신덕왕후 강씨","en":"Queen Sindeok","alias":"태조 계비","alt":["강씨","신덕왕후"],"fac":"royal","role":"태조의 계비 · 방석·방번의 어머니","appears":"생몰 1356–1396","sym":"🌺","blurb":"개국 후 태조의 두 번째 아내. 아들 방석을 세자로 올리며 정도전과 손을 잡았다.","ability":"방석·방번·경순공주를 낳았고, 정도전과 함께 방석의 세자 책봉을 이끌었다.","note":"제1차 왕자의 난(1398)으로 아들 방석·방번이 죽고, 그녀는 왕비에서 깎아내려졌다.","wiki":"https://ko.wikipedia.org/wiki/%EC%8B%A0%EB%8D%95%EC%99%95%ED%9B%84"},{"id":"wonkyeong","ko":"원경왕후 민씨","en":"Queen Wongyeong","alias":"태종 왕비","alt":["민씨","원경왕후"],"fac":"royal","role":"태종의 왕비 · 세종의 어머니","appears":"생몰 1365–1420","sym":"👸","blurb":"이방원의 아내로, 남편이 왕자의 난을 일으킬 때 집안이 큰 화를 입었다.","ability":"세종·양녕대군·효령대군을 낳았다. 제2차 왕자의 난 때 아버지와 형제가 처형됐다.","note":"태종과의 사이가 나빠져 별궁에 나갔다고 전한다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9B%90%EA%B2%BD%EC%99%95%ED%9B%84"},{"id":"yangnyeong","ko":"양녕대군","en":"Grand Prince Yangnyeong","alias":"양녕대군","alt":["이제","양녕"],"fac":"royal","role":"태종의 장남 · 세종의 형","appears":"생몰 1394–1462","sym":"🎨","blurb":"태종의 장남이자 세종의 형. 세자 자리에서 물러나 글과 그림을 즐기며 살았다.","ability":"세자였으나 1418년 폐위되고 동생 충녕대군(세종)이 세자가 됐다.","note":"효심 깊은 일화로 유명하다.","wiki":"https://ko.wikipedia.org/wiki/%EC%96%91%EB%85%95%EB%8C%80%EA%B5%B0"},{"id":"soheon","ko":"소헌왕후 심씨","en":"Queen Soheon","alias":"세종 왕비","alt":["심씨","소헌왕후"],"fac":"royal","role":"세종의 왕비 · 문종·세조의 어머니","appears":"생몰 1395–1446","sym":"🌸","blurb":"세종의 왕비로 문종·수양대군(세조) 등 8남 2녀를 낳았다.","ability":"불교를 독실히 믿어 세종이 그녀를 위해 내불당을 지었다고 전한다.","note":"1446년 승하했고, 같은 해 훈민정음이 반포됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%86%8C%ED%97%8C%EC%99%95%ED%9B%84"},{"id":"jeonghui","ko":"정희왕후 윤씨","en":"Queen Jeonghui","alias":"세조 왕비","alt":["윤씨","정희왕후"],"fac":"royal","role":"세조의 왕비 · 예종·덕종의 어머니","appears":"생몰 1418–1483","sym":"👑","blurb":"세조의 왕비. 세조 사후 어린 예종·성종을 대신해 수렴청정했다.","ability":"예종 즉위(1468)와 성종 즉위(1469) 초기에 수렴청정을 했다.","note":"성종이 성년이 된 뒤 수렴청정에서 물러났다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%95%ED%9D%AC%EC%99%95%ED%9B%84"},{"id":"deokjong","ko":"덕종 (의경세자)","en":"Deokjong of Joseon","alias":"덕종","alt":["의경세자","이장","덕종"],"fac":"royal","role":"세조의 장남 · 성종의 아버지 (추존왕)","appears":"생몰 1438–1457","sym":"🕊","blurb":"세조의 장남인 의경세자. 아버지 세조보다 먼저 세상을 떠나 왕위에 오르지 못했다.","ability":"성종의 아버지. 왕위에 오르지 못했지만 사후 ‘덕종’으로 추존됐다.","note":"성종 즉위(1469) 뒤 ‘덕종’으로 추존됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%8D%95%EC%A2%85_%28%EC%A1%B0%EC%84%A0%29"},{"id":"insu","ko":"인수대비 한씨","en":"Queen Insu","alias":"인수대비","alt":["한씨","인수대비"],"fac":"royal","role":"덕종의 왕비 · 성종의 어머니 · 연산군의 할머니","appears":"생몰 1437–1504","sym":"📜","blurb":"성종의 어머니이자 학식 높은 대비. 《내훈》을 지었다.","ability":"《내훈》 편찬, 성종과 연산군 때 왕실의 어른으로 영향력을 행사했다.","note":"폐비 윤씨의 사사에 관여했다는 평가가 있고, 연산군 때 폐비 윤씨 추숭 논란의 중심에 섰다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%88%98%EB%8C%80%EB%B9%84"},{"id":"yunbi","ko":"폐비 윤씨","en":"Deposed Queen Yun","alias":"폐비 윤씨","alt":["윤씨","폐비"],"fac":"royal","role":"성종의 계비 · 연산군의 어머니","appears":"생몰 1455–1482","sym":"🕯","blurb":"연산군의 어머니. 성종의 총애를 잃고 폐출된 뒤 사약을 받았다.","ability":"연산군(이융)을 낳았다.","note":"1504년 갑자사화에서 연산군이 어머니의 사약 사건을 빌미로 대규모 숙청을 벌였다.","wiki":"https://ko.wikipedia.org/wiki/%ED%8F%90%EB%B9%84_%EC%9C%A4%EC%94%A8"},{"id":"jangkyeong","ko":"장경왕후 윤씨","en":"Queen Janggyeong","alias":"중종 왕비","alt":["윤씨","장경왕후"],"fac":"royal","role":"중종의 왕비 · 인종의 어머니","appears":"생몰 1491–1515","sym":"🌷","blurb":"중종의 둘째 왕비로 인종을 낳은 뒤 곧 세상을 떠났다.","ability":"인종을 낳았다.","note":"문정왕후가 그 뒤를 이어 중종의 왕비가 됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9E%A5%EA%B2%BD%EC%99%95%ED%9B%84"},{"id":"munjeong","ko":"문정왕후 윤씨","en":"Queen Munjeong","alias":"중종 왕비","alt":["윤씨","문정왕후"],"fac":"royal","role":"중종의 왕비 · 명종의 어머니 · 수렴청정","appears":"생몰 1501–1565","sym":"👑","blurb":"명종의 어머니로 8년간 수렴청정하며 윤원형 등 외척의 권세를 키웠다.","ability":"명종 즉위 후 수렴청정(1545–1553), 을사사화 주도, 불교를 크게 장려하고 봉은사를 중건했다.","note":"척불숭유 사상 속에서 불교를 옹호한 왕비로도 유명하다.","wiki":"https://ko.wikipedia.org/wiki/%EB%AC%B8%EC%A0%95%EC%99%95%ED%9B%84"},{"id":"insun","ko":"인순왕후 심씨","en":"Queen Insun","alias":"명종 왕비","alt":["심씨","인순왕후"],"fac":"royal","role":"명종의 왕비 · 선조 초 수렴청정","appears":"생몰 1532–1575","sym":"🕊","blurb":"명종의 왕비로, 남편 사후 어린 선조를 대신해 잠시 수렴청정했다.","ability":"선조 즉위(1567) 직후 수렴청정을 했다.","note":"선조가 친정을 시작하자 수렴청정에서 물러났다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%88%9C%EC%99%95%ED%9B%84"},{"id":"inmok","ko":"인목왕후 김씨","en":"Queen Inmok","alias":"선조 왕비","alt":["김씨","인목왕후"],"fac":"royal","role":"선조의 왕비 · 영창대군의 어머니","appears":"생몰 1581–1632","sym":"🕯","blurb":"선조의 왕비. 어린 영창대군을 세자로 올리려다 광해군과 대립해 유폐됐다.","ability":"영창대군을 낳았고, 인조반정 후 복위해 예우를 회복했다.","note":"1613년 계축옥사, 1618년 서궁 유폐의 중심에 섰다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B8%EB%AA%A9%EC%99%95%ED%9B%84"},{"id":"yeongchang","ko":"영창대군","en":"Grand Prince Yeongchang","alias":"영창대군","alt":["이의","영창"],"fac":"royal","role":"선조의 아들 · 인목왕후 소생","appears":"생몰 1601–1614","sym":"🍼","blurb":"선조의 막내아들로, 어머니 인목왕후가 세자로 올리려다 광해군과 충돌했다.","ability":"선조가 사망한 뒤 광해군 정권에 의해 강화도로 유배됐다.","note":"1613년 강화도로 유배됐다가 이듬해 유배지에서 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%98%81%EC%B0%BD%EB%8C%80%EA%B5%B0"},{"id":"inhyeol","ko":"인열왕후 한씨","en":"Queen Inyeol","alias":"인조 왕비","alt":["한씨","인열왕후"],"fac":"royal","role":"인조의 왕비 · 소현세자·효종의 어머니","appears":"생몰 1598–1636","sym":"🌸","blurb":"인조의 왕비. 소현세자와 봉림대군(효종)을 낳았다.","ability":"병자호란(1636) 중 남한산성에서 세상을 떠났다.","note":"사후 인조의 계비 장렬왕후가 왕비가 됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%97%B4%EC%99%95%ED%9B%84"},{"id":"sohyeon","ko":"소현세자","en":"Crown Prince Sohyeon","alias":"소현세자","alt":["이왕","소현"],"fac":"royal","role":"인조의 장남 · 봉림대군의 형","appears":"생몰 1612–1645","sym":"📚","blurb":"병자호란 후 청에 볼모로 가서 청의 선진 문물을 배우고 돌아왔으나 의문의 죽음을 맞았다.","ability":"청에서 서양 역학과 천문학을 익혔고, 귀국 후 개혁을 구상했다.","note":"1645년 귀국 직후 세상을 떠났고, 그 뒤 동생 봉림대군이 효종이 됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%86%8C%ED%98%84%EC%84%B8%EC%9E%90"},{"id":"inseon","ko":"인선왕후 장씨","en":"Queen Inseon","alias":"효종 왕비","alt":["장씨","인선왕후"],"fac":"royal","role":"효종의 왕비 · 현종의 어머니","appears":"생몰 1619–1674","sym":"🌷","blurb":"효종의 왕비로 현종을 낳았다. 병자호란 때 청에 볼모로 갔다 온 경험이 있다.","ability":"현종을 낳았고, 효종의 북벌 준비를 내조했다.","note":"현종의 어머니이자 명성왕후 김씨의 시어머니.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%84%A0%EC%99%95%ED%9B%84"},{"id":"myeongseong_k","ko":"명성왕후 김씨","en":"Queen Myeongseong","alias":"현종 왕비","alt":["김씨","명성왕후"],"fac":"royal","role":"현종의 왕비 · 숙종의 어머니","appears":"생몰 1642–1683","sym":"👑","blurb":"현종의 왕비로 숙종을 낳았고, 남편 사후 어린 숙종을 대신해 정치에 관여했다.","ability":"숙종의 어머니로 예송논쟁 등 궁중 정치에 영향을 미쳤다.","note":"1680년 경신환국 때 남인을 몰아내는 데 앞장섰다.","wiki":"https://ko.wikipedia.org/wiki/%EB%AA%85%EC%84%B1%EC%99%95%ED%9B%84"},{"id":"inhyun","ko":"인현왕후 민씨","en":"Queen Inhyeon","alias":"숙종 계비","alt":["민씨","인현왕후"],"fac":"royal","role":"숙종의 계비 · 장희빈과 대립","appears":"생몰 1667–1701","sym":"🌸","blurb":"숙종의 계비. 장희빈과의 갈등 끝에 폐위됐다가 복위됐다.","ability":"폐위(1689)와 복위(1694)를 겪었고, 1701년 세상을 떠났다.","note":"사후 숙종이 크게 슬퍼했고, 장희빈은 1701년 사사됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B8%ED%98%84%EC%99%95%ED%9B%84"},{"id":"huibin","ko":"희빈 장씨","en":"Royal Consort Huibin Jang","alias":"장희빈","alt":["장옥정","희빈","장희빈"],"fac":"royal","role":"숙종의 후궁 · 경종의 어머니","appears":"생몰 1659–1701","sym":"🎭","blurb":"숙종의 총애를 받아 왕비 자리까지 올랐던 후궁. 아들 경종을 낳았다.","ability":"기사환국(1689)으로 왕비가 됐다가 갑술환국(1694)으로 강등됐고, 1701년 사사됐다.","note":"조선 후기 궁중 이야기의 단골 소재인 ‘장희빈’.","wiki":"https://ko.wikipedia.org/wiki/%ED%9D%AC%EB%B9%88_%EC%9E%A5%EC%94%A8"},{"id":"sukbin","ko":"숙빈 최씨","en":"Royal Consort Sukbin Choe","alias":"숙빈 최씨","alt":["최씨","숙빈"],"fac":"royal","role":"숙종의 후궁 · 영조의 어머니","appears":"생몰 1670–1718","sym":"🕊","blurb":"숙종의 후궁으로 영조를 낳았다. 검소하고 신중한 성품으로 알려졌다.","ability":"영조(연잉군)를 낳았고, 아들 영조가 보위에 오른 뒤 ‘숙빈’으로 추증됐다.","note":"영조의 어머니.","wiki":"https://ko.wikipedia.org/wiki/%EC%88%99%EB%B9%88_%EC%B5%9C%EC%94%A8"},{"id":"sado","ko":"사도세자","en":"Crown Prince Sado","alias":"장조 (사도세자)","alt":["이선","장조","사도세자"],"fac":"royal","role":"영조의 아들 · 정조의 아버지 (추존왕)","appears":"생몰 1735–1762","sym":"⚔️","blurb":"영조의 아들. 정치적 갈등 끝에 뒤주에 갇혀 비극적인 죽음을 맞았다.","ability":"경서와 무예에 능하고 개혁에 관심을 보였으나, 당쟁 속에 점점 궁에서 소외됐다.","note":"1762년 임오화변으로 사망했고, 1899년(고종)에 ‘장조’로 추존됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%82%AC%EB%8F%84%EC%84%B8%EC%9E%90"},{"id":"hyegyeong","ko":"혜경궁 홍씨","en":"Lady Hyegyeong","alias":"혜경궁 홍씨","alt":["홍씨","혜경궁"],"fac":"royal","role":"사도세자의 부인 · 정조의 어머니","appears":"생몰 1735–1815","sym":"📖","blurb":"사도세자의 아내이자 정조의 어머니. 궁중 생활을 《한중록》에 남겼다.","ability":"《한중록》을 지어 임오화변과 궁중 정치의 기록을 남겼다.","note":"풍양 홍씨 홍봉한의 딸.","wiki":"https://ko.wikipedia.org/wiki/%ED%98%9C%EA%B2%BD%EA%B6%81_%ED%99%8D%EC%94%A8"},{"id":"jeongsoon","ko":"정순왕후 김씨","en":"Queen Jeongsun","alias":"영조 계비","alt":["김씨","정순왕후"],"fac":"royal","role":"영조의 계비 · 순조 초 수렴청정","appears":"생몰 1745–1805","sym":"👑","blurb":"영조의 계비. 사도세자를 처벌하고 정조의 개혁을 견제하다 순조 초 수렴청정했다.","ability":"1800년 정조 사망 후 어린 순조를 대신해 수렴청정(1800–1804)했고, 천주교를 탄압했다(신유박해 1801).","note":"영조의 계비로 사도세자의 의붓어머니.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%95%EC%88%9C%EC%99%95%ED%9B%84_%28%EC%A1%B0%EC%84%A0%29"},{"id":"sunwon","ko":"순원왕후 김씨","en":"Queen Sunwon","alias":"순조 왕비","alt":["김씨","순원왕후"],"fac":"royal","role":"순조의 왕비 · 헌종·철종 초 수렴청정","appears":"생몰 1789–1857","sym":"💮","blurb":"순조의 왕비. 문조의 어머니로, 헌종과 철종 즉위 초 두 차례 수렴청정했다.","ability":"안동 김씨 세도정치의 정점에 선 인물.","note":"아들 문조(효명세자)를 일찍 잃고 손자 헌종을 돌봤다.","wiki":"https://ko.wikipedia.org/wiki/%EC%88%9C%EC%9B%90%EC%99%95%ED%9B%84"},{"id":"munjo","ko":"문조 (효명세자)","en":"Crown Prince Hyomyeong","alias":"문조","alt":["이영","효명세자","문조"],"fac":"royal","role":"순조의 아들 · 헌종의 아버지 (추존왕)","appears":"생몰 1809–1830","sym":"🕊","blurb":"순조의 아들로 22세에 요절했지만 뛰어난 예술 감각과 개혁 의지로 기대를 모았다.","ability":"대리청정(1827–1830) 동안 인재 등용과 제도 개혁을 추진했다.","note":"아들 헌종을 낳았고, 사후 ‘문조’로 추존됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%AC%B8%EC%A1%B0_%28%EC%A1%B0%EC%84%A0%29"},{"id":"heungseon","ko":"흥선대원군","en":"Heungseon Daewongun","alias":"대원군","alt":["이하응","흥선대원군","대원군"],"fac":"royal","role":"고종의 아버지 · 대원군","appears":"생몰 1820–1898","sym":"🏯","blurb":"고종 즉위 후 10년간 섭정하며 경복궁을 중건하고 서원을 정리한 왕족 정치인.","ability":"경복궁 중건(1865–1872), 서원 철폐(1871), 《대전회통》 편찬, 척화비 건립(1871), 병인양요·신미양요 대응.","note":"명성황후와의 권력 다툼 끝에 1873년 실각했고, 임오군란 때 잠시 복귀했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%9D%A5%EC%84%A0%EB%8C%80%EC%9B%90%EA%B5%B0"},{"id":"myeongseong_h","ko":"명성황후 민씨","en":"Empress Myeongseong","alias":"명성황후","alt":["민씨","명성황후","명성황후 민씨"],"fac":"royal","role":"고종의 왕비 · 대한제국 황후","appears":"생몰 1851–1895","sym":"👑","blurb":"고종의 왕비. 개화와 자주를 지키려다 1895년 을미사변으로 일본 낭인들에게 살해됐다.","ability":"개화 정책을 후원하고 러시아를 끌어들여 일본을 견제했다.","note":"1897년 대한제국 선포와 함께 ‘명성황후’로 추존됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%AA%85%EC%84%B1%ED%99%A9%ED%9B%84"},{"id":"sunjeonghyo","ko":"순정효황후 윤씨","en":"Empress Sunjeonghyo","alias":"순정효황후","alt":["윤씨","순정효황후"],"fac":"royal","role":"순종의 계비 · 대한제국 마지막 황후","appears":"생몰 1894–1966","sym":"🕯","blurb":"순종의 두 번째 황후로, 대한제국의 마지막 황후이자 망국의 상징이다.","ability":"1910년 한일병합 뒤에도 이왕비로 남아 황실을 지켰다.","note":"망국 후 56년을 살다 1966년 창덕궁에서 세상을 떠났다.","wiki":"https://ko.wikipedia.org/wiki/%EC%88%9C%EC%A0%95%ED%9A%A8%ED%99%A9%ED%9B%84"},{"id":"yeongchin","ko":"영친왕","en":"Crown Prince Euimin","alias":"영친왕","alt":["이은","영친왕"],"fac":"royal","role":"고종의 아들 · 대한제국 마지막 황태자","appears":"생몰 1897–1970","sym":"🧑‍🎓","blurb":"고종의 아들로 어린 나이에 일본으로 유학을 가 황태자가 됐지만 귀국하지 못했다.","ability":"일본에서 교육받고 일본 황족 이방자와 결혼했다.","note":"한일병합 후 ‘이왕세자’로 불렸고, 1970년 서울에서 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%98%81%EC%B9%9C%EC%99%95"},{"id":"deokhye","ko":"덕혜옹주","en":"Princess Deokhye","alias":"덕혜옹주","alt":["덕혜","복녕당"],"fac":"royal","role":"고종의 딸 · 대한제국 마지막 옹주","appears":"생몰 1912–1989","sym":"🌸","blurb":"고종이 유달리 아낀 막내딸. 일본으로 유학을 가 정신병을 앓았고, 반세기 만에 귀국했다.","ability":"일본 유학 중 정신질환을 앓았고, 1962년 귀국해 창덕궁에서 지냈다.","note":"모친은 복녕당 양씨.","wiki":"https://ko.wikipedia.org/wiki/%EB%8D%95%ED%98%9C%EC%98%B9%EC%A3%BC"},{"id":"jeongdojeon","ko":"정도전","en":"Jeong Do-jeon","alias":"삼봉","alt":["정도전","삼봉","개국공신"],"fac":"court","role":"태조의 재상 · 조선 건국의 설계자","appears":"생몰 1342–1398","sym":"📜","blurb":"조선 건국을 이끈 개국공신. 유교 중심의 새 나라 청사진을 그렸다.","ability":"《조선경국전》 등 국가 기본 제도를 설계했고, 요동 정벌을 주장하다 위화도 회군으로 이성계와 갈등했다.","note":"제1차 왕자의 난(1398) 때 이방원에게 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%95%EB%8F%84%EC%A0%84"},{"id":"jojun","ko":"조준","en":"Jo Jun","alias":"평양부원군","alt":["조준","개국공신"],"fac":"court","role":"태조의 개국공신 · 재상","appears":"생몰 1346–1405","sym":"🏛","blurb":"정도전과 함께 조선 건국의 핵심을 이룬 개국공신.","ability":"개국공신 1등, 과전법 실시를 주도(1391).","note":"정도전의 정치 노선을 함께했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%A4%80"},{"id":"haryun","ko":"하륜","en":"Ha Ryun","alias":"하륜","alt":["하륜","개국공신"],"fac":"court","role":"태종의 재상 · 개국공신","appears":"생몰 1347–1416","sym":"🖋","blurb":"정도전과 달리 이방원 편에 서서 조선 초 문물 제도를 정비한 재상.","ability":"《경제문감》을 지었고, 태종의 왕권 강화와 국정 정비를 보좌했다.","note":"사병 혁파와 관제 개혁에 참여했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%98%EB%A5%9C"},{"id":"hwanghui","ko":"황희","en":"Hwang Hui","alias":"방촌","alt":["황희","청백리"],"fac":"court","role":"세종 때 영의정 · 청백리","appears":"생몰 1363–1452","sym":"📖","blurb":"조선 초 최고의 재상. 세종의 문화·정치를 이끈 청백리.","ability":"영의정으로 세종의 과학·국방·문화 정책을 보좌했고, 오랫동안 재상을 지냈다.","note":"1452년 세상을 떠났다.","wiki":"https://ko.wikipedia.org/wiki/%ED%99%A9%ED%9D%AC"},{"id":"maengsaseong","ko":"맹사성","en":"Maeng Sa-seong","alias":"고불","alt":["맹사성","청백리"],"fac":"court","role":"세종 때 재상 · 청백리","appears":"생몰 1360–1438","sym":"🎵","blurb":"세종 때의 재상으로 청백리이자 음악에도 밝았다.","ability":"예조판서·좌의정을 지냈고, 음률에 밝아 악기 제작과 아악 정비에 참여했다.","note":"청백리로 꼽히는 재상.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%B9%EC%82%AC%EC%84%B1"},{"id":"kimjongseo","ko":"김종서","en":"Kim Jong-seo","alias":"절재","alt":["김종서","6진 개척"],"fac":"court","role":"세종·문종의 재상 · 북방 개척","appears":"생몰 1383–1453","sym":"🗺","blurb":"두만강을 넘어 6진을 개척한 문무겸비의 재상. 계유정난 때 살해됐다.","ability":"6진 개척(1440년대), 《고려사》 편찬, 문종의 신임을 받았다.","note":"1453년 계유정난 때 수양대군에게 제거됐다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A2%85%EC%84%9C_%28%EC%A1%B0%EC%84%A0%29"},{"id":"hanmyeonghoe","ko":"한명회","en":"Han Myeong-hoe","alias":"압구정","alt":["한명회","계유정난"],"fac":"court","role":"세조의 참모 · 계유정난 주도","appears":"생몰 1415–1487","sym":"♟","blurb":"수양대군의 책사로 계유정난을 주도하고 세조·성종의 즉위를 도운 권신.","ability":"계유정난(1453) 주도, 세조의 최측근으로 예종·성종 즉위에도 영향력을 행사했다.","note":"딸이 성종의 왕비(공혜왕후)가 됐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%9C%EB%AA%85%ED%9A%8C"},{"id":"sinsukju","ko":"신숙주","en":"Sin Suk-ju","alias":"보한재","alt":["신숙주","훈민정음 해례"],"fac":"court","role":"세조의 재상 · 학자","appears":"생몰 1417–1475","sym":"📚","blurb":"훈민정음 해례의 공동 저자이자 계유정난에 가담한 재상.","ability":"《훈민정음 해례》에 집현전 학자로 참여, 《해동제국기》를 지었고, 세조·예종·성종의 재상을 지냈다.","note":"계유정난에 협력해 ‘절개를 지키지 않은 학자’로 비판받기도 한다.","wiki":"https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%88%99%EC%A3%BC"},{"id":"kimjongjik","ko":"김종직","en":"Kim Jong-jik","alias":"점필재","alt":["김종직","점필재"],"fac":"court","role":"성종 때 학자·관료 · 사림의 원류","appears":"생몰 1431–1492","sym":"✒️","blurb":"영남 사림의 스승. 《조의제문》이 무오사화의 불을 지폈다.","ability":"영남 제자들을 길러 사림의 기반을 만들었고, 《동국통감》 편찬에 관여했다.","note":"1498년 무오사화 때 시신이 파헤쳐지는 화를 당했다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A2%85%EC%A7%81"},{"id":"parkwonjong","ko":"박원종","en":"Park Won-jong","alias":"박원종","alt":["박원종","중종반정"],"fac":"court","role":"중종반정의 주도자 · 공신","appears":"생몰 1467–1510","sym":"⚔️","blurb":"연산군을 밀어내고 중종을 세운 반정의 주도자.","ability":"중종반정(1506)을 주도하고 반정공신으로 영의정까지 올랐다.","note":"조광조의 급진 개혁에는 우려를 표했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%95%EC%9B%90%EC%A2%85"},{"id":"jokwangjo","ko":"조광조","en":"Jo Gwang-jo","alias":"정암","alt":["조광조","정암","기묘사화"],"fac":"court","role":"중종 때 개혁가 · 사림의 지도자","appears":"생몰 1482–1519","sym":"🔥","blurb":"현량과 실시와 소격서 폐지를 추진한 도학 정치의 선구자.","ability":"현량과 실시, 향약 보급, 소격서 폐지, 위훈 삭제를 추진했다.","note":"기묘사화(1519)로 사약을 받았다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A1%B0%EA%B4%91%EC%A1%B0"},{"id":"yunwonhyeong","ko":"윤원형","en":"Yun Won-hyeong","alias":"윤원형","alt":["윤원형","을사사화"],"fac":"court","role":"명종 때 외척 · 을사사화","appears":"생몰 ?–1565","sym":"🕷","blurb":"문정왕후의 동생으로 을사사화를 일으킨 권신.","ability":"을사사화(1545)를 주도하고 권력을 장악했다.","note":"문정왕후 사후 실각해 유배됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%9B%90%ED%98%95"},{"id":"ryuseongryong","ko":"류성룡","en":"Ryu Seong-ryong","alias":"서애","alt":["류성룡","서애","징비록"],"fac":"court","role":"선조 때 영의정 · 임진왜란 총지휘","appears":"생몰 1542–1607","sym":"🛡","blurb":"임진왜란 때 영의정으로 전란을 총괄하고 《징비록》을 남겼다.","ability":"훈련도감 설치, 이순신을 지지·후원, 《징비록》 저술.","note":"정유재란 중 파직됐다가 복귀해 《징비록》을 썼다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A5%98%EC%84%B1%EB%A3%A1"},{"id":"ihangbok","ko":"이항복","en":"Yi Hang-bok","alias":"오성","alt":["이항복","오성","오성과 한음"],"fac":"court","role":"선조·광해군 때 영의정 · 오성","appears":"생몰 1556–1618","sym":"🎋","blurb":"‘오성과 한음’의 주인공으로 임진왜란 때 정승을 지낸 문신.","ability":"임진왜란 중 영의정을 지냈고, 인목왕후·영창대군 문제로 광해군과 갈등했다.","note":"계축옥사(1613) 뒤 삭탈관직되어 유배됐고, 1618년 세상을 떠났다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%95%AD%EB%B3%B5"},{"id":"iicheom","ko":"이이첨","en":"Yi I-cheom","alias":"이이첨","alt":["이이첨","폐모살제"],"fac":"court","role":"광해군 때 권신 · 폐모살제","appears":"생몰 1560–1623","sym":"🗡","blurb":"광해군을 도와 인목왕후를 유폐하고 영창대군을 해친 권신.","ability":"계축옥사(1613)와 폐모살제(1618)를 주도했다.","note":"인조반정(1623)으로 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9D%B4%EC%B2%A8"},{"id":"choemyeonggil","ko":"최명길","en":"Choe Myeong-gil","alias":"최명길","alt":["최명길","주화파"],"fac":"court","role":"인조 때 재상 · 주화파","appears":"생몰 1586–1647","sym":"🤝","blurb":"병자호란 때 청과의 화의를 주장해 나라를 보존하려 한 재상.","ability":"병자호란 때 화의를 주도하고 청과의 외교를 맡았다.","note":"주화파로 비판받았지만 ‘국가를 지켰다’는 평가도 있다.","wiki":"https://ko.wikipedia.org/wiki/%EC%B5%9C%EB%AA%85%EA%B8%B8"},{"id":"kimsangheon","ko":"김상헌","en":"Kim Sang-heon","alias":"청음","alt":["김상헌","척화파"],"fac":"court","role":"인조 때 대신 · 척화파","appears":"생몰 1570–1652","sym":"🛡","blurb":"병자호란 때 끝까지 청과 싸우자고 주장한 척화파의 대표.","ability":"척화를 주장했고, 병자호란 뒤 청에 끌려가 심양에서 6년을 보냈다.","note":"최명길과 대립한 척화파의 상징.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%83%81%ED%97%8C"},{"id":"kimguk","ko":"김육","en":"Kim Yuk","alias":"잠곡","alt":["김육","대동법"],"fac":"court","role":"인조·효종 때 재상 · 대동법","appears":"생몰 1580–1658","sym":"🌾","blurb":"대동법의 확대 시행을 이끌고 화폐 유통을 주장한 실용파 재상.","ability":"대동법을 충청·전라·경상 등으로 넓혔고, 상평통보 발행을 추진했다.","note":"효종 때 영의정을 지냈다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9C%A1"},{"id":"songsiyeol","ko":"송시열","en":"Song Si-yeol","alias":"우암","alt":["송시열","우암","노론"],"fac":"court","role":"효종·숙종 때 노론의 영수 · 예송","appears":"생몰 1607–1689","sym":"📜","blurb":"효종의 북벌을 보좌한 유학자로, 예송논쟁에서 서인(노론)을 이끌었다.","ability":"《송자대전》, 갑인예송, 북벌론.","note":"기사환국(1689) 때 사약을 받았다.","wiki":"https://ko.wikipedia.org/wiki/%EC%86%A1%EC%8B%9C%EC%97%B4"},{"id":"songjungil","ko":"송준길","en":"Song Jun-gil","alias":"동춘당","alt":["송준길","서인"],"fac":"court","role":"효종·현종 때 대신 · 서인","appears":"생몰 1606–1672","sym":"🖋","blurb":"송시열과 함께 서인을 이끈 학자·재상.","ability":"예학과 성리학을 정리했고, 예송논쟁에서 서인 편에 섰다.","note":"송시열의 동지.","wiki":"https://ko.wikipedia.org/wiki/%EC%86%A1%EC%A4%80%EA%B8%B8"},{"id":"heojeok","ko":"허적","en":"Heo Jeok","alias":"허적","alt":["허적","남인"],"fac":"court","role":"숙종 때 영의정 · 남인","appears":"생몰 1610–1680","sym":"⚖️","blurb":"숙종 초 남인의 대표 재상으로 환국 정치의 중심에 섰다.","ability":"남인 정권을 이끌다 경신환국(1680)으로 실각했다.","note":"1680년 경신환국 때 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%97%88%EC%A0%81"},{"id":"kimseokju","ko":"김석주","en":"Kim Seok-ju","alias":"김석주","alt":["김석주","경신환국"],"fac":"court","role":"숙종 때 서인 · 환국의 주역","appears":"생몰 1634–1684","sym":"♟","blurb":"숙종을 도와 환국을 주도한 서인 정치인.","ability":"경신환국(1680)을 주도하고 숙종의 총애를 받았다.","note":"1684년 세상을 떠났다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%9D%EC%A3%BC"},{"id":"chaejegong","ko":"채제공","en":"Chae Je-gong","alias":"번암","alt":["채제공","번암"],"fac":"court","role":"정조 때 영의정 · 개혁의 파트너","appears":"생몰 1720–1799","sym":"🤝","blurb":"정조의 개혁 정치를 뒤에서 이끈 영의정.","ability":"규장각과 수원 화성 건설 등 정조의 개혁을 보좌했다.","note":"정조가 가장 신뢰한 재상으로 꼽힌다.","wiki":"https://ko.wikipedia.org/wiki/%EC%B1%84%EC%A0%9C%EA%B3%B5"},{"id":"honggukyeong","ko":"홍국영","en":"Hong Guk-yeong","alias":"홍국영","alt":["홍국영","권신"],"fac":"court","role":"정조 초 권신 · 세도","appears":"생몰 1748–1781","sym":"🎲","blurb":"정조 즉위를 돕고 권력을 독점했던 문신.","ability":"정조 즉위 직후 권력을 장악하고 규장각 설치에 관여했다.","note":"1781년 실각해 유배지에서 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%99%8D%EA%B5%AD%EC%98%81"},{"id":"kimjosun","ko":"김조순","en":"Kim Jo-sun","alias":"김조순","alt":["김조순","세도정치"],"fac":"court","role":"순조 때 외척 · 세도정치의 시작","appears":"생몰 1765–1832","sym":"👑","blurb":"순조의 장인으로 세도정치의 문을 연 인물.","ability":"순조 즉위 뒤 권력을 잡고 안동 김씨 세도를 확립했다.","note":"순원왕후의 아버지.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A1%B0%EC%88%9C"},{"id":"jangyeongsil","ko":"장영실","en":"Jang Yeong-sil","alias":"장영실","alt":["장영실","자격루","측우기"],"fac":"scholar","role":"세종 때 과학자 · 발명가","appears":"활동 1420~1440년대 (생몰 미상)","sym":"⚙️","blurb":"노비 출신으로 발탁돼 자격루·측우기 등 조선 최고 수준의 과학 기기를 만든 발명가.","ability":"자격루(1434), 측우기(1441), 천문 관측 기기 제작.","note":"출생·사망 연대는 알려지지 않았다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%98%81%EC%8B%A4"},{"id":"parkyeon","ko":"박연","en":"Park Yeon","alias":"난계","alt":["박연","아악"],"fac":"scholar","role":"세종 때 음악가 · 악사","appears":"생몰 1378–1458","sym":"🎵","blurb":"아악을 정비하고 조선의 궁중 음악 체계를 세운 음악가.","ability":"편경·편종을 제작하고 궁중 음악을 정비했다.","note":"세종 때 아악 정비의 중심 인물.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%95%EC%97%B0_%281378%EB%85%84%29"},{"id":"kimsiseup","ko":"김시습","en":"Kim Si-seup","alias":"매월당","alt":["김시습","매월당"],"fac":"scholar","role":"세조 때 학자 · 매월당","appears":"생몰 1435–1493","sym":"🌀","blurb":"사육신의 죽음에 충격을 받아 세상을 등지고 방랑한 학자. 《금오신화》의 작가.","ability":"《금오신화》로 국문학사에 이름을 남겼고, 유·불·선을 넘나드는 사상을 펼쳤다.","note":"수양대군을 비판하며 벼슬을 거부했다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%8B%9C%EC%8A%B5"},{"id":"seogyeongdeok","ko":"서경덕","en":"Seo Gyeong-deok","alias":"화담","alt":["서경덕","화담"],"fac":"scholar","role":"중종·명종 때 학자 · 화담","appears":"생몰 1489–1546","sym":"☯️","blurb":"기(氣)를 중심으로 한 화담학파를 이끈 학자.","ability":"기 철학을 주장했고, 제자 허균에게 영향을 줬다.","note":"개성 출신으로 벼슬에 나가지 않고 학문에 전념했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%84%9C%EA%B2%BD%EB%8D%95"},{"id":"ihwang","ko":"이황","en":"Yi Hwang","alias":"퇴계","alt":["이황","퇴계","퇴계 이황"],"fac":"scholar","role":"조선 전기 성리학자 · 퇴계","appears":"생몰 1501–1570","sym":"🧘","blurb":"성리학을 집대성한 퇴계 학파의 창시자.","ability":"《성학십도》, 《주자서절요》 저술, 사단칠정 논쟁.","note":"영남학파(퇴계학파)의 종장으로 불린다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%99%A9"},{"id":"iyi","ko":"이이","en":"Yi I","alias":"율곡","alt":["이이","율곡","율곡 이이"],"fac":"scholar","role":"조선 전기 성리학자 · 율곡","appears":"생몰 1536–1584","sym":"📕","blurb":"퇴계와 쌍벽을 이루는 성리학자이자 개혁 정치가.","ability":"《성학집요》, 《격몽요결》, 사단칠정 논쟁, 십만 양병설.","note":"기호학파(율곡학파)의 종장. 신사임당의 아들.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9D%B4"},{"id":"jeongcheol","ko":"정철","en":"Jeong Cheol","alias":"송강","alt":["정철","송강"],"fac":"scholar","role":"선조 때 문인 · 송강","appears":"생몰 1536–1593","sym":"✒️","blurb":"가사와 시조의 거장으로 《관동별곡》 등을 남긴 문인이자 정치인.","ability":"《관동별곡》, 《사미인곡》, 《속미인곡》.","note":"당쟁으로 유배와 복직을 오갔다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%95%EC%B2%A0"},{"id":"heogyun","ko":"허균","en":"Heo Gyun","alias":"교산","alt":["허균","교산","홍길동전"],"fac":"scholar","role":"광해군 때 문인 · 혁신 사상가","appears":"생몰 1569–1618","sym":"📜","blurb":"《홍길동전》의 작가로 알려진 혁신적 문인.","ability":"《홍길동전》 저술(최초의 한글 소설로 평가), 《교산시화》.","note":"1618년 반역 혐의로 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%97%88%EA%B7%A0"},{"id":"kimmangjung","ko":"김만중","en":"Kim Man-jung","alias":"서포","alt":["김만중","서포"],"fac":"scholar","role":"숙종 때 문인 · 서포","appears":"생몰 1637–1692","sym":"📖","blurb":"《구운몽》과 《사씨남정기》를 쓴 조선 후기 문인의 대표.","ability":"한글 소설 《구운몽》·《사씨남정기》 저술.","note":"유배지에서 어머니를 위해 《구운몽》을 썼다고 전한다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EB%A7%8C%EC%A4%91"},{"id":"parkjiwon","ko":"박지원","en":"Park Ji-won","alias":"연암","alt":["박지원","연암","열하일기"],"fac":"scholar","role":"정조 때 실학자 · 연암","appears":"생몰 1737–1805","sym":"🌏","blurb":"청을 여행하고 《열하일기》를 남긴 북학파 실학자.","ability":"《열하일기》, 《양반전》, 《허생전》.","note":"연암 박지원은 박제가·이덕무 등과 교류했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A7%80%EC%9B%90_%28%EC%8B%A4%ED%95%99%EC%9E%90%29"},{"id":"jeongyakyong","ko":"정약용","en":"Jeong Yak-yong","alias":"다산","alt":["정약용","다산","목민심서"],"fac":"scholar","role":"정조·순조 때 실학자 · 다산","appears":"생몰 1762–1836","sym":"📚","blurb":"정조의 개혁을 도운 실학의 집대성자. 유배지에서 많은 책을 썼다.","ability":"《목민심서》, 《경세유표》, 《흠흠신서》, 《마과회통》.","note":"1801년 신유박해로 유배돼 18년을 보냈다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%95%EC%95%BD%EC%9A%A9"},{"id":"jeongyakjeon","ko":"정약전","en":"Jeong Yak-jeon","alias":"손암","alt":["정약전","자산어보"],"fac":"scholar","role":"정조·순조 때 학자 · 《자산어보》","appears":"생몰 1758–1816","sym":"🐟","blurb":"정약용의 형으로, 흑산도 유배지에서 생물을 연구해 《자산어보》를 남겼다.","ability":"《자산어보》 — 어류·해산물 155종을 기록했다.","note":"신유박해로 흑산도에 유배돼 세상을 마쳤다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%95%EC%95%BD%EC%A0%84"},{"id":"parkjega","ko":"박제가","en":"Park Je-ga","alias":"초정","alt":["박제가","초정","북학의"],"fac":"scholar","role":"정조 때 실학자 · 북학파","appears":"생몰 1750–1805","sym":"🧧","blurb":"청과의 통상을 주장한 북학파의 대표 실학자.","ability":"《북학의》를 지어 수레·배·화폐 등 실용 기술을 강조했다.","note":"중인 출신으로 정조의 규장각 검서관이 됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A0%9C%EA%B0%80"},{"id":"ideokmu","ko":"이덕무","en":"Yi Deok-mu","alias":"청장관","alt":["이덕무","청장관"],"fac":"scholar","role":"정조 때 실학자 · 규장각 검서관","appears":"생몰 1741–1793","sym":"🖋","blurb":"독서량이 많았던 학자로 《청장관전서》를 남겼다.","ability":"규장각 검서관으로 일하며 《청장관전서》를 남겼다.","note":"박제가·유득공과 함께 ‘중인 사대부’로 불렸다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%8D%95%EB%AC%B4"},{"id":"yudeukgong","ko":"유득공","en":"Yu Deuk-gong","alias":"영재","alt":["유득공","발해고"],"fac":"scholar","role":"정조 때 실학자 · 《발해고》","appears":"생몰 1748–1807","sym":"🗺","blurb":"발해를 한국사로 체계화한 《발해고》의 저자.","ability":"《발해고》에서 발해를 남북국으로 서술했다.","note":"규장각 검서관을 지냈다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%93%9D%EA%B3%B5"},{"id":"hongdaeyong","ko":"홍대용","en":"Hong Dae-yong","alias":"담헌","alt":["홍대용","담헌","의산문답"],"fac":"scholar","role":"영조 때 실학자 · 천문학","appears":"생몰 1731–1783","sym":"🔭","blurb":"지전설과 우주 무한론을 펼친 천문학자·실학자.","ability":"《의산문답》, 《담헌서》, 혼천의 제작.","note":"청 사신을 따라 북경을 다녀왔다.","wiki":"https://ko.wikipedia.org/wiki/%ED%99%8D%EB%8C%80%EC%9A%A9"},{"id":"kimgoldo","ko":"김홍도","en":"Kim Hong-do","alias":"단원","alt":["김홍도","단원"],"fac":"scholar","role":"정조 때 화가 · 단원","appears":"생몰 1745–1806","sym":"🎨","blurb":"조선 후기 풍속화의 대표 화가. 서민의 삶을 생생하게 그렸다.","ability":"《씨름》, 《단오풍정》, 《풍속도첩》.","note":"정조의 어명으로 궁중 그림을 그렸다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%ED%99%8D%EB%8F%84"},{"id":"sinyoonbok","ko":"신윤복","en":"Sin Yun-bok","alias":"혜원","alt":["신윤복","혜원"],"fac":"scholar","role":"정조 때 화가 · 혜원","appears":"생몰 1758–1813?","sym":"🌸","blurb":"풍속화의 거장으로 여성들의 모습과 풍류를 화사하게 그렸다.","ability":"《미인도》, 《월하정인》, 《혜원풍속도첩》.","note":"도화서 화원이었으나 20세기에 다시 재조명됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%9C%A4%EB%B3%B5"},{"id":"kimjeonghui","ko":"김정희","en":"Kim Jeong-hui","alias":"추사","alt":["김정희","추사","세한도"],"fac":"scholar","role":"순조·헌종 때 학자 · 추사","appears":"생몰 1786–1856","sym":"🖌","blurb":"독창적인 ‘추사체’를 이룬 서예가이자 금석학자.","ability":"《세한도》와 추사체, 금석학 연구.","note":"1840년대 제주도에 유배돼 《세한도》를 그렸다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A0%95%ED%9D%AC"},{"id":"iisunshin","ko":"이순신","en":"Yi Sun-sin","alias":"충무공","alt":["이순신","충무공","난중일기"],"fac":"martial","role":"임진왜란 수군통제사 · 충무공","appears":"생몰 1545–1598","sym":"⚓","blurb":"임진왜란 때 전라좌수사로 출격해 수군을 이끌고 왜군을 막아낸 명장.","ability":"옥포·사천·한산도 대첩(1592), 명량대첩(1597), 노량대첩(1598)에서 전사. 《난중일기》.","note":"원균의 모함으로 백의종군했다가 복귀, 노량에서 전사했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%88%9C%EC%8B%A0"},{"id":"gwonryul","ko":"권율","en":"Gwon Yul","alias":"만취당","alt":["권율","행주대첩"],"fac":"martial","role":"임진왜란 도원수 · 행주대첩","appears":"생몰 1537–1599","sym":"🏰","blurb":"행주산성에서 대승을 거둔 임진왜란의 명장.","ability":"행주대첩(1593), 도원수로 전쟁을 지휘.","note":"이순신과 함께 ‘불패의 장군’으로 꼽힌다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B6%8C%EC%9C%A8"},{"id":"wongyun","ko":"원균","en":"Won Gyun","alias":"원균","alt":["원균","칠천량"],"fac":"martial","role":"임진왜란 수군장 · 칠천량 패배","appears":"생몰 1540–1597","sym":"💥","blurb":"이순신과 갈등하다 수군통제사가 됐다가 칠천량에서 크게 패한 장군.","ability":"칠천량 해전(1597) 패배로 조선 수군이 거의 전멸했다.","note":"이순신을 모함해 백의종군하게 했다는 평가가 있다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9B%90%EA%B7%A0"},{"id":"shinlip","ko":"신립","en":"Sin Rip","alias":"신립","alt":["신립","탄금대"],"fac":"martial","role":"선조 때 장군 · 탄금대 패배","appears":"생몰 1546–1592","sym":"🏹","blurb":"임진왜란 초 탄금대에서 맞서 싸우다 전사한 장군.","ability":"탄금대 전투(1592)에서 배수진을 치고 왜군과 싸웠다.","note":"전사했지만 ‘배수진의 실책’으로도 평가된다.","wiki":"https://ko.wikipedia.org/wiki/%EC%8B%A0%EB%A6%BD"},{"id":"gwakjaeu","ko":"곽재우","en":"Gwak Jae-u","alias":"홍의장군","alt":["곽재우","홍의장군","의병"],"fac":"martial","role":"임진왜란 의병장 · 홍의장군","appears":"생몰 1552–1617","sym":"🩸","blurb":"붉은 옷을 입고 의병을 일으켜 왜군을 괴롭힌 의병장.","ability":"의령에서 의병을 일으켜 망우산·정암진 등에서 승리했다.","note":"‘홍의장군’이라 불렸고, 광해군 때도 등용됐다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B3%BD%EC%9E%AC%EC%9A%B0"},{"id":"kimsimin","ko":"김시민","en":"Kim Si-min","alias":"김시민","alt":["김시민","진주대첩"],"fac":"martial","role":"임진왜란 진주목사 · 진주대첩","appears":"생몰 1554–1592","sym":"🛡","blurb":"진주성에서 왜군을 물리친 임진왜란의 명장.","ability":"진주대첩(1592) — 3만 왜군의 공격을 막아냈다.","note":"전투 중 전사했고, 진주대첩은 임진왜란 3대 대첩의 하나로 꼽힌다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%8B%9C%EB%AF%BC"},{"id":"imgyeongup","ko":"임경업","en":"Im Gyeong-eop","alias":"임경업","alt":["임경업","임장군"],"fac":"martial","role":"인조 때 장군 · 병자호란","appears":"생몰 1594–1646","sym":"⚔️","blurb":"명·청 교체기에 활약한 장군. 병자호란 뒤 청의 압박으로 옥사했다.","ability":"병자호란 때 청군과 맞섰고, 청의 요구로 사약을 받았다.","note":"《임경업전》의 주인공.","wiki":"https://ko.wikipedia.org/wiki/%EC%9E%84%EA%B2%BD%EC%97%85"},{"id":"igwal","ko":"이괄","en":"Yi Gwal","alias":"이괄","alt":["이괄","이괄의 난"],"fac":"martial","role":"인조반정 공신 → 반란","appears":"생몰 1587–1624","sym":"🔥","blurb":"인조반정 공신이었지만 차별에 반발해 반란을 일으킨 무장.","ability":"인조반정(1623) 공신, 이괄의 난(1624).","note":"반란은 진압됐고 이괄은 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EA%B4%84"},{"id":"iinjwa","ko":"이인좌","en":"Yi In-jwa","alias":"이인좌","alt":["이인좌","무신란"],"fac":"martial","role":"영조 때 무신란 주모자","appears":"생몰 1680–1728","sym":"⚡","blurb":"영조에 반대해 소론과 남인 일부가 일으킨 반란의 주모자.","ability":"이인좌의 난(1728) — 영조의 탕평책에 반발했다.","note":"반란은 진압됐고 영조의 왕권이 오히려 강화됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9D%B8%EC%A2%8C"},{"id":"honggyeongrae","ko":"홍경래","en":"Hong Gyeong-rae","alias":"홍경래","alt":["홍경래","홍경래의 난"],"fac":"martial","role":"순조 때 민란 지도자","appears":"생몰 1771–1812","sym":"✊","blurb":"평안도 지역 차별과 세도정치에 맞서 난을 일으킨 인물.","ability":"홍경래의 난(1811) — 평양을 공격했으나 실패했다.","note":"이후 세도정치의 모순을 드러낸 사건으로 평가된다.","wiki":"https://ko.wikipedia.org/wiki/%ED%99%8D%EA%B2%BD%EB%9E%98"},{"id":"nami","ko":"남이","en":"Nam I","alias":"남이","alt":["남이","남이의 옥사"],"fac":"martial","role":"세조 때 무신 · 남이의 옥사","appears":"생몰 1441–1468","sym":"🗡","blurb":"무과에 급제해 세조의 신임을 받았으나 예종 즉위 직후 옥사한 무신.","ability":"무과에 급제하고 세조의 신임을 받았으나, 예종 즉위 직후 반역 혐의로 처형됐다.","note":"‘남이의 옥사’는 예종 때 일어난 대표적 정치 사건이다.","wiki":"https://ko.wikipedia.org/wiki/%EB%82%A8%EC%9D%B4"},{"id":"kimokgyun","ko":"김옥균","en":"Kim Ok-gyun","alias":"옥균","alt":["김옥균","개화파","갑신정변"],"fac":"modern","role":"갑신정변 주도 · 개화파","appears":"생몰 1851–1894","sym":"🕯","blurb":"급진 개화파의 지도자. 갑신정변을 일으켰다.","ability":"갑신정변(1884)을 주도했고, 망명 중 상하이에서 암살됐다.","note":"‘개화의 선구자’와 ‘매국’ 논란 사이에 있는 인물.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%A5%EA%B7%A0"},{"id":"parkyeonghyo","ko":"박영효","en":"Park Yeong-hyo","alias":"춘고당","alt":["박영효","개화파"],"fac":"modern","role":"개화파 · 갑신정변","appears":"생몰 1861–1939","sym":"📜","blurb":"갑신정변의 주도자 중 하나로, 이후 개화 정책에 참여했다.","ability":"갑신정변(1884)을 주도했고, 일본 망명 뒤 귀국해 정부 요직을 지냈다.","note":"말년의 친일 행적으로 비판받는다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%95%EC%98%81%ED%9A%A8"},{"id":"hongyeongsik","ko":"홍영식","en":"Hong Yeong-sik","alias":"홍영식","alt":["홍영식","우정총국"],"fac":"modern","role":"갑신정변 · 개화파","appears":"생몰 1855–1884","sym":"📮","blurb":"우정국 개설을 이끈 개화파 관료. 갑신정변 실패로 피살됐다.","ability":"우정총국 총판으로 우정 사업을 시작했고, 갑신정변을 주도했다.","note":"정변이 3일 만에 무너지며 피살됐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%99%8D%EC%98%81%EC%8B%9D"},{"id":"jeonbongjun","ko":"전봉준","en":"Jeon Bong-jun","alias":"녹두장군","alt":["전봉준","녹두장군","동학농민운동"],"fac":"modern","role":"동학농민운동 지도자 · 녹두장군","appears":"생몰 1855–1895","sym":"🌱","blurb":"동학농민운동을 이끌어 ‘녹두장군’이라 불린 농민 지도자.","ability":"고부 농민봉기(1894) → 백산·황토현·전주성 점령 → 집강소 운영.","note":"우금치 전투 패배 후 체포돼 교수형을 당했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%84%EB%B4%89%EC%A4%80"},{"id":"choejeu","ko":"최제우","en":"Choe Je-u","alias":"수운","alt":["최제우","수운","동학"],"fac":"modern","role":"동학 창시자 · 수운","appears":"생몰 1824–1864","sym":"☯️","blurb":"동학을 창시한 종교 사상가.","ability":"1860년 ‘한울님’을 깨달아 동학을 창시했고, 《동경대전》을 남겼다.","note":"1864년 혹세무민 죄로 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%A0%9C%EC%9A%B0"},{"id":"choesihyeong","ko":"최시형","en":"Choe Si-hyeong","alias":"해월","alt":["최시형","해월"],"fac":"modern","role":"동학 제2대 교주 · 해월","appears":"생몰 1827–1898","sym":"📖","blurb":"최제우의 제자로 동학을 조직화하고 확산시킨 지도자.","ability":"동학 포교, 《동경대전》·《용담유사》 간행.","note":"1898년 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%8B%9C%ED%98%95"},{"id":"ahnjunhgeun","ko":"안중근","en":"An Jung-geun","alias":"안응칠","alt":["안중근","안응칠","하얼빈"],"fac":"modern","role":"을사의병 · 독립운동가","appears":"생몰 1879–1910","sym":"✊","blurb":"1909년 하얼빈에서 이토 히로부미를 저격한 독립운동가.","ability":"하얼빈 의거(1909), 옥중 《동양평화론》 저술.","note":"1910년 여순감옥에서 순국했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%95%88%EC%A4%91%EA%B7%BC"},{"id":"iwaneyong","ko":"이완용","en":"Yi Wan-yong","alias":"이완용","alt":["이완용","을사오적"],"fac":"modern","role":"을사오적 · 친일 정치인","appears":"생몰 1858–1926","sym":"🕷","blurb":"을사늑약을 체결한 ‘을사오적’의 대표 인물.","ability":"을사늑약(1905)을 체결하고 국권피탈에 협력했다.","note":"민족 반역자로 비판받는다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%99%84%EC%9A%A9"},{"id":"kimhongjip","ko":"김홍집","en":"Kim Hong-jip","alias":"김홍집","alt":["김홍집","갑오개혁"],"fac":"modern","role":"갑오개혁 총리","appears":"생몰 1842–1896","sym":"📜","blurb":"갑오개혁을 이끈 개화 정부의 총리.","ability":"제1·2차 갑오개혁을 추진했다.","note":"1896년 아관파천 뒤 정권에서 밀려났다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B9%80%ED%99%8D%EC%A7%91"},{"id":"seojaepil","ko":"서재필","en":"Seo Jae-pil","alias":"필립 제이슨","alt":["서재필","독립신문"],"fac":"modern","role":"독립협회 창립 · 개화사상가","appears":"생몰 1864–1951","sym":"🗽","blurb":"《독립신문》을 창간하고 독립협회를 이끈 개화사상가.","ability":"《독립신문》 창간(1896), 독립협회 창립(1896), 만민공동회.","note":"미국에 귀화해 의사로 활동했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9E%AC%ED%95%84"},{"id":"yugiljun","ko":"유길준","en":"Yu Kil-chun","alias":"유길준","alt":["유길준","서유견문"],"fac":"modern","role":"개화사상가 · 《서유견문》","appears":"생몰 1856–1914","sym":"📚","blurb":"《서유견문》을 쓴 개화사상가.","ability":"《서유견문》 저술(1895), 갑오개혁에 참여.","note":"친일 행적으로 비판받기도 한다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9C%A0%EA%B8%B8%EC%A4%80"},{"id":"minyeonghwan","ko":"민영환","en":"Min Yeong-hwan","alias":"민영환","alt":["민영환","을사조약"],"fac":"modern","role":"을사조약 반대 · 순국","appears":"생몰 1861–1905","sym":"🕯","blurb":"을사조약에 반대하다 자결한 대한제국의 대신.","ability":"을사조약 반대, 1905년 자결 순국.","note":"명성황후의 조카.","wiki":"https://ko.wikipedia.org/wiki/%EB%AF%BC%EC%98%81%ED%99%98"}];
+const RELS = [["taejo","jeongjong","throne","왕위 계승","태조가 물러나고 둘째 아들 이방과가 정종으로 즉위했다(1398).","e3"],["jeongjong","taejong","throne","왕위 계승","제2차 왕자의 난 뒤 동생 이방원에게 양위했다(1400).","e4"],["taejong","sejong","throne","왕위 계승","장남 양녕대군 대신 셋째 아들 충녕대군이 세자가 되어 즉위했다(1418).",""],["sejong","munjong","throne","왕위 계승","세종의 장남 문종이 즉위했다(1450).",""],["munjong","danjong","throne","왕위 계승","12세 단종이 문종의 뒤를 이어 즉위했다(1452).",""],["danjong","sejo","throne","왕위 계승(찬탈)","계유정난 뒤 세조가 조카 단종에게서 왕위를 빼앗았다(1455).","e6"],["sejo","yejong","throne","왕위 계승","세조의 차남 예종이 즉위했다(1468).",""],["yejong","seongjong","throne","왕위 계승","예종 사후 조카 성종(덕종의 아들)이 즉위했다(1469).",""],["seongjong","yeonsangun","throne","왕위 계승","성종의 아들 연산군이 즉위했다(1494).",""],["yeonsangun","jungjong","throne","왕위 계승","중종반정(1506)으로 연산군을 몰아내고 이복동생 진성대군이 중종이 됐다.","e11"],["jungjong","injong","throne","왕위 계승","인종이 중종의 뒤를 이어 즉위했다(1544).",""],["injong","myeongjong","throne","왕위 계승","인종 사후 이복동생 명종이 즉위했다(1545).","e13"],["myeongjong","seonjo","throne","왕위 계승","명종 사후 중종의 손자(덕흥대원군의 아들) 선조가 즉위했다(1567).",""],["seonjo","gwanghaegun","throne","왕위 계승","선조 사후 광해군이 즉위했다(1608).","e16"],["gwanghaegun","injo","throne","왕위 계승(반정)","인조반정(1623)으로 광해군이 폐위되고 능양군(인조)이 즉위했다.","e17"],["injo","hyojong","throne","왕위 계승","소현세자 사후 둘째 아들 봉림대군(효종)이 즉위했다(1649).",""],["hyojong","hyeonjong","throne","왕위 계승","효종 사후 아들 현종이 즉위했다(1659).",""],["hyeonjong","sukjong","throne","왕위 계승","현종 사후 아들 숙종이 즉위했다(1674).",""],["sukjong","gyeongjong","throne","왕위 계승","숙종 사후 장희빈 소생 경종이 즉위했다(1720).",""],["gyeongjong","yeongjo","throne","왕위 계승","경종 사후 이복동생 연잉군(영조)이 즉위했다(1724).",""],["yeongjo","jeongjo","throne","왕위 계승","영조 사후 손자 정조(사도세자의 아들)가 즉위했다(1776).","e24"],["jeongjo","sunjo","throne","왕위 계승","정조 사후 아들 순조가 즉위했다(1800).",""],["sunjo","heonjong","throne","왕위 계승","순조 사후 안동 김씨 세도의 손자 헌종이 8세에 즉위했다(1834).",""],["heonjong","cheoljong","throne","왕위 계승","헌종이 후사 없이 세상을 떠나 강화도에서 살던 왕족 철종이 즉위했다(1849).",""],["cheoljong","gojong","throne","왕위 계승","철종 사후 왕족 이재황(고종)이 12세에 즉위했다(1863).","e29"],["gojong","sunjong","throne","왕위 계승","1907년 헤이그 특사 후 고종이 퇴위하고 순종이 즉위했다.","e36"],["taejo","sinui","romance","원비","태조 이성계의 첫 아내. 정종·태종의 어머니.",""],["taejo","sindeok","romance","계비","개국 후 맞아들인 두 번째 왕비. 방석·방번의 어머니.",""],["sinui","jeongjong","family","모자","신의왕후 한씨는 정종의 어머니.",""],["sinui","taejong","family","모자","신의왕후 한씨는 태종의 어머니.",""],["taejo","taejong","family","부자","태조의 다섯째 아들 이방원이 태종이다.","e3"],["taejo","taejong","rival","왕위 다툼","이방원이 두 차례 왕자의 난을 일으켜 권력을 잡았다.","e3"],["sindeok","taejong","rival","계모와 의붓아들","방석 세자 책봉 갈등 끝에 제1차 왕자의 난으로 두 아들을 잃었다.","e3"],["sindeok","jeongdojeon","ally","정치적 협력","아들 방석을 세자로 올리기 위해 정도전과 손을 잡았다.","e3"],["taejo","jeongdojeon","ally","개국 파트너","태조를 도와 조선 건국을 설계한 재상.","e1"],["taejo","jojun","ally","개국공신","개국공신 1등으로 과전법을 실시했다.","e1"],["jeongdojeon","jojun","ally","개국 동지","조선 건국을 함께 이끈 개국공신.","e1"],["jeongdojeon","taejong","rival","정적","세자 방석을 지지해 이방원과 정면으로 맞섰고, 제1차 왕자의 난에서 살해됐다.","e3"],["taejong","haryun","ally","재상","태종의 왕권 강화를 보좌한 재상.",""],["haryun","jeongdojeon","rival","노선 갈등","정도전과 달리 이방원 편에 섰다.","e3"],["taejong","wonkyeong","romance","부부","이방원의 아내이자 세종의 어머니.",""],["wonkyeong","sejong","family","모자","원경왕후 민씨는 세종의 어머니.",""],["taejong","yangnyeong","family","부자","태종의 장남 양녕대군.",""],["taejong","sejong","family","부자","태종의 셋째 아들 충녕대군이 세종이다.",""],["yangnyeong","sejong","family","형제","양녕대군이 세자에서 물러나자 동생 충녕대군이 세자가 됐다.",""],["sejong","soheon","romance","부부","세종의 왕비 소헌왕후 심씨.",""],["soheon","munjong","family","모자","소헌왕후는 문종의 어머니.",""],["soheon","sejo","family","모자","소헌왕후는 수양대군(세조)의 어머니.",""],["sejong","munjong","family","부자","세종의 장남 문종.",""],["sejong","sejo","family","부자","세종의 둘째 아들 수양대군(세조).",""],["sejong","hwanghui","ally","재상","세종의 문화·정치를 이끈 영의정.",""],["sejong","maengsaseong","ally","재상","세종 때 재상으로 청백리.",""],["sejong","kimjongseo","ally","북방 개척","두만강을 넘어 6진을 개척하도록 맡긴 재상.","e5"],["sejong","jangyeongsil","ally","발탁","노비 출신 장영실을 발탁해 과학 기기를 만들게 했다.",""],["sejong","parkyeon","ally","음악 정비","아악 정비를 맡겼다.",""],["munjong","danjong","family","부자","문종의 외아들 단종.",""],["danjong","kimjongseo","ally","보호자","문종이 어린 단종을 김종서에게 부탁했다.","e6"],["sejo","jeonghui","romance","부부","세조의 왕비 정희왕후 윤씨.",""],["jeonghui","yejong","family","모자","정희왕후는 예종의 어머니.",""],["jeonghui","deokjong","family","모자","정희왕후는 덕종(의경세자)의 어머니.",""],["sejo","yejong","family","부자","세조의 차남 예종.",""],["sejo","deokjong","family","부자","세조의 장남 의경세자(덕종).",""],["sejo","hanmyeonghoe","ally","핵심 참모","수양대군의 책사로 계유정난을 주도했다.","e6"],["sejo","sinsukju","ally","집현전 동료","훈민정음 해례 공동 저자로 세조를 도왔다.","e6"],["hanmyeonghoe","sinsukju","ally","정치 동맹","세조를 함께 도운 공신.",""],["sejo","kimjongseo","rival","숙청","계유정난(1453) 때 김종서를 제거했다.","e6"],["sejo","nami","ally","무신","세조의 신임을 받은 무신.",""],["sejo","kimsiseup","rival","비판","김시습은 세조의 왕위 찬탈을 비판하고 관직을 거부했다.",""],["danjong","sejo","rival","유배와 사사","단종은 영월로 유배됐다가 세상을 떠났다.","e7"],["deokjong","insu","romance","부부","덕종(의경세자)의 왕비 인수대비 한씨.",""],["insu","seongjong","family","모자","성종의 어머니.",""],["seongjong","jeonghui","ally","할머니의 수렴청정","성종 즉위 초 정희왕후가 수렴청정했다.",""],["seongjong","kimjongjik","ally","발탁","성종이 김종직을 등용해 사림의 길을 열었다.",""],["seongjong","yunbi","romance","부부","성종의 계비 폐비 윤씨, 연산군의 어머니.",""],["yunbi","yeonsangun","family","모자","연산군의 어머니.",""],["seongjong","yeonsangun","family","부자","성종의 맏아들 연산군.",""],["seongjong","jungjong","family","부자","성종의 둘째 아들 진성대군(중종).",""],["kimjongjik","yeonsangun","rival","무오사화","《조의제문》이 무오사화의 원인이 됐다.","e9"],["yeonsangun","insu","family","조모·손자","인수대비는 연산군의 할머니이자 성종의 어머니.","e10"],["yeonsangun","yunbi","rival","모친의 사사","어머니 폐비 윤씨의 사약 사건을 빌미로 갑자사화를 일으켰다.","e10"],["jungjong","parkwonjong","ally","반정 동지","박원종 등이 중종반정으로 중종을 추대했다.","e11"],["jungjong","jokwangjo","ally","개혁 지지","중종이 조광조를 발탁해 개혁을 맡겼다.","e12"],["parkwonjong","jokwangjo","rival","정치 노선","조광조의 급진 개혁을 견제했다.","e12"],["jungjong","jangkyeong","romance","부부","중종의 둘째 왕비 장경왕후.",""],["jangkyeong","injong","family","모자","장경왕후는 인종의 어머니.",""],["jungjong","munjeong","romance","부부","중종의 셋째 왕비 문정왕후.",""],["munjeong","myeongjong","family","모자","문정왕후는 명종의 어머니.",""],["jungjong","injong","family","부자","중종의 아들 인종.",""],["jungjong","myeongjong","family","부자","중종의 아들 명종.",""],["injong","myeongjong","family","형제","인종과 명종은 이복 형제.",""],["munjeong","yunwonhyeong","family","남매","문정왕후의 동생 윤원형.",""],["yunwonhyeong","myeongjong","ally","외삼촌","을사사화로 외척 권력을 세웠다.","e13"],["myeongjong","insun","romance","부부","명종의 왕비 인순왕후.","e13"],["munjeong","myeongjong","ally","수렴청정","문정왕후가 명종을 대신해 8년간 수렴청정했다.","e13"],["insun","seonjo","ally","수렴청정","명종 사후 어린 선조를 대신해 잠시 수렴청정했다.",""],["seonjo","inmok","romance","부부","선조의 왕비 인목왕후.",""],["inmok","yeongchang","family","모자","인목왕후는 영창대군의 어머니.",""],["seonjo","yeongchang","family","부자","선조의 막내아들 영창대군.",""],["seonjo","gwanghaegun","family","부자","선조와 후궁 공빈 김씨 사이의 둘째 아들.",""],["gwanghaegun","inmok","rival","정치적 대립","계축옥사와 폐모살제로 인목왕후를 서궁에 유폐했다.","e16"],["gwanghaegun","yeongchang","rival","세자 다툼","영창대군을 유배 보내고 목숨을 빼앗았다.","e16"],["gwanghaegun","iicheom","ally","권신","광해군의 최측근으로 계축옥사·폐모살제를 주도했다.","e16"],["iicheom","inmok","rival","폐모","인목왕후 유폐를 주도했다.","e16"],["iicheom","yeongchang","rival","영창대군 제거","영창대군을 유배 보내는 데 앞장섰다.","e16"],["gwanghaegun","ihangbok","rival","정치 대립","계축옥사 뒤 이항복을 삭탈하고 유배 보냈다.","e16"],["gwanghaegun","heogyun","rival","숙청","광해군 정권 말년 반역 혐의로 허균을 처형했다.","e16"],["ihangbok","iicheom","rival","정치 대립","영창대군을 변호하며 광해군·이이첨과 대립했다.","e16"],["seonjo","ryuseongryong","ally","영의정","임진왜란을 총괄한 영의정.","e14"],["seonjo","iisunshin","ally","장수","임진왜란 때 이순신을 전라좌수사로 임명했다.","e14"],["seonjo","ihwang","ally","존숭","선조는 이황의 학문을 존중하고 등용했다.",""],["seonjo","iyi","ally","발탁","선조가 젊은 이이를 등용해 중용했다.",""],["seonjo","jeongcheol","ally","신임","선조 때 문신 정철.",""],["seonjo","ihangbok","ally","정승","선조 때 영의정을 지낸 이항복.",""],["ryuseongryong","iisunshin","ally","발탁·후원","류성룡이 이순신을 전라좌수사로 천거했다.","e14"],["iisunshin","wongyun","rival","모함","원균이 이순신을 모함해 백의종군하게 했다.","e15"],["iisunshin","gwakjaeu","ally","같은 편","수군과 의병으로 왜군을 함께 막았다.","e14"],["iisunshin","gwonryul","ally","임진왜란 3대 대첩","한산도·행주·진주대첩이 임진왜란 3대 대첩으로 꼽힌다.","e14"],["iisunshin","kimsimin","ally","임진왜란 3대 대첩","진주대첩과 한산도 대첩이 함께 꼽힌다.","e14"],["gwonryul","shinlip","ally","전쟁 초의 장군들","탄금대 참패 뒤 권율이 도원수로 전열을 정비했다.","e14"],["gwakjaeu","seonjo","ally","의병장","선조가 곽재우를 관군에 합류시켰다.","e14"],["seonjo","shinlip","ally","장군","탄금대에서 왜군을 막도록 파견했다.","e14"],["seonjo","wongyun","ally","장군","이순신 대신 수군통제사로 임명했다.","e15"],["ryuseongryong","jeongcheol","ally","동시대 문신","선조 때 함께 활약한 문신.",""],["injo","inhyeol","romance","부부","인조의 왕비 인열왕후.",""],["inhyeol","sohyeon","family","모자","인열왕후는 소현세자의 어머니.",""],["inhyeol","hyojong","family","모자","인열왕후는 봉림대군(효종)의 어머니.",""],["injo","sohyeon","family","부자","인조의 장남 소현세자.",""],["injo","hyojong","family","부자","인조의 둘째 아들 봉림대군(효종).",""],["sohyeon","hyojong","family","형제","소현세자가 요절한 뒤 동생 봉림대군이 효종이 됐다.",""],["injo","choemyeonggil","ally","주화파","병자호란 때 화의를 주장한 재상.","e19"],["injo","kimsangheon","ally","척화파","끝까지 항전을 주장한 대신.","e19"],["injo","imgyeongup","ally","장군","병자호란 때 청과 맞선 장군.","e19"],["choemyeonggil","kimsangheon","rival","주화 vs 척화","병자호란 때 화의와 항전을 두고 정면으로 대립했다.","e19"],["injo","igwal","rival","반정 공신 → 반란","인조반정 공신 이괄이 반란을 일으켜 대립했다.",""],["iicheom","injo","rival","반정","인조반정으로 처형됐다.","e17"],["gwanghaegun","injo","rival","폐위","인조반정으로 폐위됐다.","e17"],["hyojong","inseon","romance","부부","효종의 왕비 인선왕후.",""],["inseon","hyeonjong","family","모자","인선왕후는 현종의 어머니.",""],["hyojong","hyeonjong","family","부자","효종의 아들 현종.",""],["hyojong","songsiyeol","ally","북벌 파트너","송시열이 효종의 북벌을 보좌했다.",""],["hyojong","kimguk","ally","재상","효종 때 대동법을 확대한 재상.",""],["hyeonjong","myeongseong_k","romance","부부","현종의 왕비 명성왕후.",""],["myeongseong_k","sukjong","family","모자","명성왕후는 숙종의 어머니.",""],["hyeonjong","sukjong","family","부자","현종의 아들 숙종.",""],["hyeonjong","songsiyeol","ally","예송","기해예송에서 송시열을 서인 정권의 대신으로 중용했다.","e20"],["hyeonjong","heojeok","ally","남인 재상","남인 허적을 재상으로 중용했다.","e20"],["songsiyeol","songjungil","ally","서인 동지","송시열과 함께 서인을 이끈 학자.","e20"],["songsiyeol","heojeok","rival","예송·당쟁","예송논쟁에서 서인 송시열과 남인 허적이 대립했다.","e20"],["songjungil","heojeok","rival","예송·당쟁","기해예송에서 서인과 남인이 맞섰다.","e20"],["sukjong","inhyun","romance","부부","숙종의 계비 인현왕후.","e22"],["sukjong","huibin","romance","후궁","숙종의 총애를 받아 왕비까지 올랐다.","e22"],["huibin","gyeongjong","family","모자","희빈 장씨는 경종의 어머니.",""],["sukjong","gyeongjong","family","부자","숙종의 아들 경종.",""],["sukjong","sukbin","romance","후궁","숙종의 후궁 숙빈 최씨.",""],["sukbin","yeongjo","family","모자","숙빈 최씨는 영조의 어머니.",""],["sukjong","yeongjo","family","부자","숙종의 아들 영조.",""],["inhyun","huibin","rival","왕비 자리 다툼","장희빈과 인현왕후의 갈등은 기사환국·갑술환국으로 번졌다.","e22"],["sukjong","songsiyeol","rival","기사환국","기사환국(1689) 때 송시열에게 사약을 내렸다.","e22"],["sukjong","heojeok","rival","경신환국","경신환국(1680)으로 남인 허적을 제거했다.","e21"],["sukjong","kimseokju","ally","환국 주도","서인 김석주가 경신환국을 주도했다.","e21"],["kimseokju","heojeok","rival","정치 대립","경신환국으로 남인 정권을 몰아냈다.","e21"],["songsiyeol","kimseokju","ally","서인 동지","서인으로 함께 환국 정치를 이끌었다.","e21"],["myeongseong_k","heojeok","rival","경신환국","명성왕후가 남인을 몰아내는 데 앞장섰다.","e21"],["sukjong","kimmangjung","rival","유배","기사환국 때 김만중을 남해로 유배 보냈다.","e22"],["yeongjo","sado","family","부자","영조의 아들 사도세자.","e24"],["sado","jeongjo","family","부자","사도세자의 아들 정조.",""],["yeongjo","jeongjo","family","조부·손자","영조의 손자 정조가 즉위했다.","e25"],["jeongjo","hyegyeong","family","모자","정조의 어머니 혜경궁 홍씨.",""],["sado","hyegyeong","romance","부부","사도세자의 부인 혜경궁 홍씨.","e24"],["yeongjo","jeongsoon","romance","부부","영조의 계비 정순왕후.",""],["jeongsoon","jeongjo","rival","정치적 대립","정조의 개혁을 견제하고 정조 사후 수렴청정했다.",""],["yeongjo","iinjwa","rival","무신란","이인좌의 난(1728)을 진압했다.","e23"],["jeongjo","chaejegong","ally","개혁 파트너","정조가 채제공을 영의정으로 등용했다.",""],["jeongjo","honggukyeong","rival","권신","홍국영이 정조 즉위를 도왔지만 권력을 독점해 실각했다.",""],["jeongjo","jeongyakyong","ally","발탁","정조가 정약용을 중용했다.",""],["jeongjo","parkjega","ally","검서관 발탁","정조가 박제가를 규장각 검서관으로 발탁했다.",""],["jeongjo","ideokmu","ally","검서관 발탁","정조가 이덕무를 규장각 검서관으로 발탁했다.",""],["jeongjo","yudeukgong","ally","검서관 발탁","정조가 유득공을 규장각 검서관으로 발탁했다.",""],["jeongjo","kimgoldo","ally","화원","정조의 어명으로 궁중 그림을 그렸다.",""],["yeongjo","sado","rival","임오화변","영조가 아들 사도세자를 뒤주에 가둬 죽였다.","e24"],["sado","jeongjo","rival","아버지의 비극","사도세자의 죽음은 정조의 평생 화두가 됐다.","e24"],["jeongjo","sunjo","family","부자","정조의 아들 순조.",""],["sunjo","sunwon","romance","부부","순조의 왕비 순원왕후.",""],["sunwon","munjo","family","모자","순원왕후는 문조(효명세자)의 어머니.",""],["sunjo","munjo","family","부자","순조의 아들 문조(효명세자).",""],["munjo","heonjong","family","부자","문조의 아들 헌종.",""],["heonjong","sunwon","family","조모·손자","순원왕후가 어린 헌종의 수렴청정을 했다.",""],["cheoljong","sunwon","ally","수렴청정","순원왕후가 철종 즉위 초에도 수렴청정을 했다.",""],["sunjo","kimjosun","ally","장인·외척","김조순은 순조의 장인으로 세도정치를 시작했다.",""],["kimjosun","sunwon","family","부녀","순원왕후는 김조순의 딸.",""],["sunjo","honggyeongrae","rival","민란","홍경래의 난(1811)을 진압했다.","e27"],["sunjo","jeongyakyong","rival","신유박해 유배","1801년 신유박해로 정약용을 유배했다.","e26"],["sunjo","jeongyakjeon","rival","신유박해 유배","정약전도 흑산도로 유배됐다.","e26"],["sunjo","jeongsoon","rival","수렴청정","정순왕후의 수렴청정과 신유박해가 이어졌다.","e26"],["jeongyakyong","jeongyakjeon","family","형제","정약용의 형 정약전.",""],["jeongyakyong","parkjega","ally","실학 동지","시대를 대표하는 실학자.",""],["jeongyakyong","parkjiwon","ally","실학의 계보","박지원의 실학을 이어받았다.",""],["parkjiwon","parkjega","ally","북학파","박지원의 《열하일기》에 박제가가 감명을 받았다.",""],["parkjiwon","hongdaeyong","ally","북학 동지","청 문물에 관심을 가진 북학파 학자.",""],["parkjiwon","ideokmu","ally","문인 교류","같은 시대 문인으로 교류했다.",""],["parkjega","ideokmu","ally","검서관 동료","규장각 검서관으로 함께 일했다.",""],["parkjega","yudeukgong","ally","검서관 동료","규장각 검서관으로 함께 일했다.",""],["ideokmu","yudeukgong","ally","검서관 동료","규장각 검서관으로 함께 일했다.",""],["hongdaeyong","parkjega","ally","북학파","청의 문물을 배워야 한다고 주장했다.",""],["kimgoldo","sinyoonbok","ally","조선 후기 풍속화","김홍도와 신윤복은 조선 후기 풍속화의 쌍벽.",""],["seogyeongdeok","heogyun","ally","스승","허균이 서경덕의 문하에서 배웠다.",""],["ihwang","iyi","rival","사단칠정 논쟁","퇴계 이황과 율곡 이이는 사단칠정 논쟁으로 맞섰다.",""],["iyi","jeongcheol","ally","동시대 문신","선조 때 함께 활약했다.",""],["heogyun","seonjo","ally","문신","선조 때 문인이자 관료로 활동했다.",""],["kimjeonghui","sunjo","ally","신하","순조 때 관료와 학자로 활동했다.",""],["kimjeonghui","heonjong","rival","제주 유배","헌종 때 제주도로 유배돼 《세한도》를 그렸다.",""],["gojong","heungseon","family","부자","고종의 아버지 흥선대원군.","e29"],["gojong","myeongseong_h","romance","부부","고종의 왕비 명성황후.",""],["heungseon","myeongseong_h","rival","권력 다툼","대원군과 명성황후는 고종을 두고 권력을 다퉜다.",""],["gojong","sunjong","family","부자","고종의 아들 순종.",""],["sunjong","sunjeonghyo","romance","부부","순종의 계비 순정효황후.",""],["gojong","yeongchin","family","부자","고종의 아들 영친왕.",""],["gojong","deokhye","family","부녀","고종이 유달리 아낀 막내딸.",""],["myeongseong_h","minyeonghwan","family","조카","민영환은 명성황후의 조카.",""],["gojong","kimokgyun","rival","갑신정변","갑신정변(1884)으로 고종을 옮기려 했으나 3일 만에 실패했다.","e31"],["gojong","parkyeonghyo","rival","갑신정변","갑신정변을 주도했다.","e31"],["gojong","hongyeongsik","rival","갑신정변","갑신정변을 주도했다.","e31"],["kimokgyun","parkyeonghyo","ally","갑신정변 동지","갑신정변을 함께 주도했다.","e31"],["kimokgyun","hongyeongsik","ally","갑신정변 동지","갑신정변을 함께 주도했다.","e31"],["parkyeonghyo","hongyeongsik","ally","갑신정변 동지","갑신정변을 함께 주도했다.","e31"],["kimokgyun","seojaepil","ally","개화파 선후배","급진 개화파의 길을 함께 걸었다.",""],["parkyeonghyo","yugiljun","ally","개화사상","개화사상가로 함께 활동했다.",""],["gojong","jeonbongjun","rival","동학농민운동","동학농민운동(1894)을 진압하고 갑오개혁을 추진했다.","e32"],["jeonbongjun","choejeu","ally","동학 사상","동학농민운동은 최제우가 세운 동학의 영향을 받았다.",""],["choejeu","choesihyeong","ally","제자·2대 교주","최시형은 최제우의 제자로 동학을 이어받았다.",""],["jeonbongjun","choesihyeong","ally","동학 지도부","동학 제2대 교주 최시형이 농민군을 지원했다.","e32"],["gojong","choejeu","rival","동학 박해","1864년 최제우를 혹세무민 죄로 처형했다.",""],["gojong","yugiljun","ally","개화 정책","갑오개혁 때 개화파 관료로 참여했다.","e32"],["gojong","minyeonghwan","ally","대신","을사조약에 반대하다 자결했다.","e35"],["gojong","iwaneyong","rival","을사늑약","을사늑약(1905)을 체결한 을사오적의 대표.","e35"],["gojong","kimhongjip","ally","총리","갑오개혁을 이끈 총리.","e32"],["minyeonghwan","iwaneyong","rival","을사조약","을사조약에 반대해 자결한 민영환과 조약을 체결한 이완용.","e35"],["ahnjunhgeun","iwaneyong","rival","친일·항일의 대조","을사늑약을 체결한 이완용과 정반대 길을 걸었다.","e35"],["ahnjunhgeun","gojong","ally","항일 의거","1909년 하얼빈에서 이토 히로부미를 저격했다.","e36"],["seojaepil","yugiljun","ally","개화사상","개화사상을 함께 펼쳤다.",""],["sunjo","heonjong","family","조부·손자","순조와 헌종은 할아버지와 손자.",""],["heonjong","sunwon","ally","수렴청정","순원왕후가 헌종의 수렴청정을 했다.",""],["jeongyakyong","heogyun","ally","실학 선후배","허균의 문학과 실학 사상을 이어받았다고 평가된다.",""],["kimjeonghui","parkjiwon","ally","실학 계보","북학파 실학의 영향을 이어받았다.",""]];
+const EVENTS = [{"id":"e1","year":"1392","era":"태조~세종","title":"조선 건국","sum":"고려 말 무신 이성계가 위화도에서 회군해 권력을 잡고, 1392년 조선을 세웠다.","bg":"고려 말 왜구와 홍건적의 침입으로 왕조의 통치력이 흔들렸다. 이성계는 황산·개경 대첩 등에서 왜구를 물리치며 군사적 명성을 얻었고, 최영과 함께 요동 정벌에 나섰다가 위화도에서 회군(1388)해 정권을 장악했다.","flow":"이성계는 최영을 제거하고 우왕·창왕을 폐한 뒤 1392년 7월 공양왕에게서 왕위를 넘겨받아 국호를 ‘조선’으로 정했다. 정도전·조준 등 개국공신이 새 국가의 제도를 설계했고, 도읍은 개경에서 한양으로 옮겨졌다(1394).","result":"500여 년 이어지는 조선 왕조가 시작됐고, 성리학 중심의 통치 이념과 《경국대전》으로 이어지는 법제가 마련되기 시작했다.","note":"위화도 회군은 1388년, 조선 건국은 1392년이다.","people":["taejo","jeongdojeon","jojun","sinui","sindeok"],"links":[{"t":"조선 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%84%A0"},{"t":"위화도 회군 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9C%84%ED%99%94%EB%8F%84_%ED%9A%8C%EA%B5%B0"}]},{"id":"e2","year":"1394","era":"태조~세종","title":"한양 천도","sum":"태조가 개경에서 한양으로 도읍을 옮겨 조선 500년의 터전을 잡았다.","bg":"개경은 고려의 옛 도읍이자 권문세족의 뿌리가 깊었다. 새 왕조는 구세력의 영향을 줄이고 한반도 중심에 자리한 한양을 새 도읍으로 골랐다.","flow":"정도전 등이 궁궐과 종묘·사직을 설계했고, 1394년 한양으로 천도가 단행됐다. 이후 한양은 성곽과 4대문, 5부 방리로 정비됐다.","result":"한양은 조선의 정치·경제·문화 중심지로 자리 잡았고, 지금의 서울로 이어졌다.","note":"한양 천도는 1394년이며, 이듬해 경복궁이 완성됐다.","people":["taejo","jeongdojeon","haryun"],"links":[{"t":"한양 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%9C%EC%96%91"},{"t":"경복궁 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B2%BD%EB%B3%B5%EA%B6%81"}]},{"id":"e3","year":"1398","era":"태조~세종","title":"제1차 왕자의 난","sum":"이방원이 정도전과 세자 방석을 제거해 권력을 장악한 사건.","bg":"태조는 계비 신덕왕후 소생 방석을 세자로 올렸다. 정도전은 방석을 지지하며 이방원 등 공신들의 권력을 견제하려 했다.","flow":"1398년 8월 이방원이 사병을 이끌고 정도전·방석·방번을 습격해 죽였다. 신덕왕후의 세력이 무너지자 이방원은 둘째 형 이방과를 세자로 추대했다.","result":"태조는 상왕으로 물러났고 정종이 즉위했다. 이방원은 실권을 잡고 1400년 태종이 됐다.","note":"두 차례 왕자의 난(1398·1400)은 조선 초 왕권 다툼의 대표 사건이다.","people":["taejo","taejong","jeongdojeon","sindeok","jeongjong"],"links":[{"t":"제1차 왕자의 난 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A0%9C1%EC%B0%A8_%EC%99%95%EC%9E%90%EC%9D%98_%EB%82%9C"},{"t":"정도전 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A0%95%EB%8F%84%EC%A0%84"}]},{"id":"e4","year":"1400","era":"태조~세종","title":"제2차 왕자의 난","sum":"이방원이 넷째 형 회안대군 이방간을 꺾고 왕위에 오르는 길을 열었다.","bg":"정종 즉위 뒤 이방원과 넷째 형 회안대군 이방간 사이에 권력 다툼이 벌어졌다.","flow":"1400년 이방간이 이방원을 공격했으나 패해 유배됐다. 정종은 이방원에게 왕위를 넘겼다.","result":"태종이 즉위해 사병 혁파와 관제 개혁으로 왕권을 강화했다.","note":"제2차 왕자의 난은 1400년이다.","people":["taejong","jeongjong","haryun"],"links":[{"t":"제2차 왕자의 난 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A0%9C2%EC%B0%A8_%EC%99%95%EC%9E%90%EC%9D%98_%EB%82%9C"}]},{"id":"e5","year":"1443–1446","era":"태조~세종","title":"훈민정음 창제·반포","sum":"세종이 백성을 위해 한글을 창제(1443)하고 반포(1446)했다.","bg":"조선의 공식 문자는 한자였고, 백성은 배우기 어려워 자신의 뜻을 글로 적기 어려웠다. 세종은 말과 글을 쉽게 적을 수 있도록 새 문자를 만들었다.","flow":"1443년 훈민정음을 창제하고 1446년 반포했다. 집현전 학자들이 《훈민정음 해례》를 지어 원리와 사용법을 설명했다.","result":"한글이 만들어지며 문자 생활이 넓어졌고, 오늘날까지 한국어를 적는 기본 문자가 됐다.","note":"《훈민정음》은 1997년 유네스코 세계기록유산으로 등재됐다.","people":["sejong","soheon","sinsukju"],"links":[{"t":"훈민정음 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%9B%88%EB%AF%BC%EC%A0%95%EC%9D%8C"},{"t":"세종 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%84%B8%EC%A2%85"}]},{"id":"e6","year":"1453","era":"세조~연산군","title":"계유정난","sum":"수양대군이 김종서 등을 제거하고 권력을 장악한 사건.","bg":"문종 사후 12세 단종이 즉위했다. 왕실의 어른 수양대군과 대신 김종서 세력이 대립했다.","flow":"1453년 수양대군이 한명회·신숙주 등의 도움을 받아 김종서 등을 제거하고 실권을 장악했다. 단종은 1455년 수양대군에게 왕위를 넘겼다.","result":"세조가 즉위했고, 1456년 단종 복위를 꾀한 사육신이 처형됐다.","note":"계유정난은 1453년, 세조 즉위는 1455년이다.","people":["sejo","danjong","kimjongseo","hanmyeonghoe","sinsukju"],"links":[{"t":"계유정난 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B3%84%EC%9C%A0%EC%A0%95%EB%82%9C"}]},{"id":"e7","year":"1456","era":"세조~연산군","title":"사육신의 단종 복위 운동","sum":"단종을 다시 세우려던 사육신이 처형된 사건.","bg":"세조 즉위 뒤에도 단종을 지지하는 신하가 많았다. 성삼문·박팽년 등 집현전 학자들이 단종 복위를 모의했다.","flow":"1456년 모의가 발각돼 성삼문·박팽년·하위지·이개·유성원·김문기 등이 처형됐다. 단종은 1457년 노산군으로 강등되어 영월로 유배됐다.","result":"단종은 유배지에서 세상을 떠났고, 사육신·생육신은 조선 후기까지 충절의 상징이 됐다.","note":"단종은 1698년(숙종)에 복위됐다.","people":["danjong","sejo","kimsiseup"],"links":[{"t":"사육신 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%82%AC%EC%9C%A1%EC%8B%A0"},{"t":"단종 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%8B%A8%EC%A2%85"}]},{"id":"e8","year":"1485","era":"세조~연산군","title":"《경국대전》 반포","sum":"조선의 기본 법전 《경국대전》이 완성·반포됐다.","bg":"조선은 건국 초부터 성리학적 통치 질서를 담은 법전을 만들려 했다. 세조 때 편찬이 시작돼 예종·성종 때 수정을 거쳤다.","flow":"1485년(성종 16) 《경국대전》이 완성되어 반포됐다. 이·호·예·병·형·공 6전 체제로 행정·재정·군사·형벌을 규정했다.","result":"조선 후기까지 기본 법전으로 쓰였고, 《속대전》·《대전통편》으로 이어졌다.","note":"경국대전 반포는 성종 16년(1485)이다.","people":["seongjong","insu","jeonghui","hanmyeonghoe"],"links":[{"t":"경국대전 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B2%BD%EA%B5%AD%EB%8C%80%EC%A0%84"}]},{"id":"e9","year":"1498","era":"세조~연산군","title":"무오사화","sum":"연산군이 김종직의 《조의제문》을 빌미로 사림을 숙청했다.","bg":"성종 때 등용된 사림은 훈구 공신의 비리를 비판했다. 김종직은 세조 즉위를 비판하는 《조의제문》을 지었고, 그의 제자들이 훈구를 공격했다.","flow":"연산군은 《조의제문》을 문제 삼아 김종직의 제자들을 처형하고 김종직의 시신을 파헤치게 했다.","result":"사림이 크게 위축됐다가 중종 때 다시 등용됐고, 갑자사화로 이어졌다.","note":"사화는 무오·갑자·기묘·을사 네 차례 일어났다.","people":["yeonsangun","kimjongjik","insu"],"links":[{"t":"무오사화 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%AC%B4%EC%98%A4%EC%82%AC%ED%99%94"},{"t":"김종직 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A2%85%EC%A7%81"}]},{"id":"e10","year":"1504","era":"세조~연산군","title":"갑자사화","sum":"연산군이 어머니 폐비 윤씨의 사약 사건을 빌미로 대숙청을 벌였다.","bg":"연산군은 폐비 윤씨의 죽음에 관련된 사람들을 처벌하려 했다. 폐비 윤씨는 성종 때 폐출된 뒤 사약을 받았다.","flow":"1504년 연산군은 폐비 윤씨 사사에 관련된 신하와 후궁들을 처형하고, 인수대비 등의 묘호를 낮췄다.","result":"조정이 공포에 빠졌고, 1506년 중종반정의 명분이 됐다.","note":"연산군은 갑자사화 뒤 집현전과 성균관을 없앴다.","people":["yeonsangun","yunbi","insu"],"links":[{"t":"갑자사화 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B0%91%EC%9E%90%EC%82%AC%ED%99%94"}]},{"id":"e11","year":"1506","era":"중종~명종","title":"중종반정","sum":"박원종·성희안 등이 연산군을 폐위하고 중종을 세웠다.","bg":"연산군의 폭정과 갑자사화로 신하들의 불만이 쌓였다. 훈구 세력이 반정을 계획했다.","flow":"1506년 9월 박원종·성희안 등이 군사를 이끌고 궁에 들어가 연산군을 폐위하고 성종의 둘째 아들 진성대군을 중종으로 세웠다.","result":"중종반정으로 연산군 시대가 끝나고 사림이 다시 등용되기 시작했다.","note":"중종반정은 1506년이며, 반정공신의 세력이 커져 새 갈등이 생겼다.","people":["jungjong","yeonsangun","parkwonjong"],"links":[{"t":"중종반정 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A4%91%EC%A2%85%EB%B0%98%EC%A0%95"}]},{"id":"e12","year":"1519","era":"중종~명종","title":"기묘사화","sum":"중종이 조광조 등 개혁파 사림을 숙청했다.","bg":"중종은 조광조를 발탁해 현량과·소격서 폐지·향약 등 개혁을 추진했다. 훈구 세력은 개혁에 반발했다.","flow":"훈구 대신들이 ‘주초위왕’ 필화 사건을 빌미로 조광조를 공격했고, 중종은 조광조 등 사림을 처형하고 유배했다.","result":"개혁이 좌절되고 사림은 다시 위축됐다.","note":"기묘사화로 조광조는 사약을 받았다.","people":["jungjong","jokwangjo","parkwonjong"],"links":[{"t":"기묘사화 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B8%B0%EB%AC%98%EC%82%AC%ED%99%94"},{"t":"조광조 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A1%B0%EA%B4%91%EC%A1%B0"}]},{"id":"e13","year":"1545","era":"중종~명종","title":"을사사화","sum":"문정왕후와 윤원형이 외척 세력을 앞세워 사림을 숙청했다.","bg":"인종 사후 어린 명종이 즉위하자 문정왕후가 수렴청정했다. 외척 윤원형은 사림의 견제를 받고 있었다.","flow":"1545년 윤원형 등은 사림이 어린 임금을 해치려 한다는 죄명을 씌워 윤임 등과 사림을 대거 처형했다.","result":"외척 세력이 권력을 장악했고, 문정왕후·윤원형의 세도가 이어졌다.","note":"을사사화는 1545년이다.","people":["myeongjong","munjeong","yunwonhyeong","insun"],"links":[{"t":"을사사화 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9D%84%EC%82%AC%EC%82%AC%ED%99%94"},{"t":"문정왕후 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%AC%B8%EC%A0%95%EC%99%95%ED%9B%84"}]},{"id":"e14","year":"1592","era":"선조~인조","title":"임진왜란 발발","sum":"일본의 조선 침략으로 7년 전쟁이 시작됐다.","bg":"도요토미 히데요시가 일본을 통일한 뒤 조선 침략을 결심했다. 조선은 전쟁 준비가 미흡한 상태였다.","flow":"1592년 4월 왜군이 부산에 상륙해 20일 만에 한양을 점령했다. 선조는 의주로 피란했고, 이순신 수군이 한산도 대첩 등으로 바다를 지켰다. 곽재우·김시민 등 의병이 전국에서 일어났다.","result":"명의 참전과 이순신의 수군 활약으로 전세가 뒤집혔고, 1598년 왜군이 철수했다.","note":"임진왜란·정유재란을 합해 ‘7년 전쟁’이라 부른다.","people":["seonjo","iisunshin","ryuseongryong","gwonryul","shinlip","gwakjaeu","kimsimin","wongyun"],"links":[{"t":"임진왜란 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9E%84%EC%A7%84%EC%99%9C%EB%9E%80"},{"t":"이순신 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%88%9C%EC%8B%A0"}]},{"id":"e15","year":"1597–1598","era":"선조~인조","title":"명량·노량대첩","sum":"이순신이 13척 배로 명량에서 왜선을 꺾고, 노량에서 전사했다.","bg":"칠천량 해전(1597) 패배로 조선 수군이 거의 전멸했고, 이순신은 다시 수군통제사로 임명됐다.","flow":"1597년 명량에서 적은 배로 왜선 수백 척을 격파했다. 1598년 노량 해전에서 왜군 퇴로를 막다가 총에 맞아 전사했다.","result":"왜군의 퇴로가 끊겨 전쟁이 끝났다.","note":"명량대첩은 12척의 전투 선박으로 330여 척을 이긴 해전으로 유명하다.","people":["iisunshin","wongyun","gwonryul","seonjo"],"links":[{"t":"명량 해전 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%AA%85%EB%9F%89_%ED%95%B4%EC%A0%84"},{"t":"노량 해전 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%85%B8%EB%9F%89_%ED%95%B4%EC%A0%84"}]},{"id":"e16","year":"1608–1618","era":"선조~인조","title":"광해군 즉위와 폐모살제","sum":"광해군이 즉위 후 인목왕후와 영창대군을 제거했다.","bg":"선조 사후 광해군이 즉위했지만 인목왕후는 영창대군을 세자로 밀었다. 광해군은 전후 복구와 명·청 사이 중립 외교에 힘썼다.","flow":"1613년 계축옥사로 영창대군이 강화도로 유배됐고, 1618년 이이첨 등이 인목왕후를 서궁에 유폐했다.","result":"광해군의 명분이 약해지며 인조반정(1623)의 빌미가 됐다.","note":"광해군 때 대동법과 양전 사업이 시작됐다.","people":["gwanghaegun","inmok","yeongchang","iicheom","ihangbok","heogyun"],"links":[{"t":"계축옥사 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B3%84%EC%B6%95%EC%98%A5%EC%82%AC"},{"t":"광해군 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B4%91%ED%95%B4%EA%B5%B0"}]},{"id":"e17","year":"1623","era":"선조~인조","title":"인조반정","sum":"서인 세력이 광해군을 폐위하고 인조를 세웠다.","bg":"광해군 정권의 폐모살제와 이이첨의 권세에 대한 불만이 서인 세력 사이에 커졌다.","flow":"1623년 김류·이귀·이괄 등 서인 세력이 군사를 이끌고 반정해 광해군을 폐위하고 능양군을 인조로 세웠다.","result":"인조가 즉위했지만 반정 공신 간 갈등으로 이괄의 난(1624)이 일어났다.","note":"인조반정은 1623년이다.","people":["injo","gwanghaegun","iicheom","igwal"],"links":[{"t":"인조반정 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%A1%B0%EB%B0%98%EC%A0%95"},{"t":"인조 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%A1%B0"}]},{"id":"e18","year":"1627","era":"선조~인조","title":"정묘호란","sum":"후금이 조선을 침공해 화의가 체결됐다.","bg":"명은 후금을 견제하려 조선에 원병을 요청했고, 후금은 그 불만으로 침공했다.","flow":"1627년 아민이 이끄는 후금군이 의주를 침공해 정주·안주를 점령했고, 조선은 화의를 맺었다.","result":"정묘호란 뒤에도 후금과의 긴장이 계속돼 병자호란(1636)으로 이어졌다.","note":"정묘호란은 1627년이다.","people":["injo","imgyeongup","choemyeonggil","kimsangheon"],"links":[{"t":"정묘호란 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A0%95%EB%AC%98%ED%98%B8%EB%9E%80"}]},{"id":"e19","year":"1636–1637","era":"선조~인조","title":"병자호란","sum":"청 태종이 조선을 침공해 삼전도에서 항복을 받아냈다.","bg":"후금이 국호를 청으로 바꾸고 황제를 칭하자 조선은 명에 대한 의리를 지키며 거부했다.","flow":"1636년 12월 청 태종이 10만 군으로 침공해 한양을 점령하고 남한산성을 포위했다. 1637년 1월 인조가 삼전도에서 청에 항복했다.","result":"조선은 청의 제후국이 됐고, 소현세자 등이 볼모로 청에 끌려갔다. 북벌론이 대두했다.","note":"병자호란은 1636년 12월부터 1637년 1월까지 이어졌다.","people":["injo","choemyeonggil","kimsangheon","imgyeongup","sohyeon","hyojong","inhyeol"],"links":[{"t":"병자호란 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%B3%91%EC%9E%90%ED%98%B8%EB%9E%80"},{"t":"남한산성 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%82%A8%ED%95%9C%EC%82%B0%EC%84%B1"}]},{"id":"e20","year":"1659–1674","era":"효종~숙종","title":"예송논쟁","sum":"왕실의 상복 기간을 두고 서인과 남인이 정면으로 맞선 논쟁.","bg":"효종 승하 후 자의대비의 상복 기간 등 예법 해석을 두고 서인과 남인이 갈렸다.","flow":"1659년 기해예송에서 서인(송시열)이 승리했고, 1674년 갑인예송에서는 남인이 승리했다.","result":"예송은 예법 논쟁을 넘어 정권 다툼으로 번져 환국 정치의 씨앗이 됐다.","note":"예송논쟁은 1659년과 1674년 두 차례 일어났다.","people":["hyeonjong","songsiyeol","songjungil","heojeok","myeongseong_k"],"links":[{"t":"예송논쟁 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%98%88%EC%86%A1%EB%85%BC%EC%9F%81"}]},{"id":"e21","year":"1680","era":"효종~숙종","title":"경신환국","sum":"숙종이 남인 정권을 몰아내고 서인을 다시 등용한 환국.","bg":"숙종 즉위 초에는 남인 허적이 집권했고, 남인이 서인을 대거 숙청했다.","flow":"1680년 서인 김석주 등이 남인의 역모를 고발해 허적 등을 제거하고 서인 정권을 세웠다.","result":"남인이 몰락했지만 서인은 다시 노론·소론으로 갈렸다.","note":"환국은 1680·1689·1694년 세 차례 큰 변화가 일어났다.","people":["sukjong","heojeok","kimseokju","myeongseong_k"],"links":[{"t":"경신환국 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%8B%A0%ED%99%98%EA%B5%AD"}]},{"id":"e22","year":"1689–1694","era":"효종~숙종","title":"기사환국·갑술환국","sum":"인현왕후 폐위와 복위를 둘러싸고 장희빈과 남인이 득세했다가 몰락했다.","bg":"숙종은 인현왕후를 폐위하고 장희빈을 왕비로 세우려 했다. 남인도 이를 지지했다.","flow":"1689년 기사환국으로 인현왕후가 폐위되고 송시열이 사약을 받았다. 1694년 갑술환국으로 인현왕후가 복위되고 남인이 다시 몰락했다.","result":"1701년 인현왕후 사후 장희빈이 사사됐다.","note":"기사환국은 1689년, 갑술환국은 1694년이다.","people":["sukjong","inhyun","huibin","songsiyeol","kimmangjung"],"links":[{"t":"기사환국 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%82%AC%ED%99%98%EA%B5%AD"},{"t":"갑술환국 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B0%91%EC%88%A0%ED%99%98%EA%B5%AD"}]},{"id":"e23","year":"1728","era":"경종~정조","title":"이인좌의 난","sum":"소론과 남인 일부가 영조에 반대해 일으킨 반란.","bg":"경종과 영조의 왕위 계승을 둘러싸고 노론·소론의 갈등이 커졌다.","flow":"1728년 이인좌 등이 거병해 청주·충주 등을 점령했으나 관군에 진압됐다.","result":"영조는 반란을 계기로 왕권을 강화하고 탕평책을 추진했다.","note":"이인좌의 난은 1728년(영조 4)이다.","people":["yeongjo","iinjwa"],"links":[{"t":"이인좌의 난 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9D%B8%EC%A2%8C%EC%9D%98_%EB%82%9C"}]},{"id":"e24","year":"1762","era":"경종~정조","title":"임오화변","sum":"영조가 아들 사도세자를 뒤주에 가둬 죽인 사건.","bg":"사도세자와 노론·소론의 갈등, 영조와의 불화가 깊어졌다.","flow":"1762년 영조는 사도세자를 뒤주에 가둬 8일 만에 죽게 했다.","result":"사도세자의 아들 정조가 즉위했으나, 그 죽음을 둘러싼 당쟁이 계속됐다.","note":"사도세자는 1899년(고종)에 ‘장조’로 추존됐다.","people":["yeongjo","sado","hyegyeong","jeongjo"],"links":[{"t":"사도세자 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%82%AC%EB%8F%84%EC%84%B8%EC%9E%90"},{"t":"임오화변 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9E%84%EC%98%A4%ED%99%94%EB%B3%80"}]},{"id":"e25","year":"1776","era":"경종~정조","title":"정조 즉위와 규장각","sum":"정조가 즉위해 규장각을 세우고 개혁 정치를 시작했다.","bg":"정조는 사도세자의 아들로 할아버지 영조 뒤를 이었다. 노론 세도와 당쟁을 넘어서려 했다.","flow":"1776년 규장각을 설치하고 정약용·박제가·이덕무 등 실학자를 등용했다. 수원 화성을 짓고(1794–1796) 장용영을 두었다.","result":"조선 후기 개혁 정치가 정점에 이르렀지만, 1800년 정조 사후 세도정치가 시작됐다.","note":"정조는 1800년 갑작스럽게 세상을 떠났다.","people":["jeongjo","chaejegong","honggukyeong","jeongyakyong","parkjega","ideokmu","yudeukgong","kimgoldo"],"links":[{"t":"정조 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A0%95%EC%A1%B0"},{"t":"규장각 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B7%9C%EC%9E%A5%EA%B0%81"}]},{"id":"e26","year":"1801","era":"순조~순종","title":"신유박해","sum":"순조 초 천주교를 탄압한 박해로 정약용 등이 유배됐다.","bg":"정조 사후 정순왕후의 수렴청정 아래 천주교를 ‘사학’으로 규정하고 탄압했다.","flow":"1801년 이승훈·정약종 등이 처형되고, 정약용은 강진으로, 정약전은 흑산도로 유배됐다.","result":"천주교는 탄압 속에 지하 신앙으로 이어졌다.","note":"신유박해는 1801년(순조 1)이다.","people":["sunjo","jeongsoon","jeongyakyong","jeongyakjeon","kimjosun"],"links":[{"t":"신유박해 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%9C%A0%EB%B0%95%ED%95%B4"}]},{"id":"e27","year":"1811","era":"순조~순종","title":"홍경래의 난","sum":"평안도 차별과 세도정치에 맞서 농민과 상인들이 봉기했다.","bg":"평안도는 지역 차별과 세도정치의 부패로 불만이 컸다.","flow":"1811년 홍경래 등이 가산에서 봉기해 청천강 이북을 장악하고 평양을 공격했다.","result":"이듬해 진압됐지만 세도정치의 모순을 드러냈다.","note":"홍경래의 난은 1811년이다.","people":["sunjo","honggyeongrae","kimjosun"],"links":[{"t":"홍경래의 난 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%99%8D%EA%B2%BD%EB%9E%98%EC%9D%98_%EB%82%9C"}]},{"id":"e28","year":"1860–1862","era":"순조~순종","title":"동학 창시와 임술농민봉기","sum":"최제우가 동학을 창시(1860)하고, 임술농민봉기(1862)가 일어났다.","bg":"삼정의 문란과 세도정치의 폐해로 농민의 삶이 무너졌다. 최제우는 1860년 ‘한울님’을 깨달아 동학을 세웠다.","flow":"1862년 진주에서 백낙신의 착취에 맞선 농민봉기가 일어나 전국으로 퍼졌다. 정부는 삼정이정청을 설치했다.","result":"동학은 최시형으로 이어져 1894년 동학농민운동의 바탕이 됐다.","note":"임술농민봉기는 1862년이다.","people":["cheoljong","choejeu","choesihyeong"],"links":[{"t":"동학 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%8F%99%ED%95%99"},{"t":"임술농민봉기 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9E%84%EC%88%A0%EB%86%8D%EB%AF%BC%EB%B4%89%EA%B8%B0"}]},{"id":"e29","year":"1863–1866","era":"순조~순종","title":"흥선대원군 집권과 병인양요","sum":"고종 즉위로 흥선대원군이 집권하고, 병인양요(1866)가 일어났다.","bg":"철종 사후 12세 고종이 즉위하자 아버지 흥선대원군이 정사를 맡았다. 그는 서원 철폐와 경복궁 중건을 추진했다.","flow":"1864년 최제우가 처형됐고, 1866년 병인박해와 병인양요(프랑스군의 강화도 침입)가 일어났다.","result":"대원군은 척화비를 세워 외세를 배척했지만, 1873년 명성황후 세력에 밀려 실각했다.","note":"병인양요는 1866년이다.","people":["gojong","heungseon","myeongseong_h","choejeu","choesihyeong"],"links":[{"t":"흥선대원군 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%9D%A5%EC%84%A0%EB%8C%80%EC%9B%90%EA%B5%B0"},{"t":"병인양요 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%B3%91%EC%9D%B8%EC%96%91%EC%9A%94"}]},{"id":"e30","year":"1876","era":"순조~순종","title":"강화도 조약","sum":"일본의 강요로 체결된 조선 최초의 근대적 조약.","bg":"운요호 사건(1875)을 빌미로 일본이 개항을 요구했다. 흥선대원군은 실각하고 명성황후 세력이 집권했다.","flow":"1876년 강화도에서 강화도 조약(조일수호조규)이 체결되어 부산·원산·인천이 개항됐다.","result":"조선이 문을 열면서 개화와 척사의 갈등이 시작됐다.","note":"강화도 조약은 1876년 2월이다.","people":["gojong","myeongseong_h","heungseon"],"links":[{"t":"강화도 조약 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B0%95%ED%99%94%EB%8F%84_%EC%A1%B0%EC%95%BD"}]},{"id":"e31","year":"1884","era":"순조~순종","title":"갑신정변","sum":"김옥균·박영효 등 급진 개화파가 3일간 정권을 잡은 쿠데타.","bg":"개화파는 청의 간섭과 보수 세력의 정체에 불만을 품었다. 임오군란(1882) 뒤 청의 영향력이 커졌다.","flow":"1884년 12월 김옥균·박영효·홍영식 등이 우정총국 개국 축하연을 틈타 정변을 일으켰다. 고종을 옮기고 개화 정부를 세웠으나 청군의 개입으로 3일 만에 무너졌다.","result":"개화파 지도자들이 망명했고, 청의 간섭이 더 강해졌다.","note":"갑신정변은 1884년이다.","people":["gojong","kimokgyun","parkyeonghyo","hongyeongsik","myeongseong_h"],"links":[{"t":"갑신정변 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B0%91%EC%8B%A0%EC%A0%95%EB%B3%80"}]},{"id":"e32","year":"1894","era":"순조~순종","title":"동학농민운동과 갑오개혁","sum":"동학농민운동이 일어난 해에 갑오개혁이 단행됐다.","bg":"고부 군수 조병갑의 착취로 1894년 전봉준이 봉기했다. 정부는 청군을 요청했고, 일본도 군대를 보냈다.","flow":"농민군은 황토현·전주성에서 승리하고 집강소를 운영했다. 일본의 경복궁 침입을 계기로 다시 봉기했으나 우금치에서 패했다. 정부는 갑오개혁을 추진했다.","result":"동학농민운동은 실패했지만 신분제 폐지 등 사회 변화의 바탕이 됐다.","note":"동학농민운동은 1894년(고종 31)이다.","people":["gojong","jeonbongjun","choesihyeong","kimhongjip","yugiljun","myeongseong_h"],"links":[{"t":"동학 농민 운동 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%8F%99%ED%95%99_%EB%86%8D%EB%AF%BC_%EC%9A%B4%EB%8F%99"},{"t":"갑오개혁 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B0%91%EC%98%A4%EA%B0%9C%ED%98%81"}]},{"id":"e33","year":"1895–1896","era":"순조~순종","title":"을미사변과 아관파천","sum":"일본 낭인들이 명성황후를 살해하고, 고종이 러시아 공사관으로 피신했다.","bg":"갑오개혁 뒤 친일 정부가 세워졌고, 명성황후는 러시아를 끌어들여 일본을 견제하려 했다.","flow":"1895년 10월 일본 낭인과 내부 세력이 경복궁에 난입해 명성황후를 살해했다. 1896년 2월 고종이 아관으로 피신했다.","result":"김홍집 내각이 무너지고, 고종은 대한제국 선포의 길을 준비했다.","note":"을미사변은 1895년, 아관파천은 1896년이다.","people":["gojong","myeongseong_h","kimhongjip"],"links":[{"t":"을미사변 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9D%84%EB%AF%B8%EC%82%AC%EB%B3%80"},{"t":"아관파천 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%84%EA%B4%80%ED%8C%8C%EC%B2%9C"}]},{"id":"e34","year":"1897","era":"순조~순종","title":"대한제국 선포","sum":"고종이 황제로 즉위하고 국호를 대한제국으로 바꿨다.","bg":"아관파천 뒤 고종은 환궁해 자주 국가의 위상을 세우려 했다.","flow":"1897년 10월 고종이 환구단에서 황제에 오르며 대한제국을 선포했다. 광무개혁으로 황제권 강화와 식산흥업을 추진했다.","result":"대한제국은 13년 뒤 한일병합으로 막을 내렸지만 자주 의지를 드러냈다.","note":"대한제국 선포는 1897년 10월 13일이다.","people":["gojong","sunjong","minyeonghwan"],"links":[{"t":"대한제국 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%8C%80%ED%95%9C%EC%A0%9C%EA%B5%AD"},{"t":"환구단 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%99%98%EA%B5%AC%EB%8B%A8"}]},{"id":"e35","year":"1905","era":"순조~순종","title":"을사늑약","sum":"일본이 대한제국의 외교권을 빼앗은 조약.","bg":"러일전쟁(1904–1905)에서 승리한 일본이 대한제국을 보호국으로 삼으려 했다.","flow":"1905년 11월 을사조약(제2차 한일협약)이 체결되어 외교권이 일본에 넘어갔다.","result":"민영환 등이 자결하고 을사의병이 일어났다. 1907년 헤이그 특사 사건으로 이어졌다.","note":"을사조약은 1905년 11월 17일이다.","people":["gojong","iwaneyong","minyeonghwan"],"links":[{"t":"을사늑약 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9D%84%EC%82%AC%EB%8A%91%EC%95%BD"}]},{"id":"e36","year":"1909–1910","era":"순조~순종","title":"안중근 의거와 국권피탈","sum":"안중근이 이토 히로부미를 저격했고, 1910년 한일병합으로 조선이 막을 내렸다.","bg":"을사늑약과 을사의병, 헤이그 특사 사건 뒤 대한제국의 자주권이 흔들렸다.","flow":"1909년 10월 안중근이 하얼빈에서 이토 히로부미를 저격했다. 1910년 8월 한일병합 조약으로 순종이 황위에서 물러났다.","result":"조선 왕조는 끝났고, 일제강점기가 시작됐다.","note":"한일병합 조약은 1910년 8월 22일이다.","people":["gojong","sunjong","ahnjunhgeun","iwaneyong","yeongchin"],"links":[{"t":"안중근 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%88%EC%A4%91%EA%B7%BC"},{"t":"한일 병합 조약 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%9C%EC%9D%BC_%EB%B3%91%ED%95%A9_%EC%A1%B0%EC%95%BD"}]}];
+
+const KINDS = {
+  family: { label:"가족·혈연", color:"#9db5e1", dash:"" },
+  throne: { label:"왕위 계승", color:"#e9c86e", dash:"4 3" },
+  ally: { label:"신뢰·동맹", color:"#5fd3c6", dash:"3 3" },
+  rival: { label:"대립·숙청", color:"#f0645a", dash:"6 4" },
+  romance: { label:"혼인·왕비", color:"#e28ac2", dash:"" }
+};
+const KIND_ORDER = ["family", "throne", "ally", "rival", "romance"];
+const FACTIONS = {
+  kings: { label:"조선 왕", full:"조선 왕 · 태조~순종", color:"#e9c86e", icon:"👑" },
+  royal: { label:"왕비·왕족", full:"왕비·왕족 · 세자·대원군", color:"#f0a0c0", icon:"💮" },
+  court: { label:"재상·신하", full:"재상·신하 · 정치인", color:"#7fb0e8", icon:"📜" },
+  scholar: { label:"학자·문화", full:"학자·문화 · 과학·예술", color:"#5fd3c6", icon:"📚" },
+  martial: { label:"무신·의병", full:"무신·의병 · 장군·민란", color:"#f39244", icon:"⚔️" },
+  modern: { label:"개화·근대", full:"개화·근대 · 개화파·독립운동", color:"#b896ff", icon:"🕯" }
+};
+const COLS = [
+  { key:"kings", title:"조선 왕", sub:"태조부터 순종까지 27대 왕", color:"#e9c86e", icon:"👑" },
+  { key:"royal", title:"왕비·왕족", sub:"왕비, 세자, 대원군, 황실 가족", color:"#f0a0c0", icon:"💮" },
+  { key:"court", title:"재상·신하", sub:"정치를 이끈 재상과 권신", color:"#7fb0e8", icon:"📜" },
+  { key:"scholar", title:"학자·문화", sub:"성리학자, 실학자, 과학자, 예술가", color:"#5fd3c6", icon:"📚" },
+  { key:"martial", title:"무신·의병", sub:"전쟁과 민란의 영웅들", color:"#f39244", icon:"⚔️" },
+  { key:"modern", title:"개화·근대", sub:"개화파, 동학, 독립운동, 친일", color:"#b896ff", icon:"🕯" }
+];
+const EV_ERAS = ["전체", "태조~세종", "세조~연산군", "중종~명종", "선조~인조", "효종~숙종", "경종~정조", "순조~순종"];
+const DEFAULT_CENTER = "sejong";
+const SEARCH_BOOST = {"sejong": 6, "taejo": 5, "jeongjo": 5, "iisunshin": 6, "jeongyakyong": 5, "yeongjo": 4, "myeongseong_h": 4, "taejong": 4, "gojong": 4, "sado": 4, "jangyeongsil": 3, "ryuseongryong": 3, "kimokgyun": 3, "sejo": 3};
+const LBL = {"f1i": "🗓", "f1k": "시기", "f2i": "🏷", "f2k": "분류", "f3i": "🎖", "f3k": "역할", "f4i": "✨", "f4k": "별칭", "abilityTitle": "🏆 주요 업적 · 특징", "eventsIn": "관련 사건", "eventView": "사건 보기", "eventShort": "사건", "bgTitle": "배경", "flowTitle": "전개", "resultTitle": "결과", "eventNo": "사건", "eventPeople": "등장 인물", "eventMore": "배경·전개·결과", "unit": "인물", "eventUnit": "사건"};
+
+function buildClusters(){
+  const n = COLS.length;
+  const cols = n <= 4 ? 2 : (n <= 6 ? 3 : (n <= 9 ? 3 : 4));
+  const rows = Math.ceil(n / cols);
+  const cellW = 1000 / cols, cellH = 1000 / rows;
+  return COLS.map((c, i) => {
+    const r = i % cols, q = Math.floor(i / cols);
+    const count = P.filter(p => p.fac === c.key).length;
+    const cx = cellW * (r + 0.5);
+    const cy = cellH * (q + 0.5) + (rows > 1 ? 6 : 0);
+    const base = Math.min(cellW, cellH);
+    const rad = Math.max(52, Math.min(base * 0.40, base * (0.20 + Math.sqrt(count) * 0.036)));
+    return { key: c.key, x: cx, y: cy, r: rad };
+  });
+}
+
+
+
+// ── 인덱스 ────────────────────────────────────────────────────
+const byId = {};
+P.forEach(p => { byId[p.id] = p; });
+const labelOf = id => { const p = byId[id]; return p ? p.ko : id; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function norm(s){ return (s || '').toLowerCase().replace(/[\s·\-_.,()\/\[\]]/g, ''); }
+P.forEach(p => {
+  const f = FACTIONS[p.fac] || { label:'', full:'' };
+  p._keys = [p.ko, p.en, p.alias, p.role, f.label, f.full].concat(p.alt || []).map(norm).filter(Boolean);
+});
+function ziText(p){ return p.alias || ''; }
+function enText(p){ return p.en && p.en !== p.ko ? p.en : ''; }
+function lifeText(p){ return p.appears || '—'; }
+
+// ── 관계(엣지) ────────────────────────────────────────────────
+const EDGES = RELS.map((r, i) => ({ idx:i, a:r[0], b:r[1], k:r[2], t:r[3], d:r[4], ev:r[5] || null, on:true }));
+let DEGREE = {};
+
+function activeEdges(){ return EDGES.filter(e => e.on); }
+function incidentByOther(id){
+  const map = new Map();
+  EDGES.forEach((e, idx) => {
+    if (!e.on) return;
+    if (e.a !== id && e.b !== id) return;
+    const other = e.a === id ? e.b : e.a;
+    if (!byId[other]) return;
+    let o = map.get(other);
+    if (!o) { o = { id: other, kinds: new Set(), labels: [], edges: [] }; map.set(other, o); }
+    o.edges.push(idx);
+    o.kinds.add(e.k);
+    if (e.t && !o.labels.includes(e.t)) o.labels.push(e.t);
+  });
+  return Array.from(map.values());
+}
+function mainKind(kinds){ for (const k of KIND_ORDER) if (kinds.has(k)) return k; return 'ally'; }
+function edgesBetween(a, b){
+  return EDGES.filter(e => (e.a === a && e.b === b) || (e.a === b && e.b === a));
+}
+function edgeTag(e){ return e.t || KINDS[e.k].label; }
+function edgeDesc(e, me){
+  const other = e.a === me ? e.b : e.a;
+  return labelOf(me) + ' ↔ ' + labelOf(other) + ' · ' + edgeTag(e);
+}
+
+// ── DOM 유틸 ──────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+function El(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function chipHtml(id){
+  const p = byId[id]; if (!p) return '';
+  const f = FACTIONS[p.fac];
+  return `<button type="button" class="chip" data-pid="${p.id}"><span class="dot" style="background:${f.color}"></span>${esc(p.ko)}</button>`;
+}
+function evChipHtml(id){
+  const ev = EVENTS.find(x => x.id === id); if (!ev) return '';
+  return `<button type="button" class="chip evChip" data-ev="${ev.id}"><span class="eraDot">📜</span>${esc(ev.title)}</button>`;
+}
+
+// ── 상태 ──────────────────────────────────────────────────────
+const state = { tab:'board', sheet:null, stack:[], open:false, fac:'all', kinds:new Set(KIND_ORDER) };
+
+function applyKindFilter(){
+  EDGES.forEach(e => { e.on = state.kinds.has(e.k); });
+  DEGREE = {};
+  EDGES.forEach(e => { if (e.on){ DEGREE[e.a] = (DEGREE[e.a] || 0) + 1; DEGREE[e.b] = (DEGREE[e.b] || 0) + 1; } });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  분류별 인물 (열)
+// ══════════════════════════════════════════════════════════════
+const colEls = {};
+function renderLegend(){
+  $('facLegend').innerHTML = COLS.map(c => `<span class="lg"><i style="background:${c.color}"></i>${esc(c.title)}</span>`).join('')
+    + KIND_ORDER.map(k => `<span class="lg"><i style="background:${KINDS[k].color}"></i>${esc(KINDS[k].label)}</span>`).join('');
+}
+function renderFacFilter(){
+  const box = $('facFilter');
+  const items = [{ key:'all', label:'전체', color:'#a9b7d1' }].concat(COLS.map(c => ({ key:c.key, label:c.title, color:c.color })));
+  box.innerHTML = items.map(it => `<button type="button" class="fchip${state.fac === it.key ? ' on' : ''}" data-fac="${it.key}"><i style="background:${it.color}"></i>${esc(it.label)}</button>`).join('');
+}
+function renderKindChips(){
+  ['kindFilter','kindFilterGraph'].forEach(id => {
+    const box = $(id); if (!box) return;
+    box.innerHTML = KIND_ORDER.map(k => { const d = KINDS[k]; const on = state.kinds.has(k);
+      return `<button type="button" class="fchip kchip${on ? ' on' : ' dim'}" data-kind="${k}" aria-pressed="${on}"><i style="background:${d.color}"></i>${esc(d.label)}</button>`; }).join('');
+  });
+}
+function buildBoard(){
+  const board = $('board');
+  board.innerHTML = '';
+  COLS.forEach(def => {
+    const list = P.filter(p => p.fac === def.key);
+    const col = El('section', 'col');
+    col.dataset.col = def.key;
+    col.style.setProperty('--cc', def.color);
+    col.hidden = !(state.fac === 'all' || state.fac === def.key);
+    const head = El('div', 'colHead');
+    head.appendChild(El('span', 'colIcon', def.icon));
+    const tw = El('div', 'colTw');
+    tw.appendChild(El('div', 'colTitle', def.title));
+    tw.appendChild(El('div', 'colSub', def.sub));
+    head.appendChild(tw);
+    head.appendChild(El('span', 'colCount', list.length + '명'));
+    const fold = El('button', 'foldBtn', '접기 ▾');
+    fold.type = 'button';
+    fold.setAttribute('aria-label', def.title + ' 열 접기/펼치기');
+    fold.addEventListener('click', () => {
+      const c = col.classList.toggle('collapsed');
+      fold.textContent = c ? '펼치기 ▸' : '접기 ▾';
+    });
+    head.appendChild(fold);
+    col.appendChild(head);
+
+    const body = El('div', 'colBody');
+    list.forEach((p, i) => body.appendChild(makeCard(p, i)));
+    col.appendChild(body);
+    board.appendChild(col);
+    colEls[def.key] = { col, fold };
+  });
+  board.classList.toggle('single', state.fac !== 'all');
+}
+function makeCard(p, idx){
+  const f = FACTIONS[p.fac];
+  const card = El('div', 'card');
+  card.dataset.id = p.id;
+  card.style.setProperty('--tc', f.color);
+  card.style.setProperty('--i', Math.min(idx * 10, 420));
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', p.ko + ' 상세 보기');
+
+  const em = El('div', 'em', p.sym);
+  em.setAttribute('aria-hidden', 'true');
+  card.appendChild(em);
+
+  const body = El('div', 'cbody');
+  const nm = El('div', 'nm');
+  nm.appendChild(El('span', 'nmk', p.ko));
+  if (ziText(p)) nm.appendChild(El('span', 'subn', ziText(p)));
+  const badge = El('span', 'badge', f.label);
+  nm.appendChild(badge);
+  body.appendChild(nm);
+  const enT = enText(p) ? enText(p) + ' · ' : '';
+  body.appendChild(El('div', 'sym', enT + p.role));
+  body.appendChild(El('div', 'dom', p.blurb));
+
+  const rels = EDGES.filter(e => e.on && (e.a === p.id || e.b === p.id));
+  if (rels.length){
+    const kb = El('button', 'kidsBtn', '관계 ' + rels.length + ' ▾');
+    kb.type = 'button';
+    kb.setAttribute('aria-expanded', 'false');
+    kb.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const open = card.classList.toggle('open');
+      kb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      kb.textContent = '관계 ' + rels.length + (open ? ' ▴' : ' ▾');
+    });
+    body.appendChild(kb);
+  }
+  card.appendChild(body);
+
+  if (rels.length){
+    const kd = El('div', 'kids');
+    const seen = new Set();
+    rels.forEach(e => {
+      const other = e.a === p.id ? e.b : e.a;
+      if (seen.has(other) || !byId[other]) return;
+      seen.add(other);
+      const pp = byId[other];
+      const c = El('button', 'chip kid');
+      c.type = 'button';
+      c.dataset.pid = other;
+      const dot = El('span', 'dot');
+      dot.style.background = KINDS[e.k].color;
+      c.appendChild(dot);
+      c.appendChild(document.createTextNode(pp.ko));
+      c.addEventListener('click', ev => { ev.stopPropagation(); openPerson(other); });
+      kd.appendChild(c);
+    });
+    card.appendChild(kd);
+  }
+
+  card.addEventListener('click', () => openPerson(p.id));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPerson(p.id); }
+  });
+  return card;
+}
+function setAllCols(collapsed){
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.classList.toggle('collapsed', collapsed);
+    o.fold.textContent = collapsed ? '펼치기 ▸' : '접기 ▾';
+  });
+}
+function highlightCard(id){
+  const card = document.querySelector('.card[data-id="' + id + '"]');
+  if (!card) return;
+  if (state.tab === 'board' && !state.open){
+    try { card.scrollIntoView({ behavior:'smooth', block:'center', inline:'center' }); } catch(e) { card.scrollIntoView(); }
+  }
+  card.classList.remove('flash');
+  void card.offsetWidth;
+  card.classList.add('flash');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  상세 시트 (인물 / 작품)
+// ══════════════════════════════════════════════════════════════
+const overlayEl = $('overlay');
+const sheetEl = $('sheet');
+
+function openSheet(){
+  overlayEl.hidden = false;
+  sheetEl.hidden = false;
+  state.open = true;
+  document.body.classList.add('noScroll');
+  requestAnimationFrame(() => { overlayEl.classList.add('show'); sheetEl.classList.add('show'); });
+}
+function closeSheet(){
+  overlayEl.classList.remove('show');
+  sheetEl.classList.remove('show');
+  state.open = false;
+  state.sheet = null;
+  state.stack = [];
+  document.body.classList.remove('noScroll');
+  setTimeout(() => { if (!state.open){ overlayEl.hidden = true; sheetEl.hidden = true; } }, 230);
+}
+function pushState(){ if (state.open && state.sheet) state.stack.push(state.sheet); }
+function openPerson(id){
+  if (!byId[id]) return;
+  if (state.open) pushState();
+  state.sheet = { type:'person', id };
+  renderPerson();
+  openSheet();
+  highlightCard(id);
+}
+function openEvent(id){
+  if (!EVENTS.find(e => e.id === id)) return;
+  if (state.open) pushState();
+  state.sheet = { type:'event', id };
+  renderEvent();
+  openSheet();
+}
+function goBack(){
+  const st = state.stack.pop();
+  if (!st) return;
+  state.sheet = st;
+  if (st.type === 'person') renderPerson(); else renderEvent();
+}
+function backBtnHtml(){
+  if (!state.stack.length) return '';
+  return '<button type="button" class="backBtn" data-back aria-label="뒤로">←</button>';
+}
+function sectionTitle(t){ return `<div class="secTitle">${t}</div>`; }
+function relCardHtml(e, me){
+  const other = e.a === me ? e.b : e.a;
+  const kd = KINDS[e.k];
+  const evBtn = e.ev ? `<button type="button" class="lnk" data-ev="${e.ev}">${LBL.eventView} ▸</button>` : '';
+  return `<div class="relCard k-${e.k}" style="border-left-color:${kd.color}"><div class="relTop"><span class="tag k-${e.k}">${esc(kd.label)}</span><span class="relLab">${esc(e.t)}</span>${chipHtml(other)}${evBtn}</div><p class="desc">${esc(e.d)}</p></div>`;
+}
+
+function renderPerson(){
+  const p = byId[state.sheet.id];
+  const f = FACTIONS[p.fac];
+  const rels = EDGES.filter(e => e.a === p.id || e.b === p.id);
+  const evs = EVENTS.filter(ev => ev.people.includes(p.id));
+  const zt = ziText(p);
+
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:${f.color}">${p.sym}</div>`;
+  html += `<div class="sheetTitleWrap"><h2 class="sheetName">${esc(p.ko)}${enText(p) ? ` <small>${esc(enText(p))}</small>` : ''}</h2>`;
+  html += `<div class="sheetSub">${zt ? esc(zt) + (p.alt && p.alt.length ? ' · ' : '') : ''}${esc((p.alt || []).join(' · '))}</div>`;
+  html += `<div class="sheetBadges"><span class="badge" style="--tc:${f.color}">${f.icon} ${esc(f.full)}</span></div></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+
+  html += `<div class="sheetTop"><span class="fact">${LBL.f1i} <b>${LBL.f1k}</b> ${esc(lifeText(p))}</span><span class="fact">${LBL.f2i} <b>${LBL.f2k}</b> ${esc(f.label)}</span><span class="fact">${LBL.f3i} <b>${LBL.f3k}</b> ${esc(p.role)}</span>${zt ? `<span class="fact">${LBL.f4i} <b>${LBL.f4k}</b> ${esc(zt)}</span>` : ''}</div>`;
+  html += `<p class="blurb">${esc(p.blurb)}</p>`;
+  if (p.ability) html += `<div class="abilityBox"><div class="abTitle">${LBL.abilityTitle}</div><p>${esc(p.ability)}</p></div>`;
+
+  if (rels.length){
+    html += sectionTitle('관계 · ' + rels.length);
+    KIND_ORDER.forEach(k => {
+      const list = rels.filter(e => e.k === k);
+      if (!list.length) return;
+      const kd = KINDS[k];
+      html += `<div class="relGroupTitle"><i style="background:${kd.color}"></i>${esc(kd.label)}<span>${list.length}</span></div>`;
+      html += list.map(e => relCardHtml(e, p.id)).join('');
+    });
+  }
+  if (evs.length){
+    html += sectionTitle(LBL.eventsIn + ' · ' + evs.length);
+    html += `<div class="chips">${evs.map(ev => evChipHtml(ev.id)).join('')}</div>`;
+  }
+  if (p.note){
+    html += sectionTitle('알아 두기');
+    html += `<p class="note">${esc(p.note)}</p>`;
+  }
+  if (p.wiki){
+    html += `<div class="evLinks"><a class="evLink" href="${esc(p.wiki)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.ko)} — 출처 문서 새 창에서 열기"><span class="evLinkIc" aria-hidden="true">📖</span><span class="evLinkBody"><span class="evLinkT">출처 — 위키백과 · ${esc(p.en || p.ko)}</span><span class="evLinkK">2026-12-27 확인 · 문서 새 창에서 열기</span></span><span class="evLinkGo" aria-hidden="true">↗</span></a></div>`;
+  }
+  html += `<div class="sheetActions"><button type="button" class="btn gold" data-center="${p.id}">🕸 관계 지도에서 보기</button></div>`;
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+function evStoryHtml(ev){
+  const secs = [
+    { k:'bg',     t:LBL.bgTitle,       p: ev.bg },
+    { k:'flow',   t:LBL.flowTitle,   p: ev.flow },
+    { k:'result', t:LBL.resultTitle,   p: ev.result },
+  ].filter(s => s.p);
+  if (!secs.length) return '';
+  return '<div class="evStory">' + secs.map(s => `<section class="evSec ${s.k}"><h3 class="evSecTitle"><i aria-hidden="true"></i>${s.t}</h3><p>${esc(s.p)}</p></section>`).join('') + '</div>';
+}
+function evNoteHtml(ev){
+  if (!ev.note) return '';
+  return `<div class="evNote"><span class="evNoteTag">알아 두기 · 참고</span><p>${esc(ev.note)}</p></div>`;
+}
+function evLinksHtml(ev){
+  const links = ev.links || [];
+  if (!links.length) return '';
+  return '<div class="evLinks">' + links.map((l, i) => `<a class="evLink" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.t)} — 출처 문서 새 창에서 열기"><span class="evLinkIc" aria-hidden="true">📖</span><span class="evLinkBody"><span class="evLinkT">${esc(l.t)}</span><span class="evLinkK">${i === 0 ? '출처 문서 열기' : '관련 문서'}</span></span><span class="evLinkGo" aria-hidden="true">↗</span></a>`).join('') + '</div>';
+}
+function renderEvent(){
+  const ev = EVENTS.find(e => e.id === state.sheet.id);
+  const rels = EDGES.filter(e => e.ev === ev.id);
+  const idx = EVENTS.findIndex(e => e.id === ev.id) + 1;
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:#e9c86e">📜</div>`;
+  html += `<div class="sheetTitleWrap"><div class="evTopLine"><span class="evNo">${LBL.eventNo} ${String(idx).padStart(2,'0')}</span><span class="evEra">${esc(ev.year)}</span><span class="evEra">${esc(ev.era)}</span></div>`;
+  html += `<h2 class="sheetName evSheetTitle">${esc(ev.title)}</h2></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+  html += `<p class="blurb">${esc(ev.sum)}</p>`;
+  html += evStoryHtml(ev);
+  html += evNoteHtml(ev);
+  html += evLinksHtml(ev);
+  if (ev.people.length){
+    html += sectionTitle(LBL.eventPeople + ' · ' + ev.people.length);
+    html += `<div class="chips">${ev.people.map(chipHtml).join('')}</div>`;
+  }
+  if (rels.length){
+    html += sectionTitle('엮인 관계 · ' + rels.length);
+    html += rels.map(e => {
+      const kd = KINDS[e.k];
+      return `<div class="relCard k-${e.k}" style="border-left-color:${kd.color}"><div class="relTop"><span class="tag k-${e.k}">${esc(kd.label)}</span><span class="relLab">${esc(e.t)}</span>${chipHtml(e.a)}${chipHtml(e.b)}</div><p class="desc">${esc(e.d)}</p></div>`;
+    }).join('');
+  }
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+sheetEl.addEventListener('click', e => {
+  const t = e.target.closest('[data-pid],[data-ev],[data-close],[data-back],[data-center]');
+  if (!t) return;
+  if (t.hasAttribute('data-close')) closeSheet();
+  else if (t.hasAttribute('data-back')) goBack();
+  else if (t.hasAttribute('data-pid')) openPerson(t.getAttribute('data-pid'));
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+  else if (t.hasAttribute('data-center')) { const id = t.getAttribute('data-center'); closeSheet(); goGraph(id); }
+});
+overlayEl.addEventListener('click', closeSheet);
+document.addEventListener('click', e => {
+  const b = e.target.closest('.gChipLink[data-pid]');
+  if (b){ e.preventDefault(); openPerson(b.getAttribute('data-pid')); }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  검색
+// ══════════════════════════════════════════════════════════════
+const qEl = $('q');
+const resEl = $('results');
+const clearEl = $('qclear');
+let resList = [];
+let resSel = -1;
+
+function runSearch(){
+  const raw = qEl.value.trim();
+  if (!raw){ resEl.hidden = true; resEl.innerHTML = ''; resList = []; resSel = -1; return; }
+  const terms = raw.split(/\s+/).map(norm).filter(Boolean);
+  const hits = [];
+  P.forEach(p => {
+    if (!terms.every(t => p._keys.some(k => k.includes(t)))) return;
+    let score = 0;
+    terms.forEach(t => {
+      if (p._keys.some(k => k === t)) score += 100;
+      else if (p._keys.some(k => k.startsWith(t))) score += 40;
+      else score += 5;
+      const big = SEARCH_BOOST[p.id] || 0;
+      score += big;
+    });
+    hits.push({ p, score });
+  });
+  hits.sort((a, b) => b.score - a.score || a.p.ko.localeCompare(b.p.ko));
+  resList = hits.slice(0, 16).map(h => h.p);
+  resSel = resList.length ? 0 : -1;
+  renderResults();
+}
+function renderResults(){
+  if (!resList.length){ resEl.innerHTML = '<div class="noRes">일치하는 인물이 없습니다.</div>'; resEl.hidden = false; return; }
+  resEl.innerHTML = resList.map((p, i) => {
+    const f = FACTIONS[p.fac];
+    const sub = [ziText(p), p.role].filter(Boolean).join(' · ');
+    return `<button type="button" class="resItem${i === resSel ? ' sel' : ''}" data-pid="${p.id}"><span class="e">${p.sym}</span><span class="rtxt"><span class="rname">${esc(p.ko)}${enText(p) ? ` <small>${esc(enText(p))}</small>` : ''} <span class="badge" style="--tc:${f.color}">${esc(f.label)}</span></span><span class="rsub">${esc(sub)}</span></span></button>`;
+  }).join('');
+  resEl.hidden = false;
+}
+function chooseResult(id){
+  resEl.hidden = true;
+  qEl.blur();
+  openPerson(id);
+}
+resEl.addEventListener('click', e => {
+  const b = e.target.closest('.resItem');
+  if (b) chooseResult(b.dataset.pid);
+});
+qEl.addEventListener('input', () => { clearEl.hidden = !qEl.value; runSearch(); });
+qEl.addEventListener('focus', () => { if (qEl.value.trim()) runSearch(); });
+qEl.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown'){ e.preventDefault(); if (resList.length){ resSel = (resSel + 1) % resList.length; renderResults(); } }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); if (resList.length){ resSel = (resSel - 1 + resList.length) % resList.length; renderResults(); } }
+  else if (e.key === 'Enter'){ e.preventDefault(); if (resList.length){ const p = resList[resSel >= 0 ? resSel : 0]; chooseResult(p.id); } }
+  else if (e.key === 'Escape'){ resEl.hidden = true; qEl.blur(); }
+});
+clearEl.addEventListener('click', () => { qEl.value = ''; clearEl.hidden = true; resEl.hidden = true; qEl.focus(); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('.searchWrap')) resEl.hidden = true;
+});
+
+// ══════════════════════════════════════════════════════════════
+//  작품 연표 탭
+// ══════════════════════════════════════════════════════════════
+let evFilter = '전체';
+function buildEventsFilter(){
+  const wrap = $('eventsFilter');
+  wrap.innerHTML = EV_ERAS.map(era => `<button type="button" class="eraBtn${era === evFilter ? ' on' : ''}" data-era="${era}">${era}</button>`).join('');
+  wrap.addEventListener('click', e => {
+    const b = e.target.closest('.eraBtn'); if (!b) return;
+    evFilter = b.dataset.era;
+    wrap.querySelectorAll('.eraBtn').forEach(x => x.classList.toggle('on', x.dataset.era === evFilter));
+    renderEvents();
+  });
+}
+function renderEvents(){
+  const box = $('events');
+  const list = EVENTS.filter(ev => evFilter === '전체' || ev.era === evFilter);
+  box.innerHTML = list.map(ev => {
+    const n = EVENTS.indexOf(ev) + 1;
+    const relCount = EDGES.filter(s => s.ev === ev.id).length;
+    const wl = (ev.links && ev.links[0]) ? `<a class="evWiki" href="${esc(ev.links[0].u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ev.links[0].t)} — 출처 문서 새 창에서 열기">📖 출처 ↗</a>` : '';
+    return `<article class="evCard" data-ev="${ev.id}" tabindex="0" role="button" aria-label="${esc(ev.title)} ${LBL.eventView}">
+      <div class="evHead"><span class="evNo">${String(n).padStart(2,'0')}</span><h3 class="evTitle">${esc(ev.title)}</h3><span class="evEra">${esc(ev.year)} · ${esc(ev.era)}</span></div>
+      <p class="evSum">${esc(ev.sum)}</p>
+      <div class="evMeta">${ev.people.length ? `<span>👥 ${ev.people.length}명 등장</span>` : ''}<span>🔗 관계 ${relCount}</span>${wl}<span class="evMore">${LBL.eventMore} ▸</span></div>
+    </article>`;
+  }).join('');
+}
+$('events').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const c = e.target.closest('.evCard'); if (c) openEvent(c.dataset.ev);
+});
+$('events').addEventListener('keydown', e => {
+  if (e.target.closest('a')) return;
+  if (e.key === 'Enter' || e.key === ' '){ const c = e.target.closest('.evCard'); if (c){ e.preventDefault(); openEvent(c.dataset.ev); } }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  관계 지도 (SVG)
+// ══════════════════════════════════════════════════════════════
+const NS = 'http://www.w3.org/2000/svg';
+const gSvg = $('graph');
+const graph = {
+  mode: 'ego',       // 'ego' | 'all'
+  center: DEFAULT_CENTER,
+  fullSel: null,
+  vb: { x:0, y:0, w:1000, h:1000 },
+  fitSize: 1000,
+  fullPos: null,
+  rendered: false,
+};
+function S(tag, attrs, text){
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs){ if (attrs[k] !== '' && attrs[k] != null) e.setAttribute(k, attrs[k]); }
+  if (text != null) e.textContent = text;
+  return e;
+}
+function clearSvg(){ while (gSvg.firstChild) gSvg.removeChild(gSvg.firstChild); }
+function applyVB(){
+  const vb = graph.vb;
+  gSvg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+}
+function fitView(){ graph.vb = { x:0, y:0, w:graph.fitSize, h:graph.fitSize }; applyVB(); }
+function zoomAt(f, sx, sy){
+  const vb = graph.vb;
+  const minW = Math.max(120, graph.fitSize * 0.10);
+  const maxW = graph.fitSize * 1.8;
+  const nw = Math.min(maxW, Math.max(minW, vb.w / f));
+  const k = nw / vb.w;
+  graph.vb = { x: sx - (sx - vb.x) * k, y: sy - (sy - vb.y) * k, w: nw, h: nw };
+  applyVB();
+}
+function zoomByCenter(f){
+  const vb = graph.vb;
+  zoomAt(f, vb.x + vb.w / 2, vb.y + vb.h / 2);
+}
+function clientToSvg(cx, cy, vb){
+  const r = gSvg.getBoundingClientRect();
+  const v = vb || graph.vb;
+  const s = Math.min(r.width / v.w, r.height / v.h);
+  const ox = (r.width - v.w * s) / 2;
+  const oy = (r.height - v.h * s) / 2;
+  return { x: v.x + (cx - r.left - ox) / s, y: v.y + (cy - r.top - oy) / s };
+}
+
+// 포인터 팬·줌
+const ptrs = new Map();
+let dragState = null, pinchState = null, dragMoved = false;
+gSvg.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  dragMoved = false;
+  if (ptrs.size === 1){
+    dragState = { x: e.clientX, y: e.clientY, vb: { ...graph.vb } };
+  } else if (ptrs.size === 2){
+    const a = Array.from(ptrs.values());
+    pinchState = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, vb: { ...graph.vb } };
+    dragState = null;
+  }
+});
+function onPtrMove(e){
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2 && pinchState){
+    const a = Array.from(ptrs.values());
+    const nd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1;
+    const f = nd / pinchState.d;
+    const mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
+    const vb0 = pinchState.vb;
+    const base = clientToSvg(mx, my, vb0);
+    const minW = Math.max(120, graph.fitSize * 0.10);
+    const maxW = graph.fitSize * 1.8;
+    const nw = Math.min(maxW, Math.max(minW, vb0.w / f));
+    const k = nw / vb0.w;
+    graph.vb = { x: base.x - (base.x - vb0.x) * k, y: base.y - (base.y - vb0.y) * k, w: nw, h: nw };
+    applyVB();
+    dragMoved = true;
+  } else if (ptrs.size === 1 && dragState){
+    const dx = e.clientX - dragState.x, dy = e.clientY - dragState.y;
+    if (Math.abs(dx) + Math.abs(dy) > 5) dragMoved = true;
+    if (dragMoved){
+      const r = gSvg.getBoundingClientRect();
+      const s = Math.max(0.0001, Math.min(r.width / dragState.vb.w, r.height / dragState.vb.h));
+      graph.vb = { x: dragState.vb.x - dx / s, y: dragState.vb.y - dy / s, w: dragState.vb.w, h: dragState.vb.h };
+      applyVB();
+    }
+  }
+}
+function onPtrEnd(e){
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinchState = null;
+  if (ptrs.size === 0) dragState = null;
+}
+window.addEventListener('pointermove', onPtrMove);
+window.addEventListener('pointerup', onPtrEnd);
+window.addEventListener('pointercancel', onPtrEnd);
+gSvg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const pt = clientToSvg(e.clientX, e.clientY);
+  zoomAt(e.deltaY < 0 ? 1.15 : 0.87, pt.x, pt.y);
+}, { passive: false });
+
+// ── 인물 중심 레이아웃 (충돌 회피 원형) ───────────────────────
+function seeded(i){ const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function layoutEgo(neigh, size){
+  const cx = size / 2, cy = size / 2, n = neigh.length;
+  const pts = neigh.map((o, i) => {
+    const a = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
+    const rr = size * (0.30 + 0.05 * seeded(i + 1));
+    return { id: o.id, x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr };
+  });
+  const k = size * (n <= 10 ? 0.125 : n <= 22 ? 0.092 : n <= 40 ? 0.068 : 0.052);
+  const rest = size * (n > 20 ? 0.34 : 0.30);
+  const margin = size * 0.075;
+  const iters = 300;
+  for (let it = 0; it < iters; it++){
+    const cool = Math.max(0.2, 1 - it / iters);
+    for (let i = 0; i < pts.length; i++){
+      for (let j = i + 1; j < pts.length; j++){
+        let dx = pts[j].x - pts[i].x, dy = pts[j].y - pts[i].y;
+        let d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        if (d < k){
+          const push = (k - d) * 0.5 * cool;
+          const ux = dx / d, uy = dy / d;
+          pts[i].x -= ux * push; pts[i].y -= uy * push;
+          pts[j].x += ux * push; pts[j].y += uy * push;
+        }
+        const rep = (k * k * 0.03) / d * cool;
+        const ux2 = dx / d, uy2 = dy / d;
+        pts[i].x -= ux2 * rep; pts[i].y -= uy2 * rep;
+        pts[j].x += ux2 * rep; pts[j].y += uy2 * rep;
+      }
+    }
+    pts.forEach(p => {
+      let dx = p.x - cx, dy = p.y - cy;
+      let d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      const f = (d - rest) * 0.02 * cool;
+      p.x -= (dx / d) * f; p.y -= (dy / d) * f;
+      p.x = Math.min(size - margin, Math.max(margin, p.x));
+      p.y = Math.min(size - margin, Math.max(margin, p.y));
+    });
+  }
+  return { cx, cy, pts };
+}
+
+function nodeGroup(id, x, y, r, fsEm, fsName, opts){
+  opts = opts || {};
+  const p = byId[id];
+  const f = FACTIONS[p.fac];
+  const g = S('g', { class: 'g-node', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  g.dataset.pid = id;
+  g.appendChild(S('title', null, p.ko + (ziText(p) ? ' (' + ziText(p) + ')' : '') + ' · ' + p.role));
+  if (opts.center){
+    g.appendChild(S('circle', { r: r * 1.35, fill: 'rgba(233,200,110,.07)', stroke: 'rgba(233,200,110,.22)', 'stroke-width': r * 0.06 }));
+  }
+  g.appendChild(S('circle', {
+    r: r,
+    fill: opts.dim ? 'rgba(20,30,52,.7)' : 'rgba(16,26,46,.92)',
+    stroke: opts.highlight ? '#f8e4ac' : (opts.center ? '#e9c86e' : f.color),
+    'stroke-width': opts.center ? r * 0.13 : (opts.highlight ? r * 0.12 : r * 0.09),
+    'fill-opacity': opts.dim ? 0.45 : 1,
+    opacity: opts.dim ? 0.35 : 1
+  }));
+  g.appendChild(S('text', { y: fsEm * 0.35, 'text-anchor': 'middle', 'font-size': fsEm, opacity: opts.dim ? 0.5 : 1 }, p.sym));
+  g.appendChild(S('text', {
+    y: r + fsName * 1.02, 'text-anchor': 'middle', 'font-size': fsName,
+    fill: opts.center ? '#f8e4ac' : (opts.highlight ? '#fff4d6' : '#dbe3f3'),
+    stroke: '#070d1b', 'stroke-width': fsName * 0.32, 'paint-order': 'stroke',
+    'font-weight': opts.center || opts.highlight ? 700 : 500,
+    opacity: opts.dim ? 0.3 : 1
+  }, p.ko));
+  return g;
+}
+
+function edgeLabelGroup(x, y, text, fs, color, otherId, maxChars){
+  let tx = text;
+  if (tx.length > maxChars) tx = tx.slice(0, maxChars - 1) + '…';
+  const w = tx.split('').reduce((a, ch) => a + (ch.charCodeAt(0) > 255 ? 1.0 : 0.58), 0) * fs + fs * 0.9;
+  const g = S('g', { class: 'g-edge-label', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  if (otherId) g.dataset.other = otherId;
+  g.appendChild(S('rect', { x: -w / 2, y: -fs * 0.92, width: w, height: fs * 1.84, rx: fs * 0.55, fill: '#0b1428', stroke: color, 'stroke-opacity': 0.55, 'stroke-width': fs * 0.08, opacity: 0.94 }));
+  g.appendChild(S('text', { y: fs * 0.02, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fs, fill: '#f4e7c8', 'font-weight': 600 }, tx));
+  return g;
+}
+
+function renderEgo(){
+  const centerId = byId[graph.center] ? graph.center : DEFAULT_CENTER;
+  graph.center = centerId;
+  const p = byId[centerId];
+  const neigh = incidentByOther(centerId);
+  const n = neigh.length;
+  const size = Math.max(760, Math.round(300 + n * 46));
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const { cx, cy, pts } = layoutEgo(neigh, size);
+  const fsName = size * 0.029, fsEdge = size * (n > 24 ? 0.0195 : 0.023), fsEm = size * 0.031, rNode = size * 0.028, rCenter = size * 0.047;
+
+  const bg = S('g');
+  bg.appendChild(S('circle', { cx: cx, cy: cy, r: size * 0.48, fill: 'rgba(233,200,110,.02)' }));
+  gSvg.appendChild(bg);
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g');
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mk = mainKind(o.kinds);
+    const kd = KINDS[mk];
+    const line = S('line', {
+      x1: cx, y1: cy, x2: pt.x.toFixed(1), y2: pt.y.toFixed(1),
+      stroke: kd.color, 'stroke-width': size * 0.0028, 'stroke-opacity': 0.66,
+      'stroke-dasharray': kd.dash ? `${size * 0.008} ${size * 0.007}` : '',
+      'stroke-linecap': 'round'
+    });
+    line.dataset.other = o.id;
+    line.style.cursor = 'pointer';
+    eLayer.appendChild(line);
+  });
+  gSvg.appendChild(eLayer);
+
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mk = mainKind(o.kinds);
+    const kd = KINDS[mk];
+    const ts = n > 20 ? [0.46, 0.62, 0.78, 0.93] : n > 12 ? [0.50, 0.68, 0.84] : [0.56, 0.72];
+    const t = ts[i % ts.length];
+    const lx = cx + (pt.x - cx) * t, ly = cy + (pt.y - cy) * t;
+    const maxC = n > 28 ? 8 : n > 18 ? 10 : n > 12 ? 11 : 13;
+    lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), fsEdge, kd.color, o.id, maxC));
+  });
+  gSvg.appendChild(lLayer);
+
+  neigh.forEach((o, i) => nLayer.appendChild(nodeGroup(o.id, pts[i].x, pts[i].y, rNode, fsEm, fsName, {})));
+  nLayer.appendChild(nodeGroup(centerId, cx, cy, rCenter, fsEm * 1.35, fsName * 1.12, { center: true }));
+  gSvg.appendChild(nLayer);
+
+  const f = FACTIONS[p.fac];
+  const gi = $('graphInfo');
+  gi.innerHTML = `<span class="who">${p.sym} ${esc(p.ko)}</span><span class="whoSub">${esc(f.full)} · ${esc(p.role)}</span>
+    <button type="button" class="miniBtn gold" data-open="${centerId}">상세 카드</button>
+    <span class="gHint">인물을 누르면 중심이 바뀜 · 선/라벨을 누르면 관계 설명 · 핀치·휠로 확대</span>`;
+  buildRelList(centerId);
+}
+
+// 전체 지도 — 분류별 8개 군집(나선 배치)
+const CLUSTERS = buildClusters();
+function computeFullPositions(){
+  const pos = {};
+  CLUSTERS.forEach(c => {
+    const list = P.filter(p => p.fac === c.key);
+    const n = list.length;
+    list.forEach((p, i) => {
+      const ang = i * 2.39996323 + (c.key.length * 1.3);
+      const rr = n > 1 ? c.r * Math.sqrt(i / (n - 1)) : 0;
+      pos[p.id] = {
+        x: Math.min(975, Math.max(25, c.x + Math.cos(ang) * rr)),
+        y: Math.min(975, Math.max(25, c.y + Math.sin(ang) * rr)),
+      };
+    });
+  });
+  return pos;
+}
+function renderFull(){
+  if (!graph.fullPos) graph.fullPos = computeFullPositions();
+  const pos = graph.fullPos;
+  const size = 1000;
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const sel = graph.fullSel && byId[graph.fullSel] ? graph.fullSel : null;
+  const neighMap = sel ? new Map(incidentByOther(sel).map(o => [o.id, o])) : null;
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g'), bLayer = S('g');
+
+  CLUSTERS.forEach(c => {
+    const f = FACTIONS[c.key];
+    bLayer.appendChild(S('circle', { cx: c.x, cy: c.y, r: c.r + 18, fill: 'rgba(255,255,255,.018)', stroke: f.color, 'stroke-opacity': 0.28, 'stroke-width': 1.4, 'stroke-dasharray': '4 6' }));
+    bLayer.appendChild(S('text', { x: c.x, y: c.y - c.r - 26, 'text-anchor': 'middle', 'font-size': 21, fill: f.color, opacity: 0.9, 'font-weight': 700, style: 'font-family:serif' }, f.full));
+  });
+  gSvg.appendChild(bLayer);
+
+  const pairDrawn = new Set();
+  activeEdges().forEach(e => {
+    const pa = pos[e.a], pb = pos[e.b]; if (!pa || !pb) return;
+    const key = [e.a, e.b].sort().join('|');
+    const related = sel && (e.a === sel || e.b === sel);
+    const kd = KINDS[e.k];
+    const baseOp = sel ? (related ? 0.85 : 0.035) : 0.10;
+    if (pairDrawn.has(key) && !related) return;
+    pairDrawn.add(key);
+    eLayer.appendChild(S('line', {
+      x1: pa.x.toFixed(1), y1: pa.y.toFixed(1), x2: pb.x.toFixed(1), y2: pb.y.toFixed(1),
+      stroke: related ? kd.color : kd.color,
+      'stroke-width': related ? 2.8 : 1,
+      'stroke-opacity': baseOp,
+      'stroke-dasharray': kd.dash ? '5 4' : '',
+      'stroke-linecap': 'round'
+    }));
+  });
+  gSvg.appendChild(eLayer);
+
+  if (sel && neighMap){
+    const me = sel;
+    const listed = Array.from(neighMap.values()).sort((a, b) => (DEGREE[b.id] || 0) - (DEGREE[a.id] || 0));
+    const maxLab = listed.length > 22 ? 14 : listed.length;
+    listed.slice(0, maxLab).forEach((o, i) => {
+      const a = pos[me], b = pos[o.id]; if (!a || !b) return;
+      const t = [0.58, 0.42, 0.72][i % 3];
+      const lx = a.x + (b.x - a.x) * t, ly = a.y + (b.y - a.y) * t;
+      const mk = mainKind(o.kinds);
+      lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), 11.5, KINDS[mk].color, o.id, 11));
+    });
+  }
+  gSvg.appendChild(lLayer);
+
+  const major = id => (DEGREE[id] || 0) >= 10;
+  P.forEach(p => {
+    const pt = pos[p.id]; if (!pt) return;
+    const isSel = sel === p.id;
+    const isNeigh = neighMap && neighMap.has(p.id);
+    const dim = sel && !isSel && !isNeigh;
+    const r = isSel ? 20 : isNeigh ? 17 : 13.5;
+    const g = nodeGroup(p.id, pt.x, pt.y, r, isSel ? 20 : 14.5, 11.5, { center: isSel, highlight: isNeigh, dim });
+    if (!major(p.id) && !isSel && !isNeigh){
+      const texts = g.querySelectorAll('text');
+      if (texts.length > 1) texts[1].remove();
+    }
+    nLayer.appendChild(g);
+  });
+  gSvg.appendChild(nLayer);
+
+  graphRenderedCommonFull(sel);
+}
+function graphRenderedCommonFull(sel){
+  const gi = $('graphInfo');
+  if (sel){
+    const p = byId[sel]; const f = FACTIONS[p.fac];
+    gi.innerHTML = `<span class="who">${p.sym} ${esc(p.ko)}</span><span class="whoSub">${esc(f.full)} · ${esc(p.role)}</span>
+      <button type="button" class="miniBtn gold" data-open="${sel}">상세 카드</button>
+      <button type="button" class="miniBtn" data-ego="${sel}">인물 중심으로 ▸</button>
+      <span class="gHint">${esc(f.label)} · 관계 ${incidentByOther(sel).length}명</span>`;
+    buildRelList(sel);
+  } else {
+    gi.innerHTML = '<span class="whoSub">인물을 누르면 연결된 관계와 설명이 표시됩니다. · 핀치/휠로 확대, 드래그로 이동</span>';
+    $('graphList').innerHTML = '';
+  }
+}
+
+// 관계 목록 (그래프 아래)
+function buildRelList(id){
+  const all = EDGES.map((e, idx) => ({ e, idx })).filter(o => o.e.on && (o.e.a === id || o.e.b === id));
+  const byK = {}; KIND_ORDER.forEach(k => byK[k] = 0);
+  all.forEach(o => { byK[o.e.k] = (byK[o.e.k] || 0) + 1; });
+  const ordered = [];
+  KIND_ORDER.forEach(k => all.filter(o => o.e.k === k).forEach(o => ordered.push(o)));
+  const box = $('graphList');
+  if (!ordered.length){ box.innerHTML = ''; return; }
+  const cnt = KIND_ORDER.filter(k => byK[k]).map(k => `${KINDS[k].label} ${byK[k]}`).join(' · ');
+  const rows = ordered.map(({ e, idx }) => {
+    const other = e.a === id ? e.b : e.a;
+    const otherP = byId[other];
+    const kd = KINDS[e.k];
+    return `<div class="relRow k-${e.k}" style="border-left-color:${kd.color}" data-eidx="${idx}">
+      <div class="top"><span class="tag k-${e.k}">${esc(kd.label)}</span><span class="relLab">${esc(e.t)}</span>${chipHtml(other)}<span class="rowArrow">${otherP ? otherP.sym : ''}</span></div>
+      <p class="desc">${esc(e.d)}${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">${LBL.eventShort} ▸</button>` : ''}</p>
+    </div>`;
+  }).join('');
+  box.innerHTML = `<div class="relHead"><span>관계 <b>${all.length}</b> · ${cnt}</span><span class="relHeadHint">줄을 누르면 관계 설명이 위에 표시</span></div>` + rows;
+}
+function showPairInfo(aId, bId){
+  if (!aId || !bId) return;
+  const list = edgesBetween(aId, bId).filter(e => e.on);
+  const a = byId[aId], b = byId[bId];
+  if (!a || !b || !list.length) return;
+  const gi = $('graphInfo');
+  const rows = list.map(e => {
+    const kd = KINDS[e.k];
+    return `<span class="tag k-${e.k}">${esc(kd.label)}</span> <span class="relLab">${esc(e.t)}</span> <span class="pairDesc">${esc(e.d)}</span>${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">${LBL.eventView} ▸</button>` : ''}`;
+  });
+  gi.innerHTML = `<span class="who">${a.sym} ${esc(a.ko)}</span><span class="pairDash">—</span><span class="who">${b.sym} ${esc(b.ko)}</span>
+    <button type="button" class="miniBtn" data-open="${aId}">${esc(a.ko)} 카드</button>
+    <button type="button" class="miniBtn" data-open="${bId}">${esc(b.ko)} 카드</button>
+    <div class="pairLines">${rows.map(r => `<div class="pairLine">${r}</div>`).join('')}</div>`;
+}
+
+// 그래프 위임 클릭 (노드·라벨·버튼)
+gSvg.addEventListener('click', e => {
+  if (dragMoved){ dragMoved = false; return; }
+  const node = e.target.closest('.g-node');
+  if (node){
+    const id = node.dataset.pid;
+    if (graph.mode === 'ego'){
+      if (id === graph.center) openPerson(id);
+      else { graph.center = id; renderEgo(); }
+    } else {
+      graph.fullSel = id;
+      graph.center = id;
+      renderFull();
+    }
+    return;
+  }
+  const lbl = e.target.closest('[data-other]');
+  if (lbl){
+    const other = lbl.dataset.other;
+    const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+    showPairInfo(a, other);
+  }
+});
+$('graphInfo').addEventListener('click', e => {
+  const t = e.target.closest('[data-open],[data-ego],[data-ev]');
+  if (!t) return;
+  if (t.hasAttribute('data-open')) openPerson(t.getAttribute('data-open'));
+  else if (t.hasAttribute('data-ego')){ goGraph(t.getAttribute('data-ego')); }
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+});
+$('graphList').addEventListener('click', e => {
+  const evb = e.target.closest('[data-ev]');
+  if (evb){ e.stopPropagation(); openEvent(evb.getAttribute('data-ev')); return; }
+  const chip = e.target.closest('.chip[data-pid]');
+  if (chip){ openPerson(chip.getAttribute('data-pid')); return; }
+  const row = e.target.closest('.relRow');
+  if (row){
+    const edge = EDGES[+row.dataset.eidx];
+    if (edge){
+      const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+      if (a) showPairInfo(a, edge.a === a ? edge.b : edge.a);
+    }
+  }
+});
+
+function renderGraph(){
+  if (graph.mode === 'ego') renderEgo(); else renderFull();
+}
+function goGraph(id){
+  if (id && byId[id]){ graph.center = id; graph.fullSel = id; }
+  graph.mode = 'ego';
+  updateGraphCtrl();
+  showTab('graph');
+  renderEgo();
+}
+function updateGraphCtrl(){
+  $('modeEgo').classList.toggle('on', graph.mode === 'ego');
+  $('modeAll').classList.toggle('on', graph.mode === 'all');
+}
+$('modeEgo').addEventListener('click', () => { graph.mode = 'ego'; updateGraphCtrl(); renderEgo(); });
+$('modeAll').addEventListener('click', () => { graph.mode = 'all'; graph.fullSel = null; updateGraphCtrl(); renderFull(); });
+$('zoomIn').addEventListener('click', () => zoomByCenter(1.25));
+$('zoomOut').addEventListener('click', () => zoomByCenter(0.8));
+$('zoomFit').addEventListener('click', fitView);
+$('graphReset').addEventListener('click', () => {
+  graph.fullSel = null;
+  if (graph.mode === 'ego') graph.center = DEFAULT_CENTER;
+  renderGraph();
+});
+
+// ══════════════════════════════════════════════════════════════
+//  필터 · 탭 전환 · 초기화
+// ══════════════════════════════════════════════════════════════
+$('facFilter').addEventListener('click', e => {
+  const b = e.target.closest('.fchip'); if (!b) return;
+  state.fac = b.dataset.fac;
+  renderFacFilter();
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.hidden = !(state.fac === 'all' || state.fac === def.key);
+    o.col.classList.remove('collapsed');
+    o.fold.textContent = '접기 ▾';
+  });
+  $('board').classList.toggle('single', state.fac !== 'all');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+function onKindClick(e){
+  const b = e.target.closest('.kchip'); if (!b) return;
+  const k = b.dataset.kind;
+  if (state.kinds.has(k)){
+    if (state.kinds.size <= 1) return;   // 최소 하나는 켜 둠
+    state.kinds.delete(k);
+  } else {
+    state.kinds.add(k);
+  }
+  applyKindFilter();
+  renderKindChips();
+  buildBoard();
+  if (state.tab === 'graph') renderGraph();
+}
+$('kindFilter').addEventListener('click', onKindClick);
+$('kindFilterGraph').addEventListener('click', onKindClick);
+
+const tabBtns = Array.from(document.querySelectorAll('.tab'));
+function showTab(name){
+  state.tab = name;
+  tabBtns.forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  ['board','graph','events','guide'].forEach(k => {
+    const pane = $('tab-' + k);
+    if (pane) pane.hidden = (k !== name);
+  });
+  if (name === 'graph') renderGraph();
+  if (name === 'events') renderEvents();
+  window.scrollTo({ top: 0 });
+}
+tabBtns.forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+$('expandAll').addEventListener('click', () => setAllCols(false));
+$('collapseAll').addEventListener('click', () => setAllCols(true));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (!resEl.hidden){ resEl.hidden = true; qEl.blur(); }
+    else if (state.open) closeSheet();
+  }
+});
+
+function init(){
+  applyKindFilter();
+  renderLegend();
+  renderFacFilter();
+  renderKindChips();
+  buildBoard();
+  buildEventsFilter();
+  renderEvents();
+  const stat = $('statLine');
+  if (stat) stat.textContent = `${P.length}명 ${LBL.unit} · 관계 ${EDGES.length} · ${LBL.eventUnit} ${EVENTS.length}`;
+  updateGraphCtrl();
+}
+init();
+</script>
+</body>
+</html>

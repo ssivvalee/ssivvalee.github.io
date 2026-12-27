@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a16">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="로마 황제 계보 — 실제 역사 인물 페이지. 율리우스-클라우디우스 왕조부터 오현제·세베루스·3세기 위기·콘스탄티누스·서로마 멸망·동로마까지 황제와 황실 인물 78명, 관계 132개, 사건 33개를 한눈에 보는 인터랙티브 관계 지도·연표. 그리스·로마 신화 가계도(루트)와는 다른 실제 역사 인물입니다.">
+<title>로마 황제 계보 (실제 역사 인물) — 그리스·로마 신화 가계도 아님</title>
+<style>:root{
+  --bg:#070c18; --panel:#101a30; --panel2:#0e172c; --card:#141f38; --card2:#1a2947;
+  --line:#27375a; --line2:#3b4f7c; --text:#f4ecd9; --muted:#a9b7d1; --dim:#7e8cab;
+  --gold:#e9c86e; --gold2:#f8e4ac; --hero:#f39244;
+  --tc:#e9c86e; --cc:#e9c86e;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Nanum Myeongjo","AppleMyungjo",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);line-height:1.45;
+  background:
+    radial-gradient(1000px 520px at 78% -8%, rgba(58,88,150,.34), transparent 60%),
+    radial-gradient(820px 520px at -10% 18%, rgba(110,72,160,.22), transparent 62%),
+    radial-gradient(900px 600px at 50% 108%, rgba(160,110,50,.13), transparent 65%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6;
+  background-image:
+    radial-gradient(1.3px 1.3px at 22px 34px, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(1px 1px at 140px 88px, rgba(255,255,255,.4), transparent 100%),
+    radial-gradient(1.2px 1.2px at 280px 190px, rgba(255,240,200,.5), transparent 100%),
+    radial-gradient(1px 1px at 420px 60px, rgba(255,255,255,.35), transparent 100%),
+    radial-gradient(1.5px 1.5px at 520px 300px, rgba(200,220,255,.45), transparent 100%),
+    radial-gradient(1px 1px at 90px 330px, rgba(255,255,255,.35), transparent 100%),
+    radial-gradient(1.1px 1.1px at 360px 420px, rgba(255,255,255,.3), transparent 100%),
+    radial-gradient(1px 1px at 600px 140px, rgba(255,255,255,.35), transparent 100%);
+  background-size:640px 520px;background-repeat:repeat;
+}
+body.noScroll{overflow:hidden}
+a{color:var(--gold)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── 상단 바 ── */
+header.top{
+  position:sticky;top:0;z-index:70;
+  background:linear-gradient(180deg, rgba(7,12,24,.985), rgba(7,12,24,.94));
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 22px rgba(0,0,0,.35);
+  padding-top:env(safe-area-inset-top);
+}
+.inner{max-width:1500px;margin:0 auto;padding:8px 14px 0}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:0}
+.mark{
+  width:35px;height:35px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(circle at 32% 26%, #fff0c0, #e9c86e 45%, #a37420 85%);
+  color:#241a05;font-family:Georgia,serif;font-weight:700;font-size:20px;line-height:1;
+  box-shadow:0 0 20px rgba(233,200,110,.35), inset 0 0 0 1px rgba(255,255,255,.4);
+}
+.brandTxt{min-width:0}
+h1{
+  margin:0;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.005em;line-height:1.2;
+  background:linear-gradient(92deg,#fff4d6 10%,#e9c86e 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;
+}
+.sub{margin:1px 0 0;font-size:10.5px;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.searchWrap{position:relative;flex:1 1 240px;min-width:150px}
+.searchIcon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.65;pointer-events:none}
+#q{
+  width:100%;padding:10px 36px 10px 33px;border-radius:12px;border:1px solid var(--line2);
+  background:#0b1327;color:var(--text);font-size:15px;outline:none;transition:border-color .15s, box-shadow .15s;
+  min-height:42px;
+}
+#q::placeholder{color:#7b89a6}
+#q:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,200,110,.18)}
+#q::-webkit-search-cancel-button{display:none}
+#qclear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
+  border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;
+}
+.results{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:85;background:#0c1529;
+  border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 46px rgba(0,0,0,.6);
+  max-height:62vh;overflow:auto;padding:6px;overscroll-behavior:contain;
+}
+.resItem{
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:10px;border:0;
+  background:transparent;color:var(--text);text-align:left;cursor:pointer;font-size:14.5px;
+}
+.resItem:hover,.resItem.sel{background:#182643}
+.resItem .e{font-size:21px;width:30px;text-align:center;flex:0 0 auto}
+.resItem .rtxt{display:flex;flex-direction:column;min-width:0}
+.resItem .rname{font-weight:700}
+.resItem .rname small{color:var(--muted);font-weight:500;font-size:11.5px}
+.resItem .rsub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noRes{padding:12px 10px;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;margin-top:7px}
+.tab{
+  flex:1;padding:9px 6px 8px;border:0;background:transparent;color:var(--muted);
+  font-size:14.5px;font-weight:700;letter-spacing:.01em;border-bottom:2.5px solid transparent;cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s;border-radius:8px 8px 0 0;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.tab.on{color:var(--gold2);border-bottom-color:var(--gold);background:linear-gradient(180deg,transparent,rgba(233,200,110,.07))}
+
+main{position:relative;z-index:1}
+
+/* ── 계보도 ── */
+.toolbar{
+  max-width:1500px;margin:0 auto;padding:8px 14px 2px;display:flex;align-items:center;gap:8px;
+}
+.legend{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;padding-bottom:2px;scrollbar-width:none}
+.legend::-webkit-scrollbar{display:none}
+.lg{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);
+  background:#0e172c;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;flex:0 0 auto;
+}
+.lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.toolBtns{display:flex;gap:6px;flex:0 0 auto}
+.tbtn{
+  font-size:11.5px;color:var(--muted);background:#0e172c;border:1px solid var(--line);
+  border-radius:9px;padding:6px 9px;cursor:pointer;white-space:nowrap;min-height:32px;
+}
+.tbtn:hover{color:var(--text);border-color:var(--line2)}
+.hint{max-width:1500px;margin:0 auto;padding:2px 16px 0;font-size:11px;color:var(--dim);line-height:1.5}
+.hint b{color:var(--muted);font-weight:600}
+.boardWrap{max-width:1500px;margin:0 auto}
+.board{
+  display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:8px 14px 22px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-color:var(--line2) transparent;
+}
+.board::-webkit-scrollbar{height:8px}
+.board::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
+.col{
+  flex:0 0 min(86vw, 336px);min-width:0;scroll-snap-align:start;
+  display:flex;flex-direction:column;gap:8px;
+}
+.colHead{
+  display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:14px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--cc) 20%, #0e172c), #0e172c 72%);
+  border:1px solid color-mix(in srgb, var(--cc) 48%, var(--line));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.colIcon{font-size:19px;flex:0 0 auto;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--cc) 55%, transparent))}
+.colTw{min-width:0;flex:1 1 auto}
+.colTitle{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.01em;line-height:1.2;color:#fff6e2}
+.colSub{font-size:10.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.colCount{font-size:10.5px;background:#0a1224;border:1px solid var(--line);padding:2px 7px;border-radius:999px;color:var(--muted);flex:0 0 auto}
+.foldBtn{
+  font-size:11px;border:1px solid var(--line);background:#0a1224;color:var(--muted);
+  border-radius:8px;padding:5px 8px;cursor:pointer;flex:0 0 auto;min-height:30px;
+}
+.foldBtn:hover{color:var(--text);border-color:var(--line2)}
+.col.collapsed .colBody{display:none}
+.col.collapsed{flex-basis:min(86vw, 336px)}
+.colBody{display:flex;flex-direction:column;gap:7px}
+
+.card{
+  position:relative;display:grid;grid-template-columns:42px 1fr;column-gap:9px;align-items:start;
+  padding:9px 11px 9px 10px;border-radius:14px;cursor:pointer;
+  background:linear-gradient(155deg, var(--card2), var(--card) 62%);
+  border:1px solid var(--line);border-left:4px solid var(--tc);
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+  transition:transform .16s ease, border-color .16s ease, box-shadow .2s ease;
+  animation:rise .45s both;animation-delay:calc(var(--i) * 1ms);
+  -webkit-tap-highlight-color:transparent;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card:hover{border-color:var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.42)}
+.card:active{transform:scale(.988)}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{
+  0%,55%{box-shadow:0 0 0 2px var(--gold), 0 0 28px rgba(233,200,110,.55)}
+  100%{box-shadow:0 4px 14px rgba(0,0,0,.28)}
+}
+.card .em{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px;line-height:1;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 38%, #1a2744), #0b1428 78%);
+  border:1px solid color-mix(in srgb, var(--tc) 45%, transparent);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.35);
+  -webkit-user-select:none;user-select:none;
+}
+.cbody{min-width:0;display:flex;flex-direction:column;gap:1px}
+.card .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.25}
+.card .nmk{font-weight:700;font-size:15.5px;letter-spacing:-.01em;color:#fff8ea}
+.card .subn{font-weight:500;font-size:11px;color:var(--muted)}
+.badge{
+  font-size:9.5px;font-weight:700;padding:1.5px 6px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb, var(--tc) 20%, transparent);color:var(--tc);
+  border:1px solid color-mix(in srgb, var(--tc) 42%, transparent);letter-spacing:.02em;
+}
+.card .sym{font-size:11px;color:var(--gold);opacity:.9;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .dom{font-size:11.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.kidsBtn{
+  align-self:flex-start;margin-top:3px;font-size:11px;color:var(--muted);background:#0b1428;
+  border:1px solid var(--line);border-radius:8px;padding:3px 8px;cursor:pointer;line-height:1.3;
+}
+.kidsBtn:hover{color:var(--gold2);border-color:var(--line2)}
+.card .kids{
+  grid-column:1/-1;display:none;flex-wrap:wrap;gap:5px;padding-top:6px;margin-top:5px;
+  border-top:1px dashed var(--line);
+}
+.card.open .kids{display:flex}
+.card[data-type="hero"]{
+  background:linear-gradient(155deg, #3a2a1c, #1a2034 68%);
+  border-left-color:var(--hero);
+  box-shadow:0 4px 16px rgba(0,0,0,.3), inset 0 0 0 1px rgba(243,146,68,.08);
+}
+.card[data-type="hero"] .em{
+  background:radial-gradient(circle at 30% 25%, #ffd08c, #7c3d11 82%);
+  border-color:rgba(255,200,130,.55);
+}
+.card[data-type="hero"] .nmk{color:#ffe7c4}
+.card[data-type="hero"] .badge.heroBadge{
+  background:linear-gradient(92deg,#f39244,#ffcf8a);color:#2a1505;border-color:transparent;
+  box-shadow:0 0 10px rgba(243,146,68,.35);
+}
+.card[data-type="hero"] .dom{color:#d9c4ab}
+.card[data-type="olympian"]{background:linear-gradient(155deg, #242a4a, #161f38 62%)}
+.card[data-type="primordial"] .nmk{color:#dbe6f7}
+
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line2);background:#0d1730;color:var(--text);
+  cursor:pointer;transition:border-color .14s, background .14s;max-width:100%;
+}
+.chip:hover{border-color:var(--gold);background:#152340}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.chip .csub{color:var(--muted);font-size:.88em}
+.chip.kid{font-size:11.5px;padding:3px 8px}
+.chip.evChip{white-space:normal;text-align:left;border-radius:10px;border-color:#5c4a26;background:#221a0e;color:#f4dfb8}
+.chip.evChip:hover{border-color:var(--gold)}
+.chip .eraDot{font-size:11px}
+
+/* ── 상세 시트 ── */
+.overlay{position:fixed;inset:0;background:rgba(3,6,13,.78);z-index:90;opacity:0;transition:opacity .2s ease}
+.overlay.show{opacity:1}
+.sheet{
+  position:fixed;z-index:100;left:0;right:0;bottom:0;margin:0 auto;width:min(700px,100%);
+  max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  background:linear-gradient(170deg,#1a2745,#0e172c 46%);
+  border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:0 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 60px rgba(0,0,0,.65);
+  transform:translateY(26px);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+}
+.sheet.show{transform:none;opacity:1}
+@media(min-width:760px){
+  .sheet{bottom:16px;border-radius:22px;border-bottom:1px solid var(--line2);max-height:86vh}
+}
+.sheetGrab{width:44px;height:4px;border-radius:99px;background:#5a6b92;margin:9px auto 5px}
+.sheetHead{display:flex;align-items:flex-start;gap:11px;padding-top:4px}
+.backBtn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#0e172c;color:var(--gold2);
+  font-size:15px;cursor:pointer;flex:0 0 auto;margin-top:14px;
+}
+.sheetEm{
+  width:62px;height:62px;border-radius:17px;display:grid;place-items:center;font-size:34px;line-height:1;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 42%, #1a2744), #0b1428 80%);
+  border:1px solid color-mix(in srgb, var(--tc) 50%, transparent);
+  box-shadow:inset 0 0 18px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+}
+.sheetTitleWrap{flex:1 1 auto;min-width:0}
+.sheetName{font-family:var(--serif);font-size:23px;font-weight:700;margin:2px 0 0;line-height:1.18;letter-spacing:-.005em;color:#fff7e6;overflow-wrap:anywhere}
+.sheetName small{font-size:.55em;color:var(--muted);font-weight:500;font-family:var(--sans)}
+.sheetSub{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+.sheetBadges{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.sheetTop{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 2px}
+.fact{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;background:#0d1730;
+  border:1px solid var(--line);padding:5px 9px;border-radius:10px;line-height:1.35;max-width:100%;
+}
+.fact b{color:var(--gold2);font-weight:600;font-size:10.5px;letter-spacing:.04em}
+.blurb{font-size:14px;line-height:1.55;margin:10px 0 2px;color:#eae3d1}
+.secTitle{
+  font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:17px 0 8px;
+  display:flex;align-items:center;gap:9px;text-transform:uppercase;
+}
+.secTitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.famRow{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
+.famLabel{flex:0 0 76px;font-size:11px;color:var(--gold);padding-top:5px;letter-spacing:.02em;line-height:1.3}
+.famRow .chips{flex:1 1 auto;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.empty{font-size:12px;color:var(--dim);padding-top:4px}
+.relCard{
+  border:1px solid var(--line);border-radius:12px;background:#0c1529;padding:8px 10px;margin-bottom:6px;
+}
+.relTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.relCard .desc{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#c3cfe4}
+.tag{
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;
+  background:#1a2a49;color:#bcd0f5;border:1px solid var(--line2);letter-spacing:.01em;
+}
+.tag.story{background:#3a2a1a;color:#ffd59c;border-color:#6b4a26}
+.lnk{
+  border:0;background:transparent;color:var(--gold);font-size:11.5px;cursor:pointer;padding:0 2px;
+  text-decoration:underline;text-underline-offset:2px;
+}
+.note{
+  font-size:12.5px;line-height:1.6;color:#bcc8de;background:#0c1529;
+  border-left:3px solid var(--line2);border-radius:0 10px 10px 0;padding:8px 10px;margin:0;
+}
+.sheetActions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line2);background:#101a30;color:var(--text);font-size:13px;font-weight:600;
+  padding:9px 14px;border-radius:11px;cursor:pointer;min-height:42px;
+}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(92deg,#e9c86e,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.btn.gold:hover{filter:brightness(1.06)}
+.evTopLine{display:flex;align-items:center;gap:7px;margin-top:3px;flex-wrap:wrap}
+.evNo{font-family:Georgia,serif;color:var(--gold);font-size:12px;letter-spacing:.05em}
+.evEra{
+  font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);
+  color:var(--muted);background:#0d1730;white-space:nowrap;
+}
+.evSheetTitle{font-size:21px;margin-top:4px}
+.closeBtn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0e172c;
+  color:var(--text);font-size:15px;cursor:pointer;flex:0 0 auto;margin-left:4px;
+}
+.closeBtn:hover{border-color:var(--line2)}
+
+/* ── 사건 탭 ── */
+.eventsHead{max-width:900px;margin:0 auto;padding:12px 14px 0}
+.paneTitle{font-family:var(--serif);font-size:21px;margin:0 0 9px;color:var(--gold2);letter-spacing:.01em}
+.eventsFilter{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.eventsFilter::-webkit-scrollbar{display:none}
+.eraBtn{
+  font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+  background:#0e172c;color:var(--muted);white-space:nowrap;cursor:pointer;min-height:30px;
+}
+.eraBtn.on{background:linear-gradient(180deg,#3a2d12,#2a2008);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.events{max-width:900px;margin:0 auto;padding:10px 14px 34px;display:flex;flex-direction:column;gap:10px}
+.evCard{
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;
+  background:linear-gradient(155deg,#182541,#101a2f 65%);
+  transition:border-color .16s, transform .16s, box-shadow .2s;
+  animation:rise .4s both;-webkit-tap-highlight-color:transparent;
+}
+.evCard:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line));transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.evHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.evTitle{font-family:var(--serif);font-weight:700;font-size:16.5px;margin:0;line-height:1.3;color:#fff7e6;flex:1 1 auto;min-width:0}
+.evHead .evEra{margin-left:auto}
+.evSum{font-size:12.8px;color:#cbd5e8;margin:6px 0 8px;line-height:1.55}
+.evMeta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--dim);flex-wrap:wrap}
+.evMore{margin-left:auto;color:var(--gold)}
+
+/* ── 사건 상세: 배경·전개·결과 · 링크 ── */
+.evWiki{display:inline-flex;align-items:center;gap:3px;color:var(--gold);text-decoration:none;font-weight:700;font-size:11px;line-height:1.3;padding:2px 8px;border:1px solid #4a3c20;border-radius:999px;background:#1a160d;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.evWiki:hover{border-color:var(--gold);background:#241d0f}
+.evStory{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.evSec{position:relative;border:1px solid var(--line);border-radius:13px;background:linear-gradient(160deg,#13203a,#0d162b);padding:10px 12px 11px 15px;overflow:hidden}
+.evSec::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--sec,var(--gold))}
+.evSecTitle{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--sec,var(--gold2))}
+.evSecTitle i{width:7px;height:7px;border-radius:50%;background:var(--sec,var(--gold));display:inline-block;flex:0 0 auto}
+.evSec p{margin:0;font-size:13.6px;line-height:1.72;color:#e7e1d3;word-break:keep-all;overflow-wrap:anywhere}
+.evSec.bg{--sec:#7fb0f0}
+.evSec.flow{--sec:#e9c86e}
+.evSec.result{--sec:#6fd6a4}
+.evNote{margin-top:9px;border:1px dashed #6b5a35;border-radius:12px;background:#1a160d;padding:9px 11px}
+.evNoteTag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#241a05;background:linear-gradient(92deg,#e9c86e,#c79a3a);border-radius:999px;padding:2px 8px;margin-bottom:5px}
+.evNote p{margin:0;font-size:12.6px;line-height:1.65;color:#dbd1b8;word-break:keep-all;overflow-wrap:anywhere}
+.evLinks{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.evLink{display:flex;align-items:center;gap:10px;text-decoration:none;border:1px solid #4a3c20;border-radius:12px;background:linear-gradient(160deg,#1b2438,#12192c);padding:9px 11px;color:var(--text);min-height:48px;transition:border-color .15s, background .15s, transform .15s;-webkit-tap-highlight-color:transparent}
+.evLink:hover{border-color:var(--gold);background:linear-gradient(160deg,#222d47,#151e35);transform:translateY(-1px)}
+.evLinkIc{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#2a2110;border:1px solid #5c4a26;font-size:16px}
+.evLinkBody{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.evLinkT{font-size:13.6px;font-weight:700;color:#fff4d8;line-height:1.35}
+.evLinkK{font-size:10.5px;color:var(--gold);letter-spacing:.03em;margin-top:2px}
+.evLinkGo{flex:0 0 auto;font-size:15px;color:var(--gold)}
+@media (max-width:640px){
+  .evSec{padding:9px 10px 10px 13px}
+  .evSec p{font-size:13.2px}
+  .evLink{min-height:46px;padding:8px 10px;gap:8px}
+  .evMeta{gap:6px 8px}
+}
+
+/* ── 관계 지도 ── */
+.graphBar{
+  max-width:1200px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:11px;overflow:hidden;background:#0c1529}
+.seg button{
+  border:0;background:transparent;color:var(--muted);padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;
+}
+.seg button.on{background:linear-gradient(180deg,#2b3f6b,#1b2b4d);color:var(--gold2)}
+.gctrl{margin-left:auto;display:flex;gap:6px}
+.gctrl button{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#0e172c;
+  color:var(--text);font-size:17px;cursor:pointer;line-height:1;
+}
+.gctrl button#zoomFit{width:auto;padding:0 11px;font-size:12px}
+.gctrl button:hover{border-color:var(--line2)}
+.graphWrap{max-width:1200px;margin:0 auto;padding:0 10px}
+#graph{
+  display:block;width:100%;height:min(62vh, 600px);min-height:330px;
+  background:radial-gradient(circle at 50% 45%, #14203a, #091021 74%);
+  border:1px solid var(--line);border-radius:18px;
+  touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#graph:active{cursor:grabbing}
+#graph text{
+  font-family:var(--sans);pointer-events:none;-webkit-user-select:none;user-select:none;
+}
+.g-node{cursor:pointer}
+.g-edge-label{cursor:pointer}
+.gHint{margin-left:auto;font-size:10.5px;color:var(--dim);line-height:1.4}
+.graphInfo{
+  max-width:1200px;margin:10px auto 0;padding:0 14px;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted);min-height:36px;
+}
+.graphInfo .who{color:var(--gold2);font-weight:700;font-size:15px}
+.graphInfo .whoSub{color:var(--muted)}
+.pairDash{color:var(--dim)}
+.pairLines{flex-basis:100%;display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.pairLine{font-size:12.5px;color:#cbd6ea;display:flex;flex-wrap:wrap;align-items:center;gap:5px;line-height:1.45}
+.pairDesc{color:var(--muted)}
+.miniBtn{
+  border:1px solid var(--line2);background:#0e172c;color:var(--text);font-size:11.5px;
+  padding:5px 9px;border-radius:9px;cursor:pointer;min-height:30px;white-space:nowrap;
+}
+.miniBtn:hover{border-color:var(--gold)}
+.miniBtn.gold{background:linear-gradient(92deg,#e9c86e,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.graphList{max-width:1200px;margin:8px auto 34px;padding:0 14px;display:flex;flex-direction:column;gap:6px}
+.relHead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);padding:3px 3px 2px}
+.relHead b{color:var(--gold2)}
+.relHeadHint{color:var(--dim)}
+.relRow{
+  display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:12px;background:#0d162b;cursor:pointer;transition:border-color .14s, background .14s;
+}
+.relRow:hover{border-color:var(--line2);background:#101b33}
+.relRow.storyRow{border-left:3px solid #8a6535}
+.relRow .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rowArrow{margin-left:auto;font-size:17px;opacity:.85}
+.relRow .desc{margin:0;font-size:12.5px;color:#bcc8de;line-height:1.45}
+
+/* ── 꼬리말 ── */
+.foot{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:10px 16px 30px;border-top:1px solid rgba(255,255,255,.05)}
+.foot p{margin:8px 0 0;font-size:11px;color:var(--dim);line-height:1.6;text-align:center}
+
+/* ── 반응형 ── */
+@media (max-width:640px){
+  .inner{padding:7px 10px 0}
+  h1{font-size:15.5px}
+  .sub{font-size:9.5px}
+  .mark{width:31px;height:31px;font-size:17px}
+  .searchWrap{flex:1 1 100%;order:3}
+  .bar{gap:8px}
+  .tabs{margin-top:4px}
+  .tab{font-size:13.5px;padding:8px 4px 7px}
+  .toolbar{padding:8px 10px 2px}
+  .hint{padding:2px 12px 0}
+  .board{padding:8px 10px 20px;gap:10px}
+  .col{flex-basis:min(88vw, 336px)}
+  .legend .lg{font-size:10.5px}
+  .sheet{padding:0 13px calc(16px + env(safe-area-inset-bottom))}
+  .sheetName{font-size:20px}
+  .sheetEm{width:54px;height:54px;font-size:29px}
+  .famLabel{flex-basis:64px;font-size:10.5px}
+  #graph{height:min(58vh, 520px);min-height:320px}
+  .gHint{flex-basis:100%;margin-left:0}
+  .graphList{padding:0 10px}
+  .evCard{padding:11px 12px}
+  .evTitle{font-size:15.5px}
+}
+@media (min-width:1240px){
+  .col{flex:1 1 250px;max-width:360px}
+  .board{overflow-x:visible}
+  .boardWrap{padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
+/* ── MCU 인물관계도 추가 스타일 ── */
+.filterRow{max-width:1500px;margin:0 auto;padding:6px 14px 0;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.filterRow::-webkit-scrollbar{display:none}
+.fLabel{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--gold);padding-right:2px}
+.fChips{display:flex;gap:6px;flex-wrap:nowrap}
+.fchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#0e172c;color:var(--muted);white-space:nowrap;cursor:pointer;min-height:30px}
+.fchip i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.fchip:hover{border-color:var(--line2);color:var(--text)}
+.fchip.on{background:linear-gradient(180deg,#2b3f6b,#1b2b4d);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.fchip.kchip.on{background:linear-gradient(180deg,#233150,#16223c)}
+.fchip.dim{opacity:.48;text-decoration:line-through}
+.graphKinds{padding-top:0}
+.board.single{align-items:flex-start}
+.board.single .col{flex:1 1 100%;max-width:760px;margin:0 auto}
+.tag.k-family{background:#16243f;color:#c3d5f5;border-color:#3f5d8f}
+.tag.k-sworn{background:#3a2d10;color:#f6df9f;border-color:#7a5e22}
+.tag.k-bond{background:#3a2238;color:#f3c0e4;border-color:#7d4a7c}
+.tag.k-mentor{background:#12302e;color:#a8ede2;border-color:#2f7a72}
+.tag.k-rival{background:#3d1a1c;color:#ffb3ad;border-color:#8f3a3a}
+.relLab{font-size:11.5px;font-weight:700;color:#f3e7cd}
+.relCard.k-family,.relCard.k-sworn,.relCard.k-bond,.relCard.k-mentor,.relCard.k-rival{border-left-width:3px;border-left-style:solid}
+.relRow.k-family,.relRow.k-sworn,.relRow.k-bond,.relRow.k-mentor,.relRow.k-rival{border-left-width:3px;border-left-style:solid}
+.relGroupTitle{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#d7e1f4;margin:12px 0 6px;letter-spacing:.02em}
+.relGroupTitle i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.relGroupTitle span{font-size:10.5px;font-weight:600;color:var(--dim);background:#0d1730;border:1px solid var(--line);border-radius:999px;padding:0 7px}
+@media (max-width:640px){
+  .filterRow{padding:6px 10px 0}
+  .board.single .col{max-width:100%}
+}
+
+.graphWrap{max-width:900px}
+#graph{height:min(70vh, 680px)}
+#graphReset{width:auto;padding:0 11px;font-size:12px}
+@media (max-width:640px){ .graphWrap{padding:0 10px} #graph{height:min(60vh, 560px)} }
+
+
+/* ── MCU 인물관계도 추가 스타일 ── */
+.abilityBox{border:1px solid var(--line2);border-radius:13px;background:linear-gradient(160deg,#162644,#0e1830);padding:10px 12px;margin:10px 0 2px}
+.abilityBox .abTitle{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold);margin-bottom:4px}
+.abilityBox p{margin:0;font-size:13.4px;line-height:1.65;color:#f0e8d6;word-break:keep-all;overflow-wrap:anywhere}
+.tab{font-size:13.5px;padding:9px 4px 8px}
+@media (max-width:640px){ .tab{font-size:12px;padding:8px 1px 7px} h1{font-size:15px} }
+.tag.k-ally{background:#3a2d10;color:#f6df9f;border-color:#7a5e22}
+.tag.k-romance{background:#3a2238;color:#f3c0e4;border-color:#7d4a7c}
+.relCard.k-ally,.relCard.k-romance,.relCard.k-family,.relCard.k-mentor,.relCard.k-rival{border-left-width:3px;border-left-style:solid}
+.relRow.k-ally,.relRow.k-romance,.relRow.k-family,.relRow.k-mentor,.relRow.k-rival{border-left-width:3px;border-left-style:solid}
+/* ── 세력·팀 탭 ── */
+.guide{max-width:960px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:14px}
+.gHero{border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(155deg,#1a2946,#0f1930 70%);box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.gKicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#241a05;background:linear-gradient(92deg,#e9c86e,#c79a3a);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.gLead{font-size:14px;line-height:1.75;color:#e7e1d3;margin:0 0 12px;word-break:keep-all}
+.gLead b{color:var(--gold2)}
+.gFacts{display:flex;flex-wrap:wrap;gap:6px}
+.gFact{font-size:11.5px;color:#cbd5e8;background:#0d1730;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.gFact b{color:#fff4d8}
+.gSec{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#131f38,#0c152a);padding:14px 14px 12px}
+.gH{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--serif);font-size:17px;color:var(--gold2);letter-spacing:.01em;line-height:1.3}
+.gNo{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:13px;font-weight:700;color:#241a05;background:radial-gradient(circle at 32% 26%,#fff0c0,#e9c86e 45%,#a37420 85%)}
+.gSub{font-size:12.4px;color:var(--muted);margin:-4px 0 10px;line-height:1.65;word-break:keep-all}
+.gSteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gStep{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;background:#0f1a31;padding:10px 11px}
+.gStepN{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#24365c;border:1px solid var(--line2);color:var(--gold2);font-weight:700;font-size:13px}
+.gStep > div > b{display:block;font-size:13.5px;color:#fff4d8;margin-bottom:2px}
+.gStep p b{display:inline;font-size:inherit;color:var(--gold2);margin:0}
+.gStep p{margin:0;font-size:12.6px;line-height:1.65;color:#cbd5e8;word-break:keep-all}
+.gGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gTile{border:1px solid var(--line);border-radius:12px;background:#0f1a31;padding:9px 10px}
+.gTile .t{font-size:13px;font-weight:700;color:#fff4d8;display:flex;align-items:center;gap:6px}
+.gTile .d{font-size:11.8px;line-height:1.55;color:#b9c6dd;margin-top:3px;word-break:keep-all}
+.gList{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.gList li{font-size:12.8px;line-height:1.65;color:#d7e1f4;word-break:keep-all}
+.gList b{color:var(--gold2)}
+.gTable{width:100%;border-collapse:collapse;font-size:12.4px}
+.gTable th,.gTable td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.55}
+.gTable th{background:#14233f;color:var(--gold2);font-size:11.5px;white-space:nowrap}
+.gTable td{color:#d7e1f4}
+.gTable td b{color:#fff4d8}
+.gTableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.gWarn{border:1px dashed #6b5a35;border-radius:12px;background:#1a160d;padding:9px 11px;font-size:12.2px;line-height:1.6;color:#dbd1b8;margin-top:8px}
+.gLinks{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.gGloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.gTerm{border:1px solid var(--line);border-radius:12px;background:#0f1a31;padding:8px 10px;margin:0}
+.gTerm dt{font-size:12.8px;font-weight:700;color:#fff4d8}
+.gTerm dd{margin:3px 0 0;font-size:11.8px;line-height:1.6;color:#b9c6dd;word-break:keep-all}
+.gChipLink{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+@media (max-width:640px){ .guide{padding:10px 10px 34px} .gSec{padding:12px 11px 10px} .gH{font-size:15.5px} .gTable{font-size:11.6px} .gTable th,.gTable td{padding:6px 6px} .gLead{font-size:13.4px} }
+@media (min-width:1240px){
+  .board{overflow-x:auto}
+  .col{flex:1 0 232px;max-width:360px;min-width:232px}
+}
+
+
+/* ── 로마 황제 계보 테마 ── */
+:root{ --bg:#0c0a16; }
+body{
+  background:
+    radial-gradient(1000px 520px at 78% -8%, rgba(120,70,170,.30), transparent 60%),
+    radial-gradient(820px 520px at -10% 18%, rgba(160,45,60,.20), transparent 62%),
+    radial-gradient(900px 600px at 50% 108%, rgba(160,130,60,.16), transparent 65%),
+    var(--bg);
+}
+header.top{ background:linear-gradient(180deg, rgba(12,10,22,.985), rgba(12,10,22,.94)); }
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <div class="bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">🏛️</span>
+        <div class="brandTxt">
+          <h1>로마 황제 계보 (실제 역사)</h1>
+          <p class="sub" id="statLine">실제 역사 인물 — 그리스·로마 신화 가계도 아님 · 카이사르부터 서로마 멸망까지</p>
+        </div>
+      </div>
+      <div class="searchWrap">
+        <span class="searchIcon" aria-hidden="true">🔍</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="인물 검색 — 아우구스투스, 트라야누스, 네로, 콘스탄티누스…" aria-label="인물 이름 검색">
+        <button id="qclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        <div id="results" class="results" hidden role="listbox" aria-label="검색 결과"></div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab on" data-tab="board" role="tab" aria-selected="true" type="button">🏛️ 인물</button>
+      <button class="tab" data-tab="graph" role="tab" aria-selected="false" type="button">🕸 관계 지도</button>
+      <button class="tab" data-tab="events" role="tab" aria-selected="false" type="button">📜 사건 연표</button>
+      <button class="tab" data-tab="guide" role="tab" aria-selected="false" type="button">📖 시대 안내</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section id="tab-board" class="tabpane" role="tabpanel" aria-label="분류별 인물">
+    <div class="toolbar">
+      <div class="legend" id="facLegend" aria-label="분류 색 안내"></div>
+      <div class="toolBtns">
+        <button id="expandAll" class="tbtn" type="button">열 모두 펼치기</button>
+        <button id="collapseAll" class="tbtn" type="button">열 모두 접기</button>
+      </div>
+    </div>
+    <div class="filterRow">
+      <span class="fLabel">분류</span>
+      <div id="facFilter" class="fChips" role="group" aria-label="분류 필터"></div>
+    </div>
+    <div class="filterRow">
+      <span class="fLabel">관계 유형</span>
+      <div id="kindFilter" class="fChips" role="group" aria-label="관계 유형 필터"></div>
+    </div>
+    <p class="hint">카드를 누르면 상세 · 카드의 <b>관계 ▾</b>는 연결 인물 펼치기 · <b>분류</b>로 열을 고르고 <b>관계 유형</b>으로 보드와 관계 지도에 그릴 선을 고릅니다 · 이 페이지는 <b>실제 역사 인물</b>만 담았습니다(신화 가계도는 루트 사이트)</p>
+    <div class="boardWrap">
+      <div id="board" class="board" aria-label="분류별 인물"></div>
+    </div>
+  </section>
+
+  <section id="tab-graph" class="tabpane" role="tabpanel" aria-label="관계 지도" hidden>
+    <div class="graphBar">
+      <div class="seg" role="group" aria-label="지도 방식">
+        <button id="modeEgo" class="on" type="button">인물 중심</button>
+        <button id="modeAll" type="button">전체 지도</button>
+      </div>
+      <div class="gctrl">
+        <button id="zoomOut" type="button" aria-label="축소">－</button>
+        <button id="zoomIn" type="button" aria-label="확대">＋</button>
+        <button id="zoomFit" type="button">맞춤</button>
+        <button id="graphReset" type="button">초기화</button>
+      </div>
+    </div>
+    <div class="filterRow graphKinds">
+      <span class="fLabel">관계 유형</span>
+      <div id="kindFilterGraph" class="fChips" role="group" aria-label="관계 유형 필터"></div>
+    </div>
+    <div class="graphWrap">
+      <svg id="graph" role="img" aria-label="로마 황제·황실 인물 관계 그래프" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div id="graphInfo" class="graphInfo"></div>
+    <div id="graphList" class="graphList"></div>
+  </section>
+
+  <section id="tab-events" class="tabpane" role="tabpanel" aria-label="사건 연표" hidden>
+    <div class="eventsHead">
+      <h2 class="paneTitle">사건 연표</h2>
+      <div id="eventsFilter" class="eventsFilter" role="group" aria-label="시대 필터"></div>
+    </div>
+    <div id="events" class="events"></div>
+  </section>
+
+  <section id="tab-guide" class="tabpane" role="tabpanel" aria-label="로마 황제 시대 안내" hidden>
+  <div class="guide">
+    <div class="gHero">
+      <div class="gKicker">🏛 실제 역사 인물</div>
+      <h2 class="paneTitle">로마 황제 계보 한눈에 보기</h2>
+      <p class="gLead"><b>이 페이지는 그리스·로마 신화 가계도가 아닙니다.</b> 루트 사이트에 있는 <b>그리스·로마 신화 가계도(제우스·유피테르·아레스·아프로디테 등)</b>와는 다른, <b>실제 로마 역사 인물</b>의 계보입니다. 기원전 1세기 카이사르부터 기원후 6세기 유스티니아누스까지 <b>황제와 황실 인물 78명</b>, 관계 <b>132개</b>, 사건 <b>33개</b>를 한 파일에 담았어요. 신화 속 인물은 한 명도 들어 있지 않습니다.</p>
+      <div class="gFacts">
+        <span class="gFact">🏛 실제 역사 인물 <b>78명</b></span>
+        <span class="gFact">👑 황제 <b>60명 이상</b></span>
+        <span class="gFact">🔗 관계 <b>132개</b></span>
+        <span class="gFact">📜 사건 <b>33개</b></span>
+        <span class="gFact">📅 범위 <b>BC 100 ~ AD 565</b></span>
+        <span class="gFact">✅ 자료 확인 <b>2026-12-28</b></span>
+      </div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">!</span>이 페이지와 ‘그리스·로마 신화 가계도’의 차이</h3>
+      <div class="gGloss">
+        <div class="gTerm"><dt>그리스·로마 신화 가계도 (루트 사이트)</dt><dd>제우스(유피테르), 헤라(유노), 아테나(미네르바), 아레스(마르스), 아프로디테(베누스) 같은 <b>신화·전설 속 신과 영웅</b>의 가계도. 일부 이름은 로마식으로 읽은 것입니다.</dd></div>
+        <div class="gTerm"><dt>로마 황제 계보 (이 페이지)</dt><dd>카이사르, 아우구스투스, 트라야누스, 콘스탄티누스, 유스티니아누스처럼 <b>실제로 존재했던 로마의 통치자와 황실 인물</b>. 사료(역사 기록)로 확인되는 인물만 담았습니다.</dd></div>
+        <div class="gTerm"><dt>이름의 로마식 표기</dt><dd>‘유피테르·유노’는 신화 속 신의 로마식 이름이고, 이 페이지의 ‘율리우스·클라우디우스·아우구스투스’는 실제 가문과 황제의 이름입니다.</dd></div>
+      </div>
+      <div class="gWarn">📌 로마인들은 자기의 시조를 신화의 아이네아스·로물루스에게서 찾았지만, 이 페이지는 <b>역사 시대의 로마</b>만 다룹니다. 창건 신화(로물루스와 레무스, 늑대)는 넣지 않았습니다.</div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">1</span>시대별 구분</h3>
+      <p class="gSub">‘분류’ 열은 이 페이지의 색 구분과 같습니다. 아래 표의 시대 순서대로 황제가 이어집니다.</p>
+      <div class="gTableWrap"><table class="gTable">
+        <tr><th>시대</th><th>기간</th><th>대표 인물</th><th>핵심 사건</th></tr>
+        <tr><td><b style="color:#d9a066">공화정 말기</b></td><td>기원전 1세기</td><td>카이사르 · 폼페이우스 · 클레오파트라</td><td>삼두정치, 카이사르 암살, 악티움 해전</td></tr>
+        <tr><td><b style="color:#e9c86e">율리우스-클라우디우스</b></td><td>BC 27 ~ 68</td><td>아우구스투스 ~ 네로</td><td>프린키파투스, 브리타니아 정복, 대화재</td></tr>
+        <tr><td><b style="color:#f39244">네 황제·플라비우스</b></td><td>68 ~ 96</td><td>갈바 · 오토 · 비텔리우스 · 베스파시아누스 · 티투스 · 도미티안</td><td>네 황제의 해, 베수비오, 콜로세움</td></tr>
+        <tr><td><b style="color:#7fb0e8">오현제·안토니누스</b></td><td>96 ~ 192</td><td>네르바 ~ 콤모두스</td><td>양자 계승, 최대 영토, 《명상록》</td></tr>
+        <tr><td><b style="color:#c58af0">세베루스 왕조</b></td><td>193 ~ 235</td><td>셉티미우스 세베루스 ~ 세베루스 알렉산데르</td><td>안토니누스 칙령, 시리아 황후들</td></tr>
+        <tr><td><b style="color:#f0645a">3세기 위기</b></td><td>235 ~ 284</td><td>막시미누스 트락스 ~ 카루스, 제노비아</td><td>군인 황제, 팔미라 제국, 제국 재통합</td></tr>
+        <tr><td><b style="color:#5fd3c6">테트라르키아·콘스탄티누스</b></td><td>284 ~ 363</td><td>디오클레티아누스 ~ 율리아누스</td><td>사두정치, 밀라노 칙령, 콘스탄티노폴리스</td></tr>
+        <tr><td><b style="color:#8a9bd8">서·동로마 분열</b></td><td>378 ~ 565</td><td>테오도시우스 1세 ~ 유스티니아누스 1세</td><td>제국 분열, 476년 서로마 멸망, 법전</td></tr>
+      </table></div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">2</span>황제가 바뀌는 방식 — 계승의 흐름</h3>
+      <ul class="gList">
+        <li><b>율리우스-클라우디우스 왕조 (BC 27 ~ 68)</b>: 아우구스투스 → 티베리우스 → 칼리굴라 → 클라우디우스 → 네로. <b>혈연과 양자</b>가 뒤섞여 계승했고, 네로의 자결로 왕조가 끝났습니다.</li>
+        <li><b>네 황제의 해 (69)</b>: 갈바 → 오토 → 비텔리우스 → 베스파시아누스. <b>군대</b>가 황제를 골랐고, 베스파시아누스가 <b>플라비우스 왕조</b>를 열었습니다.</li>
+        <li><b>오현제 (96 ~ 180)</b>: 네르바 → 트라야누스 → 하드리아누스 → 안토니누스 피우스 → 마르쿠스 아우렐리우스. <b>양자 계승</b>이 자리 잡았지만, 마르쿠스가 아들 콤모두스에게 넘기며 끝났습니다.</li>
+        <li><b>세베루스 왕조 (193 ~ 235)</b>: 셉티미우스 세베루스 → 카라칼라·게타 → 엘라가발루스 → 세베루스 알렉산데르. <b>시리아 황후들</b>(율리아 돔나·율리아 마이사)의 영향이 컸습니다.</li>
+        <li><b>3세기 위기 (235 ~ 284)</b>: 군인 황제들이 잇달아 즉위·암살됐고, 한때 제국이 <b>팔미라 제국·갈리아 제국·로마</b>로 나뉘었다가 아우렐리아누스가 통일했습니다.</li>
+        <li><b>사두정치 (293 ~ 305)</b>: 디오클레티아누스가 동·서방을 나눠 두 명의 아우구스투스와 두 명의 카이사르가 다스렸습니다.</li>
+        <li><b>콘스탄티누스 이후 (306 ~ 395)</b>: 콘스탄티누스 1세가 기독교를 공인하고 콘스탄티노폴리스를 세웠으며, 테오도시우스 1세가 국교화하고 제국을 두 아들에게 나눠 주었습니다.</li>
+        <li><b>서·동로마 (395 ~ 476 / 565)</b>: 서로마는 476년 오도아케르가 마지막 황제 로물루스 아우구스툴루스를 폐위하며 멸망했고, 동로마는 유스티니아누스 1세 때까지 이어집니다.</li>
+      </ul>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">3</span>자주 나오는 용어</h3>
+      <div class="gGloss">
+        <div class="gTerm"><dt>공화정</dt><dd>BC 509년경부터 이어지다 BC 27년 아우구스투스의 프린키파투스로 끝난 로마의 정치 체제. 집정관과 원로원이 나라를 이끌었습니다.</dd></div>
+        <div class="gTerm"><dt>프린키파투스</dt><dd>아우구스투스가 만든 ‘제1시민’ 중심의 제정. 형식은 공화정이지만 실권은 황제에게 있었습니다.</dd></div>
+        <div class="gTerm"><dt>양자 계승</dt><dd>오현제가 자식 대신 <b>양자</b>로 후계를 정한 방식. 네르바가 트라야누스를 양자로 삼은 것이 대표적입니다.</dd></div>
+        <div class="gTerm"><dt>3세기 위기</dt><dd>235년 ~ 284년. 군인 황제의 잦은 교체, 외침, 내전, 경제 혼란이 이어진 시기입니다.</dd></div>
+        <div class="gTerm"><dt>사두정치 (테트라르키아)</dt><dd>293년 디오클레티아누스가 도입한 4인 통치 체제 — 동·서방의 두 아우구스투스와 두 카이사르.</dd></div>
+        <div class="gTerm"><dt>안토니누스 칙령</dt><dd>212년 카라칼라가 제국 내 모든 자유민에게 로마 시민권을 준 칙령.</dd></div>
+        <div class="gTerm"><dt>밀라노 칙령</dt><dd>313년 콘스탄티누스와 리키니우스가 기독교를 포함한 종교의 자유를 인정한 칙령.</dd></div>
+        <div class="gTerm"><dt>서로마 멸망 (476)</dt><dd>오도아케르가 로물루스 아우구스툴루스를 폐위한 해로, 서로마 제국의 끝으로 꼽힙니다.</dd></div>
+        <div class="gTerm"><dt>동로마(비잔티움)</dt><dd>395년 분열 뒤 콘스탄티노폴리스를 수도로 이어진 로마 제국. 1453년 오스만 제국에 멸망했습니다.</dd></div>
+        <div class="gTerm"><dt>‘카이사르’와 ‘아우구스투스’</dt><dd>본래는 인명이었으나 뒤에 황제와 부제(황태자)를 가리키는 칭호처럼 쓰였습니다.</dd></div>
+      </div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">4</span>이 관계도에 담은 것 · 뺀 것</h3>
+      <ul class="gList">
+        <li><b>담은 것:</b> 공화정 말기 주요 인물과 율리우스-클라우디우스 왕조부터 오현제·세베루스·3세기 위기·사두정치·서로마·동로마(유스티니아누스)까지의 주요 황제·황후·황족.</li>
+        <li><b>뺀 것:</b> 신화·전설 인물(루트의 그리스·로마 신화 가계도), 단명한 찬탈자 일부, 비잔티움 황제 전체 목록, 교황·성인.</li>
+        <li><b>추정 표시:</b> 생몰 연대가 불확실한 인물은 ‘?–260년대’, ‘240년대–274 이후’처럼 적었고, ‘~로 전한다’·‘(설)’은 추정임을 표시했습니다.</li>
+        <li><b>기준:</b> ‘분류’는 대표 시기·계열 기준입니다. 공동 황제(루키우스 베루스·게타 등)는 따로 카드로 넣었습니다.</li>
+      </ul>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">5</span>출처 · 확인 방법</h3>
+      <p class="gSub">2026-12-28에 확인한 자료를 바탕으로 했고, 각 인물·사건 카드의 <b>📖 출처</b> 링크로 한국어 위키백과 문서를 열 수 있습니다.</p>
+      <ul class="gList">
+        <li><b>한국어 위키백과</b> — 로마 황제·황후·사건 문서.</li>
+        <li><b>재위 연도</b> — 통설로 쓰이는 연도를 적었습니다. 공동 통치 기간은 카드의 ‘재위’에 함께 적었습니다.</li>
+        <li><b>명칭</b> — 한국어 통용 표기를 기준으로 하고, 영어 이름과 원래 이름을 함께 적었습니다.</li>
+      </ul>
+      <div class="gWarn">이 페이지는 외부 라이브러리·외부 이미지 없이 한 파일로 동작하며, 오프라인에서도 열립니다. 자료 확인일 2026-12-28.</div>
+    </div>
+  </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>로마 황제 계보 (실제 역사 인물) · 인물 78명 · 관계 132개 · 사건 33개 (BC 100 ~ AD 565) · 자료 확인 2026-12-28<br>그리스·로마 신화 가계도(루트 사이트)와 다른 실제 역사 인물 페이지 · 출처: 한국어 위키백과 · 외부 라이브러리·외부 이미지 없이 한 파일로 동작 — 오프라인에서도 열립니다.</p>
+</footer>
+
+<div id="overlay" class="overlay" hidden></div>
+<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="상세 정보" hidden></aside>
+
+<script>
+'use strict';
+const P = [{"id":"caesar","ko":"카이사르","en":"Gaius Julius Caesar","alias":"독재관","alt":["율리우스 카이사르","Julius Caesar","카이사르"],"fac":"republic","role":"로마 공화정 말기 독재관 · 갈리아 정복자","appears":"생몰 100–44 BC · 독재관 49–44 BC","sym":"🗡","blurb":"갈리아를 정복하고 내전에서 승리해 로마 공화정의 실권을 장악한 정치가·장군.","ability":"갈리아 전쟁(58–50 BC) 정복, 《갈리아 전기》 집필, 루비콘 강 건너기(49 BC), 종신독재관 취임(44 BC).","note":"44 BC 3월 15일 원로원에서 브루투스·카시우스 등에게 암살됐다. ‘카이사르’라는 이름은 뒤에 ‘황제(카이저·차르)’의 어원이 됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9C%A8%EB%A6%AC%EC%9A%B0%EC%8A%A4_%EC%B9%B4%EC%9D%B4%EC%82%AC%EB%A5%B4"},{"id":"pompey","ko":"폼페이우스","en":"Gnaeus Pompeius Magnus","alias":"폼페이우스 마그누스","alt":["폼페이","Pompey"],"fac":"republic","role":"공화정 말기 최고의 장군 · 삼두정치","appears":"생몰 106–48 BC","sym":"⚔️","blurb":"지중해의 해적을 소탕하고 동방을 정복한 공화정 최고의 장군.","ability":"해적 소탕(67 BC), 폰토스·시리아 정복, 제1차 삼두정치(60 BC).","note":"카이사르와의 내전 끝에 48 BC 파르살루스에서 패해 이집트에서 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%8F%BC%ED%8E%98%EC%9D%B4%EC%9A%B0%EC%8A%A4"},{"id":"crassus","ko":"크라수스","en":"Marcus Licinius Crassus","alias":"크라수스","alt":["Crassus","삼두정치"],"fac":"republic","role":"공화정 말기 부호 · 삼두정치","appears":"생몰 115–53 BC","sym":"💰","blurb":"로마 최고의 부호로 카이사르·폼페이우스와 제1차 삼두정치를 이뤘다.","ability":"스파르타쿠스 반란 진압(71 BC), 제1차 삼두정치 결성(60 BC).","note":"파르티아 원정 중 53 BC 카르헤에서 전사했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A5%B4%EC%BF%A0%EC%8A%A4_%EB%A6%AC%ED%82%A4%EB%8B%88%EC%9A%B0%EC%8A%A4_%ED%81%AC%EB%9D%BC%EC%88%98%EC%8A%A4"},{"id":"cicero","ko":"키케로","en":"Marcus Tullius Cicero","alias":"웅변가","alt":["Cicero","키케로"],"fac":"republic","role":"공화정 말기 최고의 웅변가 · 정치가","appears":"생몰 106–43 BC","sym":"🖋","blurb":"카틸리나의 음모를 폭로하고 공화정을 지키려 한 웅변가.","ability":"카틸리나의 음모 고발(63 BC), 《필리피카》 연설.","note":"마르크 안토니우스에게 43 BC 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A5%B4%EC%BF%A0%EC%8A%A4_%ED%88%B4%EB%A6%AC%EC%9A%B0%EC%8A%A4_%ED%82%A4%EC%BC%80%EB%A1%9C"},{"id":"brutus","ko":"브루투스","en":"Marcus Junius Brutus","alias":"브루투스","alt":["Brutus","암살"],"fac":"republic","role":"카이사르 암살의 주도자","appears":"생몰 85–42 BC","sym":"🔪","blurb":"카이사르의 측근이었으나 공화정을 지키기 위해 암살에 가담한 원로원파.","ability":"카이사르 암살(44 BC 3월 15일).","note":"필리피 전투(42 BC)에서 패해 자결했다. 카이사르의 사생아라는 설도 있으나 확실하지 않다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A5%B4%EC%BF%A0%EC%8A%A4_%EC%9C%A0%EB%8B%88%EC%9A%B0%EC%8A%A4_%EB%B8%8C%EB%A3%A8%ED%88%AC%EC%8A%A4"},{"id":"cassius","ko":"카시우스","en":"Gaius Cassius Longinus","alias":"카시우스","alt":["Cassius","암살"],"fac":"republic","role":"카이사르 암살 공모자","appears":"생몰 86–42 BC","sym":"🗡","blurb":"카이사르 암살을 주도한 원로원파 장군.","ability":"카이사르 암살(44 BC), 브루투스와 함께 공화파 군대 지휘.","note":"필리피 전투(42 BC)에서 패해 자결했다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B0%80%EC%9D%B4%EC%9A%B0%EC%8A%A4_%EC%B9%B4%EC%8B%9C%EC%9A%B0%EC%8A%A4_%EB%A1%B1%EA%B8%B0%EB%88%84%EC%8A%A4"},{"id":"antony","ko":"마르크 안토니우스","en":"Mark Antony","alias":"안토니우스","alt":["Antony","안토니우스"],"fac":"republic","role":"카이사르의 부관 · 제2차 삼두정치","appears":"생몰 83–30 BC","sym":"🦅","blurb":"카이사르의 충실한 부관으로 제2차 삼두정치를 이끌고 클레오파트라와 손을 잡았다.","ability":"카이사르 암살 후 권력 장악, 제2차 삼두정치(43 BC), 악티움 해전 패배(31 BC).","note":"30 BC 알렉산드리아에서 자결했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A5%B4%EC%BF%A0%EC%8A%A4_%EC%95%88%ED%86%A0%EB%8B%88%EC%9A%B0%EC%8A%A4"},{"id":"cleopatra","ko":"클레오파트라 7세","en":"Cleopatra VII","alias":"이집트 여왕","alt":["Cleopatra","클레오파트라"],"fac":"republic","role":"프톨레마이오스 왕조 이집트의 마지막 여왕","appears":"생몰 69–30 BC · 재위 51–30 BC","sym":"🐍","blurb":"카이사르와 안토니우스의 연인이자 이집트의 마지막 여왕.","ability":"카이사르·안토니우스와 동맹, 악티움 해전(31 BC) 참전.","note":"30 BC 로마에 패한 뒤 스스로 목숨을 끊었다(독사설).","wiki":"https://ko.wikipedia.org/wiki/%ED%81%B4%EB%A0%88%EC%98%A4%ED%8C%8C%ED%8A%B8%EB%9D%BC_7%EC%84%B8"},{"id":"augustus","ko":"아우구스투스","en":"Augustus","alias":"옥타비아누스","alt":["옥타비아누스","Augustus","제1대 황제"],"fac":"julio","role":"로마 제1대 황제 · 프린켑스","appears":"생몰 63 BC–14 AD · 재위 27 BC–14 AD","sym":"👑","blurb":"카이사르의 양자 옥타비아누스로, 악티움 해전에서 승리해 로마 제국의 첫 황제가 됐다.","ability":"악티움 해전(31 BC), 프린키파투스 수립(27 BC), ‘아우구스투스’ 칭호.","note":"전쟁과 내란을 끝내고 ‘로마의 평화(Pax Romana)’를 열었다.","wiki":"https://ko.wikipedia.org/wiki/%EC%95%84%EC%9A%B0%EA%B5%AC%EC%8A%A4%ED%88%AC%EC%8A%A4"},{"id":"livia","ko":"리비아 드루실라","en":"Livia Drusilla","alias":"리비아","alt":["Livia","율리아 아우구스타"],"fac":"julio","role":"아우구스투스의 아내 · 티베리우스의 어머니","appears":"생몰 58 BC–29 AD","sym":"👸","blurb":"아우구스투스의 세 번째 아내로, 아들 티베리우스가 황위에 오르는 데 큰 역할을 했다.","ability":"아우구스투스의 조언자이자 티베리우스의 어머니.","note":"남편 사후 ‘율리아 아우구스타’로 불렸다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A6%AC%EB%B9%84%EC%95%84_%EB%93%9C%EB%A3%A8%EC%8B%A4%EB%9D%BC"},{"id":"tiberius","ko":"티베리우스","en":"Tiberius","alias":"제2대 황제","alt":["Tiberius","티베리우스"],"fac":"julio","role":"로마 제2대 황제","appears":"생몰 42 BC–37 AD · 재위 14–37","sym":"🛡","blurb":"아우구스투스의 양자로 즉위한 제2대 황제. 말년에는 카프리섬에 은거했다.","ability":"게르마니아 정벌, 황제 권한의 제도화, 검소한 재정 운영.","note":"후계 구도를 복잡하게 만들어 칼리굴라가 뒤를 이었다.","wiki":"https://ko.wikipedia.org/wiki/%ED%8B%B0%EB%B2%A0%EB%A6%AC%EC%9A%B0%EC%8A%A4"},{"id":"germanicus","ko":"게르마니쿠스","en":"Germanicus","alias":"게르마니쿠스","alt":["Germanicus"],"fac":"julio","role":"티베리우스의 양자 · 칼리굴라의 아버지","appears":"생몰 15 BC–19 AD","sym":"⚔️","blurb":"게르마니아에서 활약한 명장으로, 로마 시민의 큰 사랑을 받았다.","ability":"게르마니아 원정, 군사적 명성과 큰 인기.","note":"19 AD 의문의 병사로 죽었고, 아들 칼리굴라가 황제가 됐다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B2%8C%EB%A5%B4%EB%A7%88%EB%8B%88%EC%BF%A0%EC%8A%A4"},{"id":"caligula","ko":"칼리굴라","en":"Caligula","alias":"가이우스","alt":["Caligula","칼리굴라"],"fac":"julio","role":"로마 제3대 황제","appears":"생몰 12–41 · 재위 37–41","sym":"🎭","blurb":"게르마니쿠스의 아들로 즉위 초엔 기대를 모았으나 폭정으로 암살됐다.","ability":"초기엔 인기 정책을 폈으나, 이후 폭정과 대규모 재정 지출로 원로원과 충돌했다.","note":"41 AD 근위대에게 암살됐고, 숙부 클라우디우스가 뒤를 이었다.","wiki":"https://ko.wikipedia.org/wiki/%EC%B9%BC%EB%A6%AC%EA%B5%B4%EB%9D%BC"},{"id":"claudius","ko":"클라우디우스","en":"Claudius","alias":"제4대 황제","alt":["Claudius","클라우디우스"],"fac":"julio","role":"로마 제4대 황제","appears":"생몰 10 BC–54 AD · 재위 41–54","sym":"📚","blurb":"역사학자 출신으로 뜻밖에 황제가 되어 브리타니아를 정복하고 행정을 개혁했다.","ability":"브리타니아 정복(43 AD), 관료제 정비, 항구·도로 건설.","note":"아그리피나의 음모로 독살됐다는 설이 크다.","wiki":"https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%94%94%EC%9A%B0%EC%8A%A4"},{"id":"agrippina","ko":"소 아그리피나","en":"Agrippina the Younger","alias":"아그리피나","alt":["Agrippina","소 아그리피나"],"fac":"julio","role":"클라우디우스의 아내 · 네로의 어머니","appears":"생몰 15–59","sym":"👑","blurb":"클라우디우스와 결혼해 아들 네로를 황위에 올린 권력형 황후.","ability":"네로 즉위를 이끌고 초기 정국에 영향력을 행사했다.","note":"59 AD 아들 네로의 명령으로 살해됐다고 전한다.","wiki":"https://ko.wikipedia.org/wiki/%EC%86%8C_%EC%95%84%EA%B7%B8%EB%A6%AC%ED%94%BC%EB%82%98"},{"id":"nero","ko":"네로","en":"Nero","alias":"네로","alt":["Nero","네로 클라우디우스"],"fac":"julio","role":"로마 제5대 황제 · 율리우스-클라우디우스 왕조 마지막","appears":"생몰 37–68 · 재위 54–68","sym":"🔥","blurb":"예술가 황제로 불린 네로. 로마 대화재와 기독교 박해, 반란 끝의 자결로 유명하다.","ability":"대화재(64) 후 도시 재건, 기독교 박해, 그리스 문화 애호.","note":"68 AD 반란 중 자결하며 율리우스-클라우디우스 왕조가 끝났다.","wiki":"https://ko.wikipedia.org/wiki/%EB%84%A4%EB%A1%9C"},{"id":"galba","ko":"갈바","en":"Galba","alias":"갈바","alt":["Galba"],"fac":"flavian","role":"로마 제6대 황제 · 네 황제의 해","appears":"생몰 3 BC–69 AD · 재위 68–69","sym":"🥇","blurb":"네로 사후 즉위한 원로 황제. 인색한 재정 정책으로 반감을 샀다.","ability":"68년 네로 실각 후 즉위했으나 군대와 원로원의 지지를 잃었다.","note":"69년 근위대에게 암살됐다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B0%88%EB%B0%94"},{"id":"otho","ko":"오토","en":"Otho","alias":"오토","alt":["Otho"],"fac":"flavian","role":"로마 제7대 황제 · 네 황제의 해","appears":"생몰 32–69 · 재위 69 (3개월)","sym":"🎲","blurb":"갈바를 제거하고 즉위했지만 비텔리우스에게 패했다.","ability":"갈바 암살(69), 베드리아쿰 전투 패배.","note":"69년 자결했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%98%A4%ED%86%A0"},{"id":"vitellius","ko":"비텔리우스","en":"Vitellius","alias":"비텔리우스","alt":["Vitellius"],"fac":"flavian","role":"로마 제8대 황제 · 네 황제의 해","appears":"생몰 15–69 · 재위 69","sym":"🍷","blurb":"게르마니아 군단의 추대를 받아 황제가 됐지만 베스파시아누스에게 패했다.","ability":"69년 게르마니아 군단의 지지로 즉위했다.","note":"69년 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B9%84%ED%85%94%EB%A6%AC%EC%9A%B0%EC%8A%A4"},{"id":"vespasian","ko":"베스파시아누스","en":"Vespasian","alias":"베스파시아누스","alt":["Vespasian","플라비우스"],"fac":"flavian","role":"로마 제9대 황제 · 플라비우스 왕조 창시자","appears":"생몰 9–79 · 재위 69–79","sym":"🏗","blurb":"유대 정벌로 명성을 얻고 내전을 끝낸 황제. 플라비우스 왕조를 열었다.","ability":"유대 전쟁(66–70), 콜로세움 착공(70년대), 재정 재건.","note":"69년 ‘네 황제의 해’를 끝내고 안정을 되찾았다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B2%A0%EC%8A%A4%ED%8C%8C%EC%8B%9C%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"titus","ko":"티투스","en":"Titus","alias":"티투스","alt":["Titus"],"fac":"flavian","role":"로마 제10대 황제 · 베스파시아누스의 아들","appears":"생몰 39–81 · 재위 79–81","sym":"🏛","blurb":"예루살렘을 함락하고 콜로세움을 완공한 황제. 짧은 재위 동안 성군으로 칭송됐다.","ability":"예루살렘 함락(70), 콜로세움 완공(80), 베수비오 분화 구호(79).","note":"81년 사망 뒤 동생 도미티안이 뒤를 이었다.","wiki":"https://ko.wikipedia.org/wiki/%ED%8B%B0%ED%88%AC%EC%8A%A4"},{"id":"domitian","ko":"도미티안","en":"Domitian","alias":"도미티안","alt":["Domitian"],"fac":"flavian","role":"로마 제11대 황제 · 플라비우스 왕조 마지막","appears":"생몰 51–96 · 재위 81–96","sym":"👑","blurb":"전제적 색채가 강했던 황제. 원로원과 갈등 끝에 암살됐다.","ability":"국방 강화, 행정·재정 정비, 원로원 견제.","note":"96년 암살되고 네르바가 뒤를 이었다.","wiki":"https://ko.wikipedia.org/wiki/%EB%8F%84%EB%AF%B8%ED%8B%B0%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"nerva","ko":"네르바","en":"Nerva","alias":"네르바","alt":["Nerva"],"fac":"antonine","role":"로마 제12대 황제 · 오현제 첫 번째","appears":"생몰 30–98 · 재위 96–98","sym":"📜","blurb":"도미티안 암살 후 원로원이 추대한 황제. 양자 계승을 도입해 오현제 시대를 열었다.","ability":"양자 계승 원칙 도입, 토지 정책.","note":"98년 사망하며 트라야누스를 양자로 삼았다.","wiki":"https://ko.wikipedia.org/wiki/%EB%84%A4%EB%A5%B4%EB%B0%94"},{"id":"trajan","ko":"트라야누스","en":"Trajan","alias":"트라야누스","alt":["Trajan"],"fac":"antonine","role":"로마 제13대 황제 · 오현제 두 번째","appears":"생몰 53–117 · 재위 98–117","sym":"🏆","blurb":"다키아를 정복하고 제국의 영토를 최대한 넓힌 황제.","ability":"다키아 전쟁(101–106), 아라비아·메소포타미아 정복, 트라야누스 기둥 건설.","note":"117년 사망할 때 제국의 영토는 최대에 이르렀다.","wiki":"https://ko.wikipedia.org/wiki/%ED%8A%B8%EB%9D%BC%EC%95%BC%EB%88%84%EC%8A%A4"},{"id":"hadrian","ko":"하드리아누스","en":"Hadrian","alias":"하드리아누스","alt":["Hadrian"],"fac":"antonine","role":"로마 제14대 황제 · 오현제 세 번째","appears":"생몰 76–138 · 재위 117–138","sym":"🧱","blurb":"정복보다 국방과 내정에 힘쓰고 브리타니아에 장성을 쌓은 황제.","ability":"하드리아누스 성벽(122), 판테온 재건, 그리스 문화 애호.","note":"양자로 안토니누스 피우스를 지목했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%98%EB%93%9C%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"antoninus_pius","ko":"안토니누스 피우스","en":"Antoninus Pius","alias":"안토니누스 피우스","alt":["Antoninus Pius"],"fac":"antonine","role":"로마 제15대 황제 · 오현제 네 번째","appears":"생몰 86–161 · 재위 138–161","sym":"🕊","blurb":"평화로운 통치로 ‘오현제’ 중 가장 조용한 23년을 보냈다.","ability":"법률 정비, 재정 관리, 국경 안정.","note":"161년 사망하며 양자 마르쿠스 아우렐리우스를 지목했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%95%88%ED%86%A0%EB%8B%88%EB%88%84%EC%8A%A4_%ED%94%BC%EC%9A%B0%EC%8A%A4"},{"id":"marcus_aurelius","ko":"마르쿠스 아우렐리우스","en":"Marcus Aurelius","alias":"철학자 황제","alt":["Marcus Aurelius","명상록"],"fac":"antonine","role":"로마 제16대 황제 · 오현제 다섯 번째 · 스토아 철학자","appears":"생몰 121–180 · 재위 161–180","sym":"📖","blurb":"《명상록》을 남긴 철학자 황제. 전염병과 게르만의 침입 속에서 제국을 지켰다.","ability":"《명상록》 저술, 마르코만니 전쟁, 루키우스 베루스와 공동 통치.","note":"180년 사망하며 아들 콤모두스에게 황위를 넘겼다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A5%B4%EC%BF%A0%EC%8A%A4_%EC%95%84%EC%9A%B0%EB%A0%90%EB%A6%AC%EC%9A%B0%EC%8A%A4"},{"id":"lucius_verus","ko":"루키우스 베루스","en":"Lucius Verus","alias":"공동 황제","alt":["Lucius Verus"],"fac":"antonine","role":"로마 공동 황제(161–169)","appears":"생몰 130–169 · 재위 161–169","sym":"⚔️","blurb":"마르쿠스 아우렐리우스와 함께 로마 최초로 공동 황제로 통치했다.","ability":"파르티아 전쟁(161–166) 지휘.","note":"169년 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A3%A8%ED%82%A4%EC%9A%B0%EC%8A%A4_%EB%B2%A0%EB%A3%A8%EC%8A%A4"},{"id":"commodus","ko":"콤모두스","en":"Commodus","alias":"검투사 황제","alt":["Commodus"],"fac":"antonine","role":"로마 제17대 황제 · 안토니누스 왕조 마지막","appears":"생몰 161–192 · 재위 180–192","sym":"🦁","blurb":"검투사 황제로 불린 콤모두스. 아버지의 철학과 달리 폭정으로 암살됐다.","ability":"검투 경기 출전, 대규모 재정 지출, 원로원과 대립.","note":"192년 암살됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%BD%A4%EB%AA%A8%EB%91%90%EC%8A%A4"},{"id":"pertinax","ko":"페르티낙스","en":"Pertinax","alias":"페르티낙스","alt":["Pertinax"],"fac":"antonine","role":"로마 제18대 황제 · 86일 천황","appears":"생몰 126–193 · 재위 193 (86일)","sym":"⚖️","blurb":"콤모두스 암살 후 원로원이 추대한 황제. 개혁을 시도하다 살해됐다.","ability":"재정 개혁, 근위대 규율 강화 시도.","note":"193년 근위대에게 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%8E%98%EB%A5%B4%ED%8B%B0%EB%82%99%EC%8A%A4"},{"id":"didius_julianus","ko":"디디우스 율리아누스","en":"Didius Julianus","alias":"디디우스 율리아누스","alt":["Didius Julianus"],"fac":"antonine","role":"로마 제19대 황제 (193)","appears":"생몰 133–193 · 재위 193 (약 2개월)","sym":"💰","blurb":"근위대가 황위를 경매하자 돈을 낸 황제.","ability":"근위대에 거액을 약속하고 황제가 됐다.","note":"193년 세베루스에게 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%94%94%EB%94%94%EC%9A%B0%EC%8A%A4_%EC%9C%A8%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"septimius_severus","ko":"셉티미우스 세베루스","en":"Septimius Severus","alias":"세베루스","alt":["Septimius Severus"],"fac":"severan","role":"로마 제20대 황제 · 세베루스 왕조 창시자","appears":"생몰 145–211 · 재위 193–211","sym":"🐺","blurb":"군인 황제의 시초로, 내전에서 승리해 세베루스 왕조를 열었다.","ability":"내전 승리(193–197), 근위대 재편, 브리타니아 전쟁.","note":"211년 에보라쿰(요크)에서 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%85%89%ED%8B%B0%EB%AF%B8%EC%9A%B0%EC%8A%A4_%EC%84%B8%EB%B2%A0%EB%A3%A8%EC%8A%A4"},{"id":"caracalla","ko":"카라칼라","en":"Caracalla","alias":"카라칼라","alt":["Caracalla"],"fac":"severan","role":"로마 제21대 황제","appears":"생몰 188–217 · 재위 198/211–217","sym":"🛁","blurb":"안토니누스 칙령으로 모든 자유민에게 로마 시민권을 준 황제.","ability":"안토니누스 칙령(212), 카라칼라 욕장 건설.","note":"217년 근위대에게 암살됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%B9%B4%EB%9D%BC%EC%B9%BC%EB%9D%BC"},{"id":"geta","ko":"게타","en":"Geta","alias":"게타","alt":["Geta"],"fac":"severan","role":"로마 공동 황제(209–211)","appears":"생몰 189–211 · 재위 209–211","sym":"🕯","blurb":"카라칼라의 동생으로 아버지와 공동 통치했으나 형에게 살해됐다.","ability":"아버지 세베루스와 함께 북방 전선에서 통치했다.","note":"211년 형 카라칼라에게 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B2%8C%ED%83%80"},{"id":"macrinus","ko":"마크리누스","en":"Macrinus","alias":"마크리누스","alt":["Macrinus"],"fac":"severan","role":"로마 제22대 황제","appears":"생몰 165–218 · 재위 217–218","sym":"🐎","blurb":"기사 계급 출신으로 처음 황위에 오른 인물.","ability":"카라칼라 암살 후 즉위, 파르티아와의 전쟁.","note":"218년 엘라가발루스에게 패해 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%88%ED%81%AC%EB%A6%AC%EB%88%84%EC%8A%A4"},{"id":"elagabalus","ko":"엘라가발루스","en":"Elagabalus","alias":"엘라가발루스","alt":["Elagabalus"],"fac":"severan","role":"로마 제23대 황제","appears":"생몰 203–222 · 재위 218–222","sym":"🌞","blurb":"시리아의 태양신 사제로, 14세에 황제가 됐다.","ability":"동방 종교 도입 시도, 도덕성 논란.","note":"222년 근위대에게 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%97%98%EB%9D%BC%EA%B0%80%EB%B0%9C%EB%A3%A8%EC%8A%A4"},{"id":"severus_alexander","ko":"세베루스 알렉산데르","en":"Severus Alexander","alias":"알렉산데르","alt":["Severus Alexander"],"fac":"severan","role":"로마 제24대 황제 · 세베루스 왕조 마지막","appears":"생몰 208–235 · 재위 222–235","sym":"📜","blurb":"어린 나이에 즉위해 원로원과 협력했으나 군대의 불만으로 살해됐다.","ability":"원로원 협치 시도, 페르시아·게르만과의 전쟁.","note":"235년 군대에게 살해됐고, 3세기 위기가 시작됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%84%B8%EB%B2%A0%EB%A3%A8%EC%8A%A4_%EC%95%8C%EB%A0%89%EC%82%B0%EB%8D%B0%EB%A5%B4"},{"id":"julia_domna","ko":"율리아 돔나","en":"Julia Domna","alias":"율리아 돔나","alt":["Julia Domna"],"fac":"severan","role":"세베루스의 아내 · 카라칼라·게타의 어머니","appears":"생몰 160–217","sym":"🌹","blurb":"시리아 출신 황후로 남편과 아들들의 통치에 큰 영향력을 행사했다.","ability":"정치 조언, 문학·철학 후원.","note":"217년 카라칼라 사후 세상을 떠났다.","wiki":"https://en.wikipedia.org/wiki/Julia_Domna"},{"id":"julia_maesa","ko":"율리아 마이사","en":"Julia Maesa","alias":"율리아 마이사","alt":["Julia Maesa"],"fac":"severan","role":"엘라가발루스와 세베루스 알렉산데르의 할머니","appears":"생몰 ?–224","sym":"👑","blurb":"손자들을 황위에 올려 세베루스 왕조를 이어 간 시리아의 권력자.","ability":"엘라가발루스·세베루스 알렉산데르 즉위를 주도.","note":"224년 세상을 떠났다.","wiki":"https://en.wikipedia.org/wiki/Julia_Maesa"},{"id":"maximinus_thrax","ko":"막시미누스 트락스","en":"Maximinus Thrax","alias":"막시미누스","alt":["Maximinus Thrax"],"fac":"crisis","role":"로마 제25대 황제 · 군인 황제","appears":"생몰 173–238 · 재위 235–238","sym":"🪓","blurb":"트라키아 출신 군인으로, 군대의 추대로 황제가 된 첫 ‘군인 황제’.","ability":"게르만·사르마티아 전선에서 활약.","note":"238년 병사들에게 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%89%EC%8B%9C%EB%AF%B8%EB%88%84%EC%8A%A4_%ED%8A%B8%EB%9D%BD%EC%8A%A4"},{"id":"gordian3","ko":"고르디아누스 3세","en":"Gordian III","alias":"고르디아누스 3세","alt":["Gordian III"],"fac":"crisis","role":"로마 황제(238–244)","appears":"생몰 225–244 · 재위 238–244","sym":"🧒","blurb":"13세에 즉위한 어린 황제. 페르시아와의 전쟁 중 사망했다.","ability":"원로원과 협력했고, 군사 지휘는 측근에게 맡겼다.","note":"244년 메소포타미아에서 사망했다(살해설).","wiki":"https://ko.wikipedia.org/wiki/%EA%B3%A0%EB%A5%B4%EB%94%94%EC%95%84%EB%88%84%EC%8A%A4_3%EC%84%B8"},{"id":"philip_arab","ko":"필리푸스 아라브","en":"Philip the Arab","alias":"필리푸스","alt":["Philip the Arab"],"fac":"crisis","role":"로마 제27대 황제","appears":"생몰 204–249 · 재위 244–249","sym":"🐪","blurb":"아라비아 출신으로 3세기 위기 속 몇 해를 통치한 황제.","ability":"로마 건국 1000년 축제(248), 페르시아와 화의.","note":"249년 데키우스에게 패해 전사했다.","wiki":"https://en.wikipedia.org/wiki/Philip_the_Arab"},{"id":"decius","ko":"데키우스","en":"Decius","alias":"데키우스","alt":["Decius"],"fac":"crisis","role":"로마 제28대 황제","appears":"생몰 201–251 · 재위 249–251","sym":"🔥","blurb":"트라야누스 이후 첫 기독교 대박해를 명한 황제.","ability":"기독교 박해(250), 게르만과의 전쟁.","note":"251년 아브리투스 전투에서 전사했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%8D%B0%ED%82%A4%EC%9A%B0%EC%8A%A4"},{"id":"valerian","ko":"발레리아누스","en":"Valerian","alias":"발레리아누스","alt":["Valerian"],"fac":"crisis","role":"로마 제29대 황제","appears":"생몰 ?–260년대 · 재위 253–260","sym":"⛓","blurb":"아들 갈리에누스와 함께 통치했으나 페르시아에 포로로 잡혔다.","ability":"동방 전선 지휘, 갈리에누스와 공동 통치.","note":"260년 에데사에서 페르시아에 포로가 됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%9C%EB%A0%88%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"gallienus","ko":"갈리에누스","en":"Gallienus","alias":"갈리에누스","alt":["Gallienus"],"fac":"crisis","role":"로마 제30대 황제","appears":"생몰 218–268 · 재위 253–268","sym":"🏹","blurb":"아버지 발레리아누스와 함께 통치하며 위기 속 제국을 지탱했다.","ability":"기병대 개편, 야만족 침입 대응.","note":"268년 암살됐다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B0%88%EB%A6%AC%EC%97%90%EB%88%84%EC%8A%A4"},{"id":"claudius_gothicus","ko":"클라우디우스 고티쿠스","en":"Claudius Gothicus","alias":"클라우디우스 2세","alt":["Claudius Gothicus"],"fac":"crisis","role":"로마 제31대 황제","appears":"생몰 214–270 · 재위 268–270","sym":"🛡","blurb":"고트족을 크게 물리쳐 ‘고티쿠스’라는 이름을 얻었다.","ability":"나이수스 전투(269)에서 고트족 격파.","note":"270년 전염병으로 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%94%94%EC%9A%B0%EC%8A%A4_%EA%B3%A0%ED%8B%B0%EC%BF%A0%EC%8A%A4"},{"id":"aurelian","ko":"아우렐리아누스","en":"Aurelian","alias":"제국의 회복자","alt":["Aurelian","제국의 회복자"],"fac":"crisis","role":"로마 제32대 황제 · ‘제국의 회복자’","appears":"생몰 214–275 · 재위 270–275","sym":"🌞","blurb":"분열된 제국을 다시 통합한 황제. ‘제국의 회복자’라 불린다.","ability":"팔미라 제국 정복(272–274), 갈리아 제국 회복(274), 솔 인빅투스 신앙.","note":"275년 부하에게 암살됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%95%84%EC%9A%B0%EB%A0%90%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"probus","ko":"프로부스","en":"Probus","alias":"프로부스","alt":["Probus"],"fac":"crisis","role":"로마 제33대 황제","appears":"생몰 232–282 · 재위 276–282","sym":"🌾","blurb":"국경을 안정시키고 군대를 토목 사업에 동원했던 황제.","ability":"게르만·사산조 격퇴, 국방 강화.","note":"282년 군대의 반란으로 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%94%84%EB%A1%9C%EB%B6%80%EC%8A%A4"},{"id":"carus","ko":"카루스","en":"Carus","alias":"카루스","alt":["Carus"],"fac":"crisis","role":"로마 제34대 황제","appears":"생몰 230–283 · 재위 282–283","sym":"⚡","blurb":"페르시아 원정에 성공했으나 원정 중 의문의 죽음을 맞은 황제.","ability":"페르시아 원정(283) 성공.","note":"283년 진영에서 사망했다(낙뢰설).","wiki":"https://ko.wikipedia.org/wiki/%EC%B9%B4%EB%A3%A8%EC%8A%A4"},{"id":"odainathus","ko":"오다이나투스","en":"Odaenathus","alias":"오다이나투스","alt":["Odaenathus"],"fac":"crisis","role":"팔미라의 왕 · 로마의 동방 총독","appears":"생몰 ?–267","sym":"🐫","blurb":"로마를 배신하지 않고 페르시아에 맞선 팔미라의 지도자.","ability":"페르시아군 격퇴, 동방 방어.","note":"267년 암살됐다.","wiki":"https://en.wikipedia.org/wiki/Odaenathus"},{"id":"zenobia","ko":"제노비아","en":"Zenobia","alias":"팔미라 여왕","alt":["Zenobia","팔미라 여왕"],"fac":"crisis","role":"팔미라 제국의 여왕","appears":"생몰 240년대–274 이후","sym":"👸","blurb":"남편 오다이나투스 사후 팔미라 제국을 이끌고 로마에 맞섰다.","ability":"시리아·이집트 정복, 팔미라 제국의 확장.","note":"274년 아우렐리아누스에게 패했고, 로마로 끌려갔다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%9C%EB%85%B8%EB%B9%84%EC%95%84"},{"id":"diocletian","ko":"디오클레티아누스","en":"Diocletian","alias":"디오클레티아누스","alt":["Diocletian","사두정치"],"fac":"tetrarchy","role":"로마 황제(284–305) · 사두정치 창시자","appears":"생몰 244–311 · 재위 284–305","sym":"⚖️","blurb":"사두정치를 도입해 3세기 위기를 끝내고 제국을 재편했다.","ability":"사두정치(293), 대박해(303), 행정 개혁.","note":"305년 자발적으로 퇴위했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%94%94%EC%98%A4%ED%81%B4%EB%A0%88%ED%8B%B0%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"maximian","ko":"막시미아누스","en":"Maximian","alias":"서방 정제","alt":["Maximian"],"fac":"tetrarchy","role":"서방 정제(286–305)","appears":"생몰 250–310","sym":"🛡","blurb":"디오클레티아누스와 함께 사두정치를 이끈 서방의 정제.","ability":"서방 방어, 콘스탄티우스 클로루스와 협력.","note":"305년 함께 퇴위했으나 이후 다시 권력 다툼에 뛰어들었다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%89%EC%8B%9C%EB%AF%B8%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"galerius","ko":"갈레리우스","en":"Galerius","alias":"동방 정제","alt":["Galerius"],"fac":"tetrarchy","role":"동방 정제 → 동방 아우구스투스(305–311)","appears":"생몰 260–311 · 재위 305–311","sym":"🗡","blurb":"디오클레티아누스의 후계자로 동방을 다스렸다.","ability":"페르시아 전쟁, 대박해 주도.","note":"311년 관용 칙령을 내리고 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B0%88%EB%A0%88%EB%A6%AC%EC%9A%B0%EC%8A%A4"},{"id":"constantius_chlorus","ko":"콘스탄티우스 클로루스","en":"Constantius Chlorus","alias":"콘스탄티우스 1세","alt":["Constantius Chlorus"],"fac":"tetrarchy","role":"서방 아우구스투스(305–306) · 콘스탄티누스 1세의 아버지","appears":"생몰 250–306","sym":"🕊","blurb":"서방을 다스린 황제로 콘스탄티누스 1세의 아버지.","ability":"브리타니아 회복, 기독교 관용.","note":"306년 에보라쿰에서 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%BD%98%EC%8A%A4%ED%83%84%ED%8B%B0%EC%9A%B0%EC%8A%A4_%ED%81%B4%EB%A1%9C%EB%A3%A8%EC%8A%A4"},{"id":"constantine","ko":"콘스탄티누스 1세","en":"Constantine the Great","alias":"콘스탄티누스 대제","alt":["Constantine","콘스탄티누스"],"fac":"tetrarchy","role":"로마 황제(306–337) · 기독교 공인","appears":"생몰 272–337 · 재위 306–337","sym":"✝️","blurb":"밀라노 칙령으로 기독교를 공인하고 콘스탄티노폴리스를 세운 황제.","ability":"밀라노 칙령(313), 니케아 공의회(325), 콘스탄티노폴리스 천도(330).","note":"337년 사망하며 제국을 세 아들에게 나눠 주었다.","wiki":"https://ko.wikipedia.org/wiki/%EC%BD%98%EC%8A%A4%ED%83%84%ED%8B%B0%EB%88%84%EC%8A%A4_1%EC%84%B8"},{"id":"maxentius","ko":"막센티우스","en":"Maxentius","alias":"막센티우스","alt":["Maxentius"],"fac":"tetrarchy","role":"로마의 찬탈자(306–312)","appears":"생몰 278–312","sym":"🔥","blurb":"로마에서 권력을 잡았으나 밀비우스 다리 전투에서 콘스탄티누스에게 패했다.","ability":"이탈리아 방어, 콘스탄티누스와 대립.","note":"312년 밀비우스 다리 전투에서 익사했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%89%EC%84%BC%ED%8B%B0%EC%9A%B0%EC%8A%A4"},{"id":"licinius","ko":"리키니우스","en":"Licinius","alias":"리키니우스","alt":["Licinius"],"fac":"tetrarchy","role":"동방 아우구스투스(308–324)","appears":"생몰 263–325","sym":"📜","blurb":"콘스탄티누스와 함께 밀라노 칙령을 발표했지만 이후 대립해 패했다.","ability":"밀라노 칙령(313) 공동 발표.","note":"324년 패해 325년 처형됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A6%AC%ED%82%A4%EB%8B%88%EC%9A%B0%EC%8A%A4"},{"id":"julian","ko":"율리아누스","en":"Julian","alias":"배교자 율리아누스","alt":["Julian","배교자"],"fac":"tetrarchy","role":"로마 황제(361–363) · 철학자","appears":"생몰 331–363 · 재위 361–363","sym":"🏛","blurb":"기독교를 떠나 전통 그리스·로마 종교를 되살리려 한 철학자 황제.","ability":"전통 종교 복원 시도, 페르시아 원정.","note":"363년 페르시아 원정 중 전사했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9C%A8%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"valentinian1","ko":"발렌티니아누스 1세","en":"Valentinian I","alias":"발렌티니아누스 1세","alt":["Valentinian I"],"fac":"tetrarchy","role":"로마 황제(364–375) · 발렌티니아누스 왕조 창시자","appears":"생몰 321–375 · 재위 364–375","sym":"🛡","blurb":"동생 발렌스에게 동방을 맡기고 서방을 다스린 황제.","ability":"서·동 분할 통치, 게르만 방어, 발렌티니아누스 왕조 창설.","note":"375년 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%9C%EB%A0%8C%ED%8B%B0%EB%8B%88%EC%95%84%EB%88%84%EC%8A%A4_1%EC%84%B8"},{"id":"valens","ko":"발렌스","en":"Valens","alias":"동방 황제","alt":["Valens"],"fac":"tetrarchy","role":"동로마 황제(364–378)","appears":"생몰 328–378 · 재위 364–378","sym":"⚔️","blurb":"형 발렌티니아누스 1세와 제국을 나눠 동방을 다스린 황제.","ability":"동방 통치, 서고트족과의 전쟁.","note":"378년 아드리아노폴리스 전투에서 전사했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%9C%EB%A0%8C%EC%8A%A4"},{"id":"theodosius","ko":"테오도시우스 1세","en":"Theodosius I","alias":"테오도시우스 대제","alt":["Theodosius","테오도시우스"],"fac":"late","role":"로마 황제(379–395) · 마지막 통일 황제","appears":"생몰 347–395 · 재위 379–395","sym":"✝️","blurb":"기독교를 국교로 삼고 제국의 마지막 통일을 이룬 황제.","ability":"테살로니카 칙령(380) 국교화, 392년 이교 금지, 제국 분할(395).","note":"395년 사망하며 제국을 아들 아르카디우스·호노리우스에게 나눠 주었다.","wiki":"https://ko.wikipedia.org/wiki/%ED%85%8C%EC%98%A4%EB%8F%84%EC%8B%9C%EC%9A%B0%EC%8A%A4_1%EC%84%B8"},{"id":"honorius","ko":"호노리우스","en":"Honorius","alias":"서로마 황제","alt":["Honorius"],"fac":"late","role":"서로마 제국 황제(395–423)","appears":"생몰 384–423 · 재위 393/395–423","sym":"🕯","blurb":"제국 분열 뒤 서로마를 다스린 첫 황제. 재위 중 로마가 약탈당했다.","ability":"서로마 통치, 스틸리코에게 국방 위임.","note":"410년 알라리크의 고트족이 로마를 약탈했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%98%B8%EB%85%B8%EB%A6%AC%EC%9A%B0%EC%8A%A4"},{"id":"valentinian3","ko":"발렌티니아누스 3세","en":"Valentinian III","alias":"발렌티니아누스 3세","alt":["Valentinian III"],"fac":"late","role":"서로마 황제(425–455)","appears":"생몰 419–455 · 재위 425–455","sym":"👑","blurb":"어린 나이에 즉위해 아틸라의 침입과 로마 약탈을 겪은 황제.","ability":"서로마 통치, 452년 아틸라와 협상.","note":"455년 암살됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%9C%EB%A0%8C%ED%8B%B0%EB%8B%88%EC%95%84%EB%88%84%EC%8A%A4_3%EC%84%B8"},{"id":"petronius","ko":"페트로니우스 막시무스","en":"Petronius Maximus","alias":"페트로니우스 막시무스","alt":["Petronius Maximus"],"fac":"late","role":"서로마 황제(455)","appears":"생몰 397–455 · 재위 455 (약 2개월)","sym":"💍","blurb":"발렌티니아누스 3세를 암살하고 즉위했으나 2개월 만에 죽었다.","ability":"황위 찬탈.","note":"455년 반달족의 로마 약탈 때 죽었다.","wiki":"https://ko.wikipedia.org/wiki/%ED%8E%98%ED%8A%B8%EB%A1%9C%EB%8B%88%EC%9A%B0%EC%8A%A4_%EB%A7%89%EC%8B%9C%EB%AC%B4%EC%8A%A4"},{"id":"avitus","ko":"아비투스","en":"Avitus","alias":"아비투스","alt":["Avitus"],"fac":"late","role":"서로마 황제(455–456)","appears":"생몰 385–457 · 재위 455–456","sym":"🌿","blurb":"서고트족의 지원으로 즉위한 갈리아 출신 황제.","ability":"갈리아에서의 통치 시도.","note":"456년 패해 퇴위했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%95%84%EB%B9%84%ED%88%AC%EC%8A%A4"},{"id":"majorian","ko":"마요리안","en":"Majorian","alias":"마요리안","alt":["Majorian"],"fac":"late","role":"서로마 황제(457–461)","appears":"생몰 420–461 · 재위 457–461","sym":"⚔️","blurb":"서로마 후기의 유능한 황제로 제국 회복을 시도했다.","ability":"반달족 공격 시도, 갈리아·히스파니아 수습.","note":"461년 리키메르에게 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9A%94%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"anthemius","ko":"안테미우스","en":"Anthemius","alias":"안테미우스","alt":["Anthemius"],"fac":"late","role":"서로마 황제(467–472)","appears":"생몰 420–472 · 재위 467–472","sym":"🏛","blurb":"동로마의 지원으로 즉위해 반달족 원정을 시도했다.","ability":"반달족 원정(468) 실패.","note":"472년 리키메르에게 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%95%88%ED%85%8C%EB%AF%B8%EC%9A%B0%EC%8A%A4"},{"id":"julius_nepos","ko":"율리우스 네포스","en":"Julius Nepos","alias":"율리우스 네포스","alt":["Julius Nepos"],"fac":"late","role":"서로마 황제(474–475)","appears":"생몰 430–480 · 재위 474–475","sym":"🕊","blurb":"서로마의 마지막 정당한 황제로 불리는 인물.","ability":"달마티아에서 서로마 황위를 주장.","note":"480년 암살됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9C%A8%EB%A6%AC%EC%9A%B0%EC%8A%A4_%EB%84%A4%ED%8F%AC%EC%8A%A4"},{"id":"romulus","ko":"로물루스 아우구스툴루스","en":"Romulus Augustulus","alias":"마지막 황제","alt":["Romulus Augustulus"],"fac":"late","role":"서로마 황제(475–476) · 마지막 황제","appears":"생몰 461–476 이후 · 재위 475–476","sym":"🌅","blurb":"서로마 제국의 마지막 황제. 476년 오도아케르에게 폐위됐다.","ability":"어린 나이에 즉위해 부왕 오레스테스의 통치를 받았다.","note":"476년 폐위되어 서로마 제국이 멸망했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%AC%BC%EB%A3%A8%EC%8A%A4_%EC%95%84%EC%9A%B0%EA%B5%AC%EC%8A%A4%ED%88%B4%EB%A3%A8%EC%8A%A4"},{"id":"odoacer","ko":"오도아케르","en":"Odoacer","alias":"오도아케르","alt":["Odoacer"],"fac":"late","role":"이탈리아의 왕(476–493)","appears":"생몰 433–493 · 재위 476–493","sym":"🛡","blurb":"476년 서로마의 마지막 황제를 폐위한 게르만 장군.","ability":"이탈리아 왕국 건설.","note":"493년 동고트족 테오도리크에게 살해됐다.","wiki":"https://ko.wikipedia.org/wiki/%EC%98%A4%EB%8F%84%EC%95%84%EC%BC%80%EB%A5%B4"},{"id":"arcadius","ko":"아르카디우스","en":"Arcadius","alias":"동로마 황제","alt":["Arcadius"],"fac":"east","role":"동로마 제국 황제(395–408)","appears":"생몰 377–408 · 재위 395–408","sym":"🏰","blurb":"제국 분열 뒤 동로마의 첫 황제.","ability":"동로마 통치.","note":"408년 사망하며 아들 테오도시우스 2세가 뒤를 이었다.","wiki":"https://ko.wikipedia.org/wiki/%EC%95%84%EB%A5%B4%EC%B9%B4%EB%94%94%EC%9A%B0%EC%8A%A4"},{"id":"theodosius2","ko":"테오도시우스 2세","en":"Theodosius II","alias":"테오도시우스 2세","alt":["Theodosius II"],"fac":"east","role":"동로마 황제(408–450)","appears":"생몰 401–450 · 재위 408–450","sym":"📜","blurb":"《테오도시우스 법전》을 완성한 동로마 황제.","ability":"테오도시우스 법전(438), 콘스탄티노폴리스 성벽 재건.","note":"450년 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%85%8C%EC%98%A4%EB%8F%84%EC%8B%9C%EC%9A%B0%EC%8A%A4_2%EC%84%B8"},{"id":"marcian","ko":"마르키아누스","en":"Marcian","alias":"마르키아누스","alt":["Marcian"],"fac":"east","role":"동로마 황제(450–457)","appears":"생몰 392–457 · 재위 450–457","sym":"⚖️","blurb":"훈족에게 조공을 끊고 칼케돈 공의회를 지지한 황제.","ability":"훈족 조공 중단, 칼케돈 공의회(451).","note":"457년 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A5%B4%ED%82%A4%EC%95%84%EB%88%84%EC%8A%A4"},{"id":"leo1","ko":"레오 1세","en":"Leo I","alias":"레오 1세","alt":["Leo I"],"fac":"east","role":"동로마 황제(457–474)","appears":"생몰 401–474 · 재위 457–474","sym":"🛡","blurb":"동로마를 지키고 서로마 원정을 지원한 황제.","ability":"반달족 원정 지원(468), 이사우리아인 세력 활용.","note":"474년 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A0%88%EC%98%A4_1%EC%84%B8"},{"id":"zeno","ko":"제노","en":"Zeno","alias":"제노","alt":["Zeno"],"fac":"east","role":"동로마 황제(474–491)","appears":"생몰 425–491 · 재위 474–491","sym":"👑","blurb":"서로마의 멸망 무렵 동로마를 다스린 황제.","ability":"서로마의 오도아케르를 ‘이탈리아 총독’으로 인정.","note":"491년 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%9C%EB%85%B8"},{"id":"anastasius","ko":"아나스타시우스 1세","en":"Anastasius I","alias":"아나스타시우스 1세","alt":["Anastasius I"],"fac":"east","role":"동로마 황제(491–518)","appears":"생몰 430–518 · 재위 491–518","sym":"💰","blurb":"유능한 재정가로 동로마의 국고를 채운 황제.","ability":"화폐 개혁, 재정 건전화.","note":"518년 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%95%84%EB%82%98%EC%8A%A4%ED%83%80%EC%8B%9C%EC%9A%B0%EC%8A%A4_1%EC%84%B8"},{"id":"justinian","ko":"유스티니아누스 1세","en":"Justinian I","alias":"유스티니아누스","alt":["Justinian","유스티니아누스 1세"],"fac":"east","role":"동로마 황제(527–565) · 《유스티니아누스 법전》","appears":"생몰 482–565 · 재위 527–565","sym":"⚖️","blurb":"로마 법을 집대성하고 서방 영토를 되찾으려 한 동로마 최고의 황제.","ability":"《유스티니아누스 법전》(529), 하기아 소피아 건설(537), 반달·고트 왕국 정복.","note":"565년 사망했다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%8A%A4%ED%8B%B0%EB%8B%88%EC%95%84%EB%88%84%EC%8A%A4_1%EC%84%B8"}];
+const RELS = [["caesar","pompey","ally","제1차 삼두정치","카이사르·폼페이우스·크라수스가 60 BC 비공식 동맹을 맺었다.","r1"],["caesar","crassus","ally","제1차 삼두정치","크라수스의 재력이 카이사르의 정치 자금이 됐다.","r1"],["pompey","crassus","ally","제1차 삼두정치","집정관을 함께 지낸 동맹.","r1"],["caesar","pompey","rival","내전","갈리아 정복 후 권력 다툼이 폭발해 49 BC 루비콘에서 내전을 시작했다.","r3"],["caesar","cleopatra","romance","연인","클레오파트라가 카이사르의 아들 카이사리온을 낳았다고 전한다.","r4"],["caesar","brutus","rival","암살 주도","브루투스가 카이사르 암살을 주도했다(사생아 설도 있으나 확실하지 않다).","r4"],["caesar","cassius","rival","암살 공모","카시우스가 브루투스와 함께 암살을 꾸몄다.","r4"],["brutus","cassius","ally","공화파 동지","카이사르 암살 뒤 공화파 군대를 함께 지휘했다.","r4"],["caesar","cicero","rival","공화정 수호","키케로는 폼페이우스 편에 섰다가 카이사르의 용서를 받았다.","r3"],["caesar","antony","ally","부관","카이사르의 충실한 부관으로 집정관을 함께 지냈다.","r4"],["antony","augustus","ally","제2차 삼두정치","카이사르 사후 레피두스와 함께 제2차 삼두정치를 이뤘다.","r5"],["antony","augustus","rival","권력 대립","권력 다툼 끝에 악티움 해전(31 BC)으로 번졌다.","r5"],["antony","cleopatra","romance","연인","안토니우스가 클레오파트라와 결합해 동방을 다스렸다.","r5"],["antony","cicero","rival","원수","안토니우스가 《필리피카》 연설을 한 키케로를 처형했다.","r4"],["augustus","cicero","ally","정치적 제휴","키케로가 안토니우스를 견제하려 옥타비아누스를 지지했다.","r4"],["pompey","cicero","ally","공화파","키케로가 폼페이우스 편에 섰다.","r3"],["brutus","cicero","ally","공화파","키케로가 브루투스의 편에 섰다.","r4"],["antony","brutus","rival","필리피 전투","42 BC 필리피에서 브루투스·카시우스 연합군과 맞섰다.","r4"],["antony","cassius","rival","필리피 전투","42 BC 필리피 전투에서 카시우스와 맞섰다.","r4"],["augustus","brutus","rival","필리피 전투","옥타비아누스가 필리피에서 브루투스를 꺾었다.","r4"],["augustus","cassius","rival","필리피 전투","옥타비아누스가 필리피에서 카시우스를 꺾었다.","r4"],["pompey","brutus","ally","공화파","브루투스는 폼페이우스 휘하에서 싸웠다.","r3"],["caesar","augustus","family","양자·대양자","카이사르가 옥타비아누스를 양자로 지목했다.","r4"],["cleopatra","augustus","rival","악티움 해전","악티움에서 패한 클레오파트라는 이듬해 스스로 목숨을 끊었다.","r5"],["augustus","livia","romance","부부","아우구스투스의 세 번째 아내이자 티베리우스의 어머니.","r6"],["livia","tiberius","family","모자","리비아는 티베리우스의 어머니.","r6"],["augustus","tiberius","mentor","양자·후계","아우구스투스가 티베리우스를 양자로 삼고 황위를 이었다.","r6"],["tiberius","germanicus","family","양자","티베리우스가 조카 게르마니쿠스를 양자로 삼았다.",""],["tiberius","germanicus","rival","질투와 견제","티베리우스가 게르마니쿠스의 인기와 군공을 견제했다.",""],["germanicus","caligula","family","부자","게르마니쿠스의 아들 칼리굴라.",""],["augustus","germanicus","family","조부·손자","아우구스투스가 게르마니쿠스를 손자처럼 총애했다.",""],["livia","germanicus","family","조모·손자","리비아는 게르마니쿠스의 할머니.",""],["livia","claudius","family","조모·손자","리비아는 클라우디우스의 친할머니.",""],["tiberius","caligula","family","양손자","티베리우스 사후 게르마니쿠스의 아들 칼리굴라가 즉위했다.",""],["caligula","claudius","family","숙질","클라우디우스는 칼리굴라의 숙부.",""],["caligula","nero","family","숙질","네로는 칼리굴라의 여동생 아그리피나의 아들로, 칼리굴라의 조카다.",""],["claudius","agrippina","romance","부부","클라우디우스의 네 번째 아내 아그리피나.",""],["agrippina","nero","family","모자","아그리피나는 네로의 어머니.","r8"],["claudius","nero","mentor","양자·후계","클라우디우스가 아그리피나의 아들 네로를 양자로 삼았다.",""],["nero","agrippina","rival","모자 갈등","네로가 어머니 아그리피나를 살해했다(59).","r8"],["claudius","germanicus","family","형제","게르마니쿠스와 클라우디우스는 형제.",""],["galba","nero","rival","반란","갈바가 네로에 반란을 일으켜 황제가 됐다.","r9"],["galba","otho","rival","경쟁자","오토가 갈바를 제거하고 즉위했다.","r9"],["otho","vitellius","rival","내전","베드리아쿰 전투에서 오토가 비텔리우스에게 패했다.","r9"],["vitellius","vespasian","rival","내전","베스파시아누스가 비텔리우스를 꺾고 황제가 됐다.","r9"],["vespasian","titus","family","부자","베스파시아누스의 아들 티투스.",""],["vespasian","domitian","family","부자","베스파시아누스의 아들 도미티안.",""],["titus","domitian","family","형제","티투스 사후 동생 도미티안이 즉위했다.",""],["titus","domitian","rival","형제 경쟁","도미티안이 형 티투스의 인기를 견제했다.",""],["titus","vespasian","ally","공동 통치","베스파시아누스가 아들 티투스를 공동 황제로 삼았다.",""],["domitian","nerva","rival","암살과 후계","도미티안 암살 뒤 원로원이 네르바를 추대했다.","r12"],["nerva","trajan","mentor","양자 계승","네르바가 트라야누스를 양자로 삼고 황위를 넘겼다.","r12"],["trajan","hadrian","mentor","양자 계승","트라야누스 사후 하드리아누스가 황위를 이었다.","r13"],["hadrian","antoninus_pius","mentor","양자 계승","하드리아누스가 안토니누스 피우스를 양자로 삼았다.",""],["antoninus_pius","marcus_aurelius","mentor","양자 계승","안토니누스 피우스가 마르쿠스 아우렐리우스를 양자로 삼았다.",""],["antoninus_pius","lucius_verus","mentor","양자 계승","안토니누스 피우스가 루키우스 베루스도 양자로 삼았다.",""],["marcus_aurelius","lucius_verus","ally","공동 황제","마르쿠스 아우렐리우스가 루키우스 베루스와 공동 통치했다.","r15"],["marcus_aurelius","commodus","family","부자","마르쿠스 아우렐리우스의 아들 콤모두스.","r15"],["marcus_aurelius","commodus","mentor","후계","철학자 황제가 아들 콤모두스에게 황위를 넘겼다.","r15"],["commodus","pertinax","rival","암살과 후계","콤모두스 암살 후 원로원이 페르티낙스를 추대했다.","r16"],["pertinax","didius_julianus","rival","황위 경매","페르티낙스 사후 근위대가 황위를 경매했다.","r16"],["pertinax","septimius_severus","ally","복수 명분","세베루스가 페르티낙스의 복수를 내세워 진군했다.","r16"],["didius_julianus","septimius_severus","rival","내전","세베루스가 디디우스 율리아누스를 처형했다.","r16"],["hadrian","marcus_aurelius","ally","후견","하드리아누스가 어린 마르쿠스 아우렐리우스의 후견인이 됐다.",""],["septimius_severus","julia_domna","romance","부부","세베루스의 아내이자 카라칼라·게타의 어머니.",""],["septimius_severus","caracalla","family","부자","세베루스의 아들 카라칼라.",""],["septimius_severus","geta","family","부자","세베루스의 아들 게타.",""],["caracalla","geta","family","형제","카라칼라와 게타는 형제.","r17"],["caracalla","geta","rival","형제 살해","카라칼라가 동생 게타를 살해했다.","r17"],["julia_domna","caracalla","family","모자","율리아 돔나는 카라칼라의 어머니.",""],["julia_domna","geta","family","모자","율리아 돔나는 게타의 어머니.",""],["julia_maesa","julia_domna","family","자매","율리아 마이사는 율리아 돔나의 언니.",""],["julia_maesa","elagabalus","family","조모·손자","율리아 마이사가 손자 엘라가발루스를 황위에 올렸다.",""],["julia_maesa","severus_alexander","family","조모·손자","마이사가 손자 알렉산데르를 황위에 올렸다.",""],["elagabalus","severus_alexander","family","사촌","엘라가발루스와 알렉산데르는 사촌.",""],["elagabalus","severus_alexander","rival","사촌 경쟁","엘라가발루스 사후 사촌 알렉산데르가 즉위했다.",""],["caracalla","macrinus","rival","암살","마크리누스가 카라칼라 암살을 꾸몄다.",""],["macrinus","elagabalus","rival","황위 다툼","218년 엘라가발루스가 마크리누스를 꺾었다.",""],["severus_alexander","maximinus_thrax","rival","살해와 찬탈","235년 군대가 알렉산데르를 살해하고 막시미누스를 추대했다.","r18"],["maximinus_thrax","gordian3","rival","후계","막시미누스가 살해된 뒤 고르디아누스 3세가 즉위했다.",""],["gordian3","philip_arab","ally","후계","고르디아누스 3세 사후 필리푸스가 황제가 됐다.",""],["philip_arab","decius","rival","내전","249년 데키우스가 필리푸스를 꺾고 황제가 됐다.",""],["valerian","gallienus","family","부자","발레리아누스의 아들 갈리에누스.",""],["valerian","gallienus","ally","공동 통치","253년부터 부자가 함께 제국을 다스렸다.",""],["gallienus","claudius_gothicus","rival","암살과 후계","갈리에누스 암살 뒤 클라우디우스가 즉위했다.",""],["claudius_gothicus","aurelian","ally","후계","클라우디우스 사후 아우렐리아누스가 황제가 됐다.",""],["aurelian","zenobia","rival","팔미라 전쟁","272–274년 아우렐리아누스가 제노비아의 팔미라 제국을 정복했다.","r20"],["zenobia","odainathus","romance","부부","제노비아는 오다이나투스의 아내.",""],["odainathus","gallienus","ally","동방 방어","오다이나투스가 로마를 위해 페르시아를 막았다.","r19"],["valerian","odainathus","ally","동맹","발레리아누스가 오다이나투스에게 동방 방어를 맡겼다.","r19"],["aurelian","probus","ally","후계","아우렐리아누스 암살 뒤 프로부스가 황제가 됐다.",""],["probus","carus","ally","후계","프로부스 사후 카루스가 황제가 됐다.",""],["carus","diocletian","ally","후계","카루스 사후 혼란 속에서 디오클레티아누스가 황제가 됐다.",""],["diocletian","maximian","ally","공동 황제(사두정치)","디오클레티아누스와 막시미아누스가 동·서방을 나눠 다스렸다.","r21"],["diocletian","galerius","mentor","양자·후계","디오클레티아누스가 갈레리우스를 양자로 삼았다.","r21"],["maximian","constantius_chlorus","mentor","양자·후계","막시미아누스가 콘스탄티우스 클로루스를 양자로 삼았다.","r21"],["galerius","constantius_chlorus","ally","사두정치 동료","293년 사두정치의 두 정제가 됐다.","r21"],["galerius","diocletian","ally","사두정치","디오클레티아누스와 함께 대박해를 이끌었다.","r22"],["constantius_chlorus","constantine","family","부자","콘스탄티우스 클로루스의 아들 콘스탄티누스.",""],["maximian","maxentius","family","부자","막센티우스는 막시미아누스의 아들.",""],["constantine","maxentius","rival","밀비우스 다리 전투","312년 밀비우스 다리 전투에서 콘스탄티누스가 막센티우스를 꺾었다.","r23"],["constantine","licinius","ally","밀라노 칙령","313년 두 황제가 밀라노에서 기독교 관용을 선언했다.","r23"],["constantine","licinius","rival","권력 대립","324년 콘스탄티누스가 리키니우스를 꺾고 단독 황제가 됐다.","r23"],["galerius","licinius","ally","후계","갈레리우스가 리키니우스를 동방 황제로 임명했다.",""],["constantius_chlorus","julian","family","조부·손자","율리아누스는 콘스탄티우스 클로루스의 손자.",""],["constantine","julian","family","숙부·조카","율리아누스는 콘스탄티누스 1세의 조카.",""],["valentinian1","valens","family","형제","발렌티니아누스 1세가 동생 발렌스를 동방 황제로 세웠다.",""],["valentinian1","valens","ally","공동 통치","형제가 동·서방을 나눠 다스렸다.",""],["valens","theodosius","ally","후계","발렌스가 전사한 뒤 테오도시우스가 동방 황제가 됐다.","r27"],["julian","constantius_chlorus","family","조부·손자","율리아누스는 콘스탄티우스 클로루스의 손자.",""],["theodosius","honorius","family","부자","테오도시우스 1세의 아들 호노리우스.","r29"],["theodosius","arcadius","family","부자","테오도시우스 1세의 아들 아르카디우스.","r29"],["honorius","arcadius","family","형제","테오도시우스 1세 사후 형제가 제국을 나눠 다스렸다.","r29"],["honorius","arcadius","ally","제국 분할","395년 아르카디우스는 동방, 호노리우스는 서방을 맡았다.","r29"],["arcadius","theodosius2","family","부자","아르카디우스의 아들 테오도시우스 2세.",""],["honorius","valentinian3","family","숙질","발렌티니아누스 3세는 호노리우스의 조카.",""],["valentinian3","petronius","rival","암살","페트로니우스 막시무스가 발렌티니아누스 3세를 암살했다.","r31"],["petronius","avitus","ally","후계","페트로니우스 사후 아비투스가 서고트족의 지원으로 즉위했다.",""],["avitus","majorian","ally","후계","아비투스 퇴위 뒤 마요리안이 서로마 황제가 됐다.",""],["majorian","anthemius","ally","서로마의 황제들","서로마 후기를 이어 받은 황제들.",""],["anthemius","julius_nepos","ally","후계","안테미우스 사후 율리우스 네포스가 서로마 황제가 됐다.",""],["julius_nepos","romulus","rival","황위 찬탈","오레스테스가 네포스를 쫓아내고 아들 로물루스를 황제로 세웠다.",""],["romulus","odoacer","rival","폐위","476년 오도아케르가 로물루스를 폐위했다.","r32"],["odoacer","zeno","ally","명목상 주권","오도아케르가 동로마 황제 제노에게 충성을 맹세했다.","r32"],["theodosius2","marcian","ally","후계","테오도시우스 2세 사후 마르키아누스가 동방 황제가 됐다.",""],["marcian","leo1","ally","후계","마르키아누스 사후 레오 1세가 동방 황제가 됐다.",""],["leo1","zeno","ally","후계","레오 1세 사후 제노가 동방 황제가 됐다.",""],["zeno","anastasius","ally","후계","제노 사후 아나스타시우스가 동방 황제가 됐다.",""],["anastasius","justinian","ally","후계","아나스타시우스 사후 유스티누스 1세를 거쳐 유스티니아누스가 즉위했다.",""],["leo1","anthemius","ally","서로마 황제 지명","레오 1세가 안테미우스를 서로마 황제로 세웠다.",""],["theodosius","valentinian3","family","사촌·인척","테오도시우스 왕조의 피가 발렌티니아누스 3세에게 이어졌다.",""],["constantine","theodosius","ally","기독교 제국","콘스탄티누스가 연 기독교 공인을 테오도시우스가 국교로 완성했다.","r28"]];
+const EVENTS = [{"id":"r1","year":"60 BC","era":"공화정 말기","title":"제1차 삼두정치","sum":"카이사르·폼페이우스·크라수스 세 사람이 비공식 동맹으로 로마 정치를 좌우했다.","bg":"원로원의 귀족 세력에 맞서 카이사르는 집정관 선거를 앞두고 부호 크라수스와 명장 폼페이우스에게 손을 내밀었다.","flow":"60 BC 세 사람은 ‘삼두정치’라 불린 비공식 동맹을 맺고, 카이사르는 집정관이 되어 갈리아 총독직을 얻었다.","result":"삼두정치는 카이사르의 군사 기반을 만들었고, 크라수스가 53 BC 전사하자 폼페이우스와 카이사르의 대립이 시작됐다.","note":"‘삼두정치(triumvirate)’라는 말은 세 사람의 동맹을 가리킨다.","people":["caesar","pompey","crassus"],"links":[{"t":"제1차 삼두정치 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A0%9C1%EC%B0%A8_%EC%82%BC%EB%91%90%EC%A0%95%EC%B9%98"},{"t":"율리우스 카이사르 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9C%A8%EB%A6%AC%EC%9A%B0%EC%8A%A4_%EC%B9%B4%EC%9D%B4%EC%82%AC%EB%A5%B4"}]},{"id":"r2","year":"58–50 BC","era":"공화정 말기","title":"갈리아 전쟁","sum":"카이사르가 갈리아를 정복해 로마의 영토와 자신의 군사적 명성을 넓혔다.","bg":"갈리아에는 여러 부족이 살았고, 로마는 헬베티족·게르만족의 이동을 위협으로 여겼다.","flow":"카이사르는 갈리아 전쟁(58–50 BC)에서 갈리아 대부분을 정복하고, 《갈리아 전기》를 써 자신의 업적을 알렸다.","result":"로마의 영토가 큰 폭으로 넓어졌고, 카이사르는 원로원의 반대를 누를 만큼 강해졌다.","note":"갈리아 전쟁은 58 BC부터 50 BC까지 이어졌다.","people":["caesar"],"links":[{"t":"갈리아 전쟁 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B0%88%EB%A6%AC%EC%95%84_%EC%A0%84%EC%9F%81"},{"t":"갈리아 전기 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B0%88%EB%A6%AC%EC%95%84_%EC%A0%84%EA%B8%B0"}]},{"id":"r3","year":"49 BC","era":"공화정 말기","title":"루비콘 강을 건너다","sum":"카이사르가 군대를 이끌고 루비콘 강을 건너 내전을 시작했다.","bg":"원로원은 카이사르에게 군대를 해산하고 로마로 돌아오라고 압박했다. 폼페이우스는 원로원의 배후에 있었다.","flow":"49 BC 1월 카이사르는 “주사위는 던져졌다”라는 말과 함께 루비콘 강을 건너 로마로 진군했고, 폼페이우스는 그리스로 피했다.","result":"내전은 48 BC 파르살루스 전투에서 카이사르의 승리로 기울었고, 폼페이우스는 이집트에서 살해됐다.","note":"루비콘 강 건너기는 ‘되돌릴 수 없는 결단’의 대명사가 됐다.","people":["caesar","pompey","cicero"],"links":[{"t":"루비콘 강 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A3%A8%EB%B9%84%EC%BD%98_%EA%B0%95"},{"t":"카이사르의 내전 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%B9%B4%EC%9D%B4%EC%82%AC%EB%A5%B4%EC%9D%98_%EB%82%B4%EC%A0%84"}]},{"id":"r4","year":"44 BC","era":"공화정 말기","title":"카이사르 암살","sum":"브루투스·카시우스 등이 원로원에서 카이사르를 암살했다.","bg":"카이사르가 종신독재관이 되고 공화정의 원로원 권한을 약화시키자, 공화파는 그를 제거하려 했다.","flow":"44 BC 3월 15일(이두스 마르티아이) 원로원 회의장에서 브루투스·카시우스 등이 카이사르를 칼로 찔러 죽였다.","result":"암살자들은 ‘공화정을 지켰다’고 믿었지만, 카이사르의 부관 안토니우스와 양자 옥타비아누스가 후계를 다투며 또 다른 내전이 시작됐다.","note":"카이사르는 가장 사랑한 아들이라는 뜻의 말을 남겼다는 전설이 있으나, 실제 유언으로 확인되지는 않는다.","people":["caesar","brutus","cassius","cicero","antony"],"links":[{"t":"카이사르 암살 — 위키백과","u":"https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar"},{"t":"마르쿠스 유니우스 브루투스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A5%B4%EC%BF%A0%EC%8A%A4_%EC%9C%A0%EB%8B%88%EC%9A%B0%EC%8A%A4_%EB%B8%8C%EB%A3%A8%ED%88%AC%EC%8A%A4"}]},{"id":"r5","year":"31 BC","era":"공화정 말기","title":"악티움 해전","sum":"옥타비아누스가 안토니우스와 클레오파트라의 연합 함대를 꺾었다.","bg":"카이사르 사후 안토니우스와 옥타비아누스는 제2차 삼두정치를 이뤘지만, 권력 다툼으로 갈라섰다. 안토니우스는 클레오파트라와 결합해 동방을 다스렸다.","flow":"31 BC 그리스 악티움 앞바다에서 옥타비아누스의 함대가 안토니우스·클레오파트라 연합 함대를 꺾었다.","result":"이듬해 안토니우스와 클레오파트라는 자결했고, 옥타비아누스가 로마 세계의 유일한 지배자가 됐다.","note":"악티움 해전은 31 BC 9월 2일에 벌어졌다.","people":["antony","cleopatra","augustus"],"links":[{"t":"악티움 해전 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%85%ED%8B%B0%EC%9B%80_%ED%95%B4%EC%A0%84"}]},{"id":"r6","year":"27 BC","era":"공화정 말기","title":"아우구스투스와 프린키파투스","sum":"옥타비아누스가 ‘아우구스투스’ 칭호를 받고 로마 제국의 첫 황제가 됐다.","bg":"내전을 끝낸 옥타비아누스는 공화정을 존중하는 형식을 취하면서 실권을 한 손에 모았다.","flow":"27 BC 원로원이 옥타비아누스에게 ‘존엄한 자’라는 뜻의 ‘아우구스투스’라는 칭호를 줬다. 그는 ‘제1시민(프린켑스)’이라 불리며 제국을 다스렸다.","result":"로마 제국의 황제 체제(프린키파투스)가 시작됐고, 200여 년의 ‘로마의 평화’가 이어졌다.","note":"아우구스투스 이후 ‘카이사르’는 황제의 칭호처럼 쓰이게 됐다.","people":["augustus","livia"],"links":[{"t":"아우구스투스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%84%EC%9A%B0%EA%B5%AC%EC%8A%A4%ED%88%AC%EC%8A%A4"},{"t":"프린키파투스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%94%84%EB%A6%B0%ED%82%A4%ED%8C%8C%ED%88%AC%EC%8A%A4"}]},{"id":"r7","year":"43","era":"율리우스-클라우디우스","title":"클라우디우스의 브리타니아 정복","sum":"클라우디우스가 브리타니아를 정복해 로마 영토로 편입했다.","bg":"브리타니아는 카이사르의 원정 이후에도 로마의 지배 밖에 있었다. 클라우디우스는 황제로서의 정통성을 세우려 했다.","flow":"43 AD 클라우디우스가 군대를 보내 브리타니아 남부를 정복했고, 로마는 이 섬을 속주로 삼았다.","result":"브리타니아는 수백 년간 로마 제국의 속주가 됐고, 로마 문화가 퍼졌다.","note":"클라우디우스는 브리타니아 정복으로 군사적 명성을 얻었다.","people":["claudius"],"links":[{"t":"클라우디우스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%94%94%EC%9A%B0%EC%8A%A4"},{"t":"로마의 브리타니아 정복 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%A7%88%EC%9D%98_%EB%B8%8C%EB%A6%AC%ED%83%80%EB%8B%88%EC%95%84_%EC%A0%95%EB%B3%B5"}]},{"id":"r8","year":"64","era":"율리우스-클라우디우스","title":"로마 대화재와 네로의 기독교 박해","sum":"로마에 큰 불이 나고, 네로가 기독교도를 박해했다.","bg":"64년 로마 시내에서 큰 화재가 일어나 큰 피해가 났다. 네로가 방화를 꾸몄다는 소문이 돌았다.","flow":"네로는 화재의 책임을 기독교도에게 돌리고 대규모 박해를 시작했다. 그는 화재 뒤 ‘황금의 집’을 지었다.","result":"기독교도 박해는 네로의 악명을 높였고, 68년 반란으로 네로는 자결했다.","note":"로마 대화재는 64년 7월에 일어났다.","people":["nero"],"links":[{"t":"네로 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%84%A4%EB%A1%9C"},{"t":"로마 대화재 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%A7%88_%EB%8C%80%ED%99%94%EC%9E%AC"}]},{"id":"r9","year":"69","era":"네 황제·플라비우스","title":"네 황제의 해","sum":"한 해에 갈바·오토·비텔리우스·베스파시아누스 네 황제가 차례로 즉위했다.","bg":"네로가 자결한 뒤 황위를 둘러싸고 군단과 근위대가 후보를 내세우며 내전이 벌어졌다.","flow":"68년 갈바가 즉위했으나 이듬해 암살됐고, 오토와 비텔리우스가 잇달아 황제가 됐다. 69년 말 베스파시아누스가 내전에서 승리했다.","result":"베스파시아누스가 플라비우스 왕조를 열고 내전을 끝냈다.","note":"69년을 ‘네 황제의 해’라고 부른다.","people":["galba","otho","vitellius","vespasian"],"links":[{"t":"네 황제의 해 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%84%A4_%EB%AA%85%EC%9D%98_%ED%99%A9%EC%A0%9C%EC%9D%98_%ED%95%B4"}]},{"id":"r10","year":"79","era":"네 황제·플라비우스","title":"베수비오 화산 폭발과 폼페이","sum":"베수비오산이 폭발해 폼페이와 헤르쿨라네움이 화산재에 묻혔다.","bg":"베수비오산은 오랜 세월 잠들어 있었고, 주변에는 폼페이 같은 번화한 도시가 있었다.","flow":"79년 베수비오산이 폭발해 폼페이·헤르쿨라네움이 순식간에 화산재로 덮였다. 황제 티투스가 구호와 복구에 나섰다.","result":"도시들은 18세기 발굴로 모습을 드러내 로마 시대 생활상을 보여 주는 귀중한 유적이 됐다.","note":"베수비오 분화는 79년 가을에 일어난 것으로 추정된다.","people":["titus","vespasian"],"links":[{"t":"베수비오산 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%B2%A0%EC%88%98%EB%B9%84%EC%98%A4%EC%82%B0"},{"t":"폼페이 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%8F%BC%ED%8E%98%EC%9D%B4"}]},{"id":"r11","year":"80","era":"네 황제·플라비우스","title":"콜로세움 개장","sum":"베스파시아누스가 짓기 시작한 콜로세움이 티투스 때 완공됐다.","bg":"베스파시아누스는 네로의 ‘황금의 집’ 자리에 대중을 위한 원형 경기장을 짓기 시작했다.","flow":"80년 티투스가 콜로세움(플라비우스 원형 경기장)을 개장하고 100일간 경기를 열었다고 전한다.","result":"콜로세움은 로마 제국의 대표 유산이자 지금까지 남은 거대한 원형 경기장이다.","note":"콜로세움 개장은 80년이다.","people":["titus","domitian"],"links":[{"t":"콜로세움 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%BD%9C%EB%A1%9C%EC%84%B8%EC%9B%80"}]},{"id":"r12","year":"96","era":"네 황제·플라비우스","title":"도미티안 암살과 네르바의 등장","sum":"도미티안이 암살되고 원로원이 네르바를 추대했다.","bg":"도미티안은 원로원과 갈등하며 전제정치를 폈다. 측근들의 불만이 커졌다.","flow":"96년 도미티안이 궁정 음모로 암살됐고, 원로원은 원로 신하 네르바를 황제로 추대했다.","result":"네르바는 양자 계승을 도입해 트라야누스를 후계로 삼았고, ‘오현제’ 시대가 열렸다.","note":"도미티안 암살은 96년 9월 18일이다.","people":["domitian","nerva"],"links":[{"t":"도미티안 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%8F%84%EB%AF%B8%ED%8B%B0%EC%95%84%EB%88%84%EC%8A%A4"},{"t":"네르바 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%84%A4%EB%A5%B4%EB%B0%94"}]},{"id":"r13","year":"101–117","era":"오현제","title":"트라야누스의 다키아 정복과 최대 영토","sum":"트라야누스가 다키아를 정복하고 제국의 영토를 최대로 넓혔다.","bg":"도나우강 북쪽 다키아 왕국은 로마에 위협이자 부의 원천이었다.","flow":"트라야누스는 다키아 전쟁(101–106)에서 승리하고, 이어 아라비아·메소포타미아로 영토를 넓혔다.","result":"117년 사망할 때 로마 제국의 영토는 최대에 이르렀다.","note":"트라야누스는 ‘가장 훌륭한 황제(옵티무스 프린켑스)’라 불렸다.","people":["trajan","hadrian"],"links":[{"t":"트라야누스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%8A%B8%EB%9D%BC%EC%95%BC%EB%88%84%EC%8A%A4"},{"t":"다키아 전쟁 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%8A%B8%EB%9D%BC%EC%95%BC%EB%88%84%EC%8A%A4%EC%9D%98_%EB%8B%A4%ED%82%A4%EC%95%84_%EC%A0%84%EC%9F%81"}]},{"id":"r14","year":"122","era":"오현제","title":"하드리아누스 성벽","sum":"하드리아누스가 브리타니아에 로마 제국의 북쪽 경계를 표시하는 긴 성벽을 쌓았다.","bg":"하드리아누스는 정복보다 현상 유지와 국방을 중시했다.","flow":"122년 브리타니아 북부에 성벽을 쌓기 시작해 약 6년 만에 완성했고, 길이는 100km가 넘는다.","result":"하드리아누스 성벽은 로마 제국의 북방 한계를 상징한다.","note":"성벽 건설은 122년에 시작됐다.","people":["hadrian"],"links":[{"t":"하드리아누스 성벽 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%98%EB%93%9C%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4_%EC%84%B1%EB%B2%BD"}]},{"id":"r15","year":"161–180","era":"오현제","title":"마르쿠스 아우렐리우스와 《명상록》","sum":"철학자 황제 마르쿠스 아우렐리우스가 전쟁과 역병 속에서 《명상록》을 남겼다.","bg":"마르쿠스 아우렐리우스는 스토아 철학을 공부한 황제로, 동생 루키우스 베루스와 함께 통치했다.","flow":"재위 중 ‘안토니누스 역병’이 퍼지고 게르만족이 침입했다. 그는 도나우강 전선에서 《명상록》을 썼다.","result":"180년 사망하며 아들 콤모두스에게 황위를 넘겼고, 이후 ‘오현제’의 시대가 끝났다.","note":"《명상록》은 오늘날까지 읽히는 철학서다.","people":["marcus_aurelius","lucius_verus","commodus","antoninus_pius"],"links":[{"t":"마르쿠스 아우렐리우스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A5%B4%EC%BF%A0%EC%8A%A4_%EC%95%84%EC%9A%B0%EB%A0%90%EB%A6%AC%EC%9A%B0%EC%8A%A4"},{"t":"명상록 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%AA%85%EC%83%81%EB%A1%9D"}]},{"id":"r16","year":"192–193","era":"오현제","title":"콤모두스 암살과 황위 경매","sum":"콤모두스가 암살된 뒤 근위대가 황위를 경매하는 사건이 벌어졌다.","bg":"콤모두스의 폭정에 원로원과 신하들의 불만이 극에 달했다.","flow":"192년 콤모두스가 암살되고 원로원이 페르티낙스를 추대했다. 그러나 86일 만에 페르티낙스가 근위대에게 살해되고, 근위대가 황위를 경매해 디디우스 율리아누스가 사게 됐다.","result":"193년 셉티미우스 세베루스가 진군해 디디우스 율리아누스를 처형하고 세베루스 왕조를 열었다.","note":"193년 한 해 동안에도 여러 황제가 잇달아 즉위했다.","people":["commodus","pertinax","didius_julianus","septimius_severus"],"links":[{"t":"콤모두스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%BD%A4%EB%AA%A8%EB%91%90%EC%8A%A4"},{"t":"페르티낙스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%8E%98%EB%A5%B4%ED%8B%B0%EB%82%99%EC%8A%A4"}]},{"id":"r17","year":"212","era":"세베루스","title":"안토니누스 칙령","sum":"카라칼라가 제국 안의 모든 자유민에게 로마 시민권을 주었다.","bg":"제국의 재정과 군대는 줄어드는 세금 수입과 군인 복무 조건에 어려움을 겪고 있었다.","flow":"212년 카라칼라가 ‘안토니누스 칙령’을 내려 제국 내 모든 자유민에게 로마 시민권을 부여하고, 세금을 내게 했다.","result":"로마 시민권이 보편화되며 ‘로마인’의 의미가 넓어졌다.","note":"안토니누스 칙령은 212년에 반포됐다.","people":["caracalla","geta","julia_domna"],"links":[{"t":"안토니누스 칙령 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%88%ED%86%A0%EB%8B%88%EB%88%84%EC%8A%A4_%EC%B9%99%EB%A0%B9"},{"t":"카라칼라 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%B9%B4%EB%9D%BC%EC%B9%BC%EB%9D%BC"}]},{"id":"r18","year":"235","era":"3세기 위기","title":"막시미누스와 3세기 위기 시작","sum":"세베루스 알렉산데르가 살해되고 군인 출신 막시미누스가 황제가 되며 위기가 시작됐다.","bg":"군대의 요구와 원로원의 권위가 충돌하며 황제 교체가 잦아졌다.","flow":"235년 군대가 세베루스 알렉산데르를 살해하고 막시미누스 트락스를 추대했다.","result":"이후 50년간 황제가 잇달아 바뀌고 외침·내전·경제 위기가 이어졌다. 이를 ‘3세기 위기’라 부른다.","note":"3세기 위기 기간에 수십 명의 황제가 즉위했다.","people":["severus_alexander","maximinus_thrax","julia_maesa"],"links":[{"t":"3세기 위기 — 위키백과","u":"https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century"},{"t":"막시미누스 트락스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A7%89%EC%8B%9C%EB%AF%B8%EB%88%84%EC%8A%A4_%ED%8A%B8%EB%9D%BD%EC%8A%A4"}]},{"id":"r19","year":"260","era":"3세기 위기","title":"발레리아누스의 포로와 팔미라 제국","sum":"발레리아누스가 페르시아에 포로로 잡히고, 팔미라가 동방을 지켰다.","bg":"사산조 페르시아가 시리아로 침입했다. 로마는 동방 전선을 지킬 힘이 부족했다.","flow":"260년 에데사에서 발레리아누스가 페르시아 왕 샤푸르 1세에게 포로가 됐다. 팔미라의 오다이나투스가 페르시아군을 격퇴하고 동방을 지켰다.","result":"아들 갈리에누스가 제국을 지탱했지만, 팔미라의 제노비아가 뒤에 ‘팔미라 제국’을 세웠다.","note":"발레리아누스가 로마 황제로서 포로가 된 것은 260년이다.","people":["valerian","gallienus","odainathus","zenobia"],"links":[{"t":"발레리아누스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%B0%9C%EB%A0%88%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4"},{"t":"팔미라 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%8C%94%EB%AF%B8%EB%9D%BC"}]},{"id":"r20","year":"270–274","era":"3세기 위기","title":"아우렐리아누스의 제국 재통합","sum":"아우렐리아누스가 팔미라 제국과 갈리아 제국을 눌러 제국을 다시 통일했다.","bg":"제국은 서쪽의 갈리아 제국, 동쪽의 팔미라 제국, 중앙의 로마로 나뉘어 있었다.","flow":"아우렐리아누스는 272–274년 팔미라 제국을 정복하고 제노비아를 사로잡았으며, 갈리아 제국도 회복했다.","result":"분열됐던 로마 제국이 다시 하나가 됐고, ‘제국의 회복자(레스티투토르 오르비스)’라 불렸다.","note":"아우렐리아누스는 275년 암살됐다.","people":["aurelian","zenobia"],"links":[{"t":"아우렐리아누스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%84%EC%9A%B0%EB%A0%90%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4"},{"t":"팔미라 제국 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%8C%94%EB%AF%B8%EB%9D%BC_%EC%A0%9C%EA%B5%AD"}]},{"id":"r21","year":"293","era":"테트라르키아·콘스탄티누스","title":"디오클레티아누스의 사두정치","sum":"디오클레티아누스가 제국을 동·서로 나눠 네 황제가 다스리는 사두정치를 시작했다.","bg":"3세기 위기로 제국 곳곳이 위협받자, 한 사람이 모든 전선을 지휘하기 어려워졌다.","flow":"293년 디오클레티아누스는 막시미아누스와 함께 두 명의 ‘정제(카이사르)’ 갈레리우스·콘스탄티우스 클로루스를 임명해 사두정치를 완성했다.","result":"사두정치는 3세기 위기를 잠시 진정시켰지만, 305년 디오클레티아누스가 퇴위한 뒤 후계 다툼이 다시 벌어졌다.","note":"사두정치는 293년에 시작됐다.","people":["diocletian","maximian","galerius","constantius_chlorus"],"links":[{"t":"사두정치 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%82%AC%EB%91%90%EC%A0%95%EC%B9%98"},{"t":"디오클레티아누스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%94%94%EC%98%A4%ED%81%B4%EB%A0%88%ED%8B%B0%EC%95%84%EB%88%84%EC%8A%A4"}]},{"id":"r22","year":"303","era":"테트라르키아·콘스탄티누스","title":"대박해","sum":"디오클레티아누스와 갈레리우스가 기독교도를 대규모로 탄압했다.","bg":"디오클레티아누스는 제국의 전통 종교 질서를 지키려 했고, 궁정 안에도 기독교도가 늘고 있었다.","flow":"303년 황제 칙령으로 교회 건물을 부수고 성경을 불태우게 했으며, 기독교도에게 제사 참여를 강요했다.","result":"로마 제국 최후의 대규모 기독교 박해가 됐고, 313년 밀라노 칙령으로 관용이 선언됐다.","note":"대박해는 303년 2월에 시작됐다.","people":["diocletian","galerius"],"links":[{"t":"디오클레티아누스의 대박해 — 위키백과","u":"https://en.wikipedia.org/wiki/Diocletianic_Persecution"}]},{"id":"r23","year":"313","era":"테트라르키아·콘스탄티누스","title":"밀라노 칙령","sum":"콘스탄티누스와 리키니우스가 기독교를 포함한 모든 종교의 관용을 선언했다.","bg":"312년 콘스탄티누스가 밀비우스 다리 전투에서 막센티우스를 꺾고 서방의 지배자가 됐다.","flow":"313년 밀라노에서 콘스탄티누스와 리키니우스가 만나 기독교를 포함한 모든 종교의 자유를 인정하는 칙령을 발표했다.","result":"기독교는 로마 제국의 공인 종교가 됐고, 이후 국교로 나아갔다.","note":"밀라노 칙령은 313년에 발표됐다.","people":["constantine","licinius","maxentius"],"links":[{"t":"밀라노 칙령 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%B0%80%EB%9D%BC%EB%85%B8_%EC%B9%99%EB%A0%B9"},{"t":"콘스탄티누스 1세 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%BD%98%EC%8A%A4%ED%83%84%ED%8B%B0%EB%88%84%EC%8A%A4_1%EC%84%B8"}]},{"id":"r24","year":"325","era":"테트라르키아·콘스탄티누스","title":"니케아 공의회","sum":"콘스탄티누스가 주도해 기독교 교리 논쟁을 정리하는 첫 공의회를 열었다.","bg":"기독교 안에서 아리우스파 논쟁이 격해지자 황제가 직접 신학 논쟁에 개입했다.","flow":"325년 소아시아 니케아에서 공의회가 열려 ‘니케아 신경’을 채택하고 아리우스 설을 이단으로 규정했다.","result":"기독교의 교리와 조직이 정리됐고, 황제가 교회에 영향력을 행사하는 전통이 생겼다.","note":"니케아 공의회는 325년에 열렸다.","people":["constantine"],"links":[{"t":"제1차 니케아 공의회 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A0%9C1%EC%B0%A8_%EB%8B%88%EC%BC%80%EC%95%84_%EA%B3%B5%EC%9D%98%ED%9A%8C"}]},{"id":"r25","year":"330","era":"테트라르키아·콘스탄티누스","title":"콘스탄티노폴리스 천도","sum":"콘스탄티누스가 새 수도를 콘스탄티노폴리스로 정했다.","bg":"로마는 전통 종교와 원로원의 뿌리가 깊었고, 동방과의 방어에도 한계가 있었다.","flow":"330년 콘스탄티누스는 보스포루스 해협의 비잔티온을 ‘콘스탄티노폴리스’로 다시 세워 수도로 삼았다.","result":"이 도시는 서로마가 멸망한 뒤에도 1000년 넘게 동로마 제국의 수도로 남았다.","note":"콘스탄티노폴리스 천도는 330년 5월 11일이다.","people":["constantine"],"links":[{"t":"콘스탄티노폴리스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%BD%98%EC%8A%A4%ED%83%84%ED%8B%B0%EB%85%B8%ED%8F%B4%EB%A6%AC%EC%8A%A4"}]},{"id":"r26","year":"361–363","era":"테트라르키아·콘스탄티누스","title":"율리아누스의 전통 종교 복원","sum":"율리아누스가 기독교를 떠나 전통 그리스·로마 종교를 되살리려 했다.","bg":"콘스탄티누스 이후 황실은 기독교를 후원했다. 율리아누스는 기독교를 공부했으나 전통 종교로 돌아섰다.","flow":"361년 즉위한 율리아누스는 ‘배교자’라 불리며 전통 신전을 복원하고 기독교 성직자의 특권을 줄이려 했다.","result":"363년 페르시아 원정 중 전사하며 복원 시도는 끝났고, 이후 황제들은 기독교를 이어 갔다.","note":"율리아누스의 재위는 361–363년이다.","people":["julian"],"links":[{"t":"율리아누스 (황제) — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9C%A8%EB%A6%AC%EC%95%84%EB%88%84%EC%8A%A4"}]},{"id":"r27","year":"378","era":"서·동로마 분열","title":"아드리아노폴리스 전투","sum":"고트족이 로마군을 크게 이기고 발렌스 황제가 전사했다.","bg":"훈족에게 밀려난 서고트족이 로마령 안으로 들어와 정착을 요구했으나 갈등이 커졌다.","flow":"378년 아드리아노폴리스(현 에디르네)에서 서고트족이 동로마군을 꺾고 발렌스 황제를 죽였다.","result":"동방 황제 자리에 테오도시우스가 올라 고트족을 상대하게 됐다.","note":"아드리아노폴리스 전투는 378년 8월 9일이다.","people":["valens","theodosius"],"links":[{"t":"아드리아노폴리스 전투 (378년) — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%84%EB%93%9C%EB%A6%AC%EC%95%84%EB%85%B8%ED%8F%B4%EB%A6%AC%EC%8A%A4_%EC%A0%84%ED%88%AC"}]},{"id":"r28","year":"380–392","era":"서·동로마 분열","title":"기독교 국교화","sum":"테오도시우스 1세가 기독교를 국교로 삼고 전통 종교를 금지했다.","bg":"콘스탄티누스 이후 기독교가 커졌지만 전통 종교와의 공존이 이어졌다.","flow":"380년 테살로니카 칙령으로 기독교를 국교로 정하고, 392년 전통 그리스·로마 종교 의식을 금지했다.","result":"기독교가 로마 제국의 유일한 공인 종교가 됐고, 이후 유럽 중세의 기독교 문화로 이어졌다.","note":"테살로니카 칙령은 380년에 반포됐다.","people":["theodosius"],"links":[{"t":"테살로니카 칙령 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%85%8C%EC%82%B4%EB%A1%9C%EB%8B%88%EC%B9%B4_%EC%B9%99%EB%A0%B9"},{"t":"테오도시우스 1세 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%85%8C%EC%98%A4%EB%8F%84%EC%8B%9C%EC%9A%B0%EC%8A%A4_1%EC%84%B8"}]},{"id":"r29","year":"395","era":"서·동로마 분열","title":"서·동로마 분열","sum":"테오도시우스 1세 사후 로마 제국이 서로마와 동로마로 나뉘었다.","bg":"테오도시우스 1세는 마지막으로 제국 전체를 통일한 황제였다.","flow":"395년 테오도시우스 사후 아들 호노리우스(서방)와 아르카디우스(동방)가 각각 제국을 다스리게 됐다.","result":"두 제국은 점점 다른 길을 걸었고, 서로마는 81년 뒤 멸망했다.","note":"제국 분열은 395년 1월 17일 테오도시우스 사망 직후 이뤄졌다.","people":["theodosius","honorius","arcadius"],"links":[{"t":"로마 제국 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%A7%88_%EC%A0%9C%EA%B5%AD"},{"t":"테오도시우스 1세 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%85%8C%EC%98%A4%EB%8F%84%EC%8B%9C%EC%9A%B0%EC%8A%A4_1%EC%84%B8"}]},{"id":"r30","year":"410","era":"서·동로마 분열","title":"고트족의 로마 약탈","sum":"알라리크의 고트족이 로마를 약탈했다.","bg":"서로마 제국의 군사력이 약해지는 가운데 게르만족이 이탈리아로 밀려들었다.","flow":"410년 8월 알라리크가 이끄는 고트족이 로마에 들어가 약탈했다.","result":"800년 만에 로마가 외적에게 약탈당한 사건이다.","note":"로마 약탈은 410년에 일어났다.","people":["honorius"],"links":[{"t":"로마 약탈 (410년) — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%A7%88_%EC%95%BD%ED%83%88_%28410%EB%85%84%29"}]},{"id":"r31","year":"452–455","era":"서·동로마 분열","title":"아틸라의 침입과 로마 약탈","sum":"훈족 아틸라가 이탈리아로 들어왔고, 455년 반달족이 로마를 약탈했다.","bg":"서로마는 게르만족과 훈족의 압박을 계속 받았고, 황권은 약해져 갔다.","flow":"452년 아틸라의 훈족이 이탈리아로 침입했으나 교황 레오 1세의 설득으로 물러났다고 전한다. 455년 반달족이 로마를 약탈하고, 발렌티니아누스 3세도 암살됐다.","result":"서로마의 통제력은 거의 사라지고 게르만 장군들이 실권을 쥐었다.","note":"반달족의 로마 약탈은 455년 6월에 일어났다.","people":["valentinian3","petronius"],"links":[{"t":"아틸라 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%84%ED%8B%B8%EB%9D%BC"},{"t":"로마 약탈 (455년) — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%A7%88_%EC%95%BD%ED%83%88_%28455%EB%85%84%29"}]},{"id":"r32","year":"476","era":"서·동로마 분열","title":"서로마 제국 멸망","sum":"오도아케르가 로물루스 아우구스툴루스를 폐위해 서로마 제국이 끝났다.","bg":"서로마의 실권은 게르만 출신 장군 오도아케르에게 넘어가 있었다.","flow":"476년 오도아케르가 마지막 황제 로물루스 아우구스툴루스를 폐위하고 이탈리아를 다스렸다.","result":"서로마 제국이 멸망하고, 동로마(비잔티움)는 1453년까지 이어졌다.","note":"476년은 서로마 제국 멸망의 해로 흔히 꼽힌다.","people":["romulus","odoacer","julius_nepos","zeno"],"links":[{"t":"서로마 제국 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%84%9C%EB%A1%9C%EB%A7%88_%EC%A0%9C%EA%B5%AD"},{"t":"오도아케르 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%98%A4%EB%8F%84%EC%95%84%EC%BC%80%EB%A5%B4"}]},{"id":"r33","year":"529–537","era":"서·동로마 분열","title":"유스티니아누스 법전과 하기아 소피아","sum":"유스티니아누스 1세가 로마 법을 집대성하고 콘스탄티노폴리스에 대성당을 지었다.","bg":"동로마 제국은 5세기와 6세기에 걸쳐 비교적 안정된 재정과 행정을 유지했다.","flow":"529년 《유스티니아누스 법전》이 완성됐고, 537년 하기아 소피아 대성당이 봉헌됐다. 유스티니아누스는 서방 영토 회복에도 나섰다.","result":"로마 법은 유럽 대륙 법 체계의 기초가 됐고, 하기아 소피아는 동로마의 상징이 됐다.","note":"유스티니아누스의 재위는 527–565년이다.","people":["justinian"],"links":[{"t":"유스티니아누스 1세 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%8A%A4%ED%8B%B0%EB%8B%88%EC%95%84%EB%88%84%EC%8A%A4_1%EC%84%B8"},{"t":"유스티니아누스 법전 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%8A%A4%ED%8B%B0%EB%8B%88%EC%95%84%EB%88%84%EC%8A%A4_%EB%B2%95%EC%A0%84"}]}];
+
+const KINDS = {
+  family: { label:"가족·혈연", color:"#9db5e1", dash:"" },
+  mentor: { label:"양자·계승", color:"#5fd3c6", dash:"3 3" },
+  ally: { label:"동맹·공동통치", color:"#e9c86e", dash:"" },
+  rival: { label:"대립·내전", color:"#f0645a", dash:"6 4" },
+  romance: { label:"혼인·연인", color:"#e28ac2", dash:"" }
+};
+const KIND_ORDER = ["family", "mentor", "ally", "rival", "romance"];
+const FACTIONS = {
+  republic: { label:"공화정 말기", full:"공화정 말기 · 제국의 문턱", color:"#d9a066", icon:"🏛" },
+  julio: { label:"율리우스-클라우디우스", full:"율리우스-클라우디우스 왕조", color:"#e9c86e", icon:"👑" },
+  flavian: { label:"네 황제·플라비우스", full:"네 황제의 해 · 플라비우스 왕조", color:"#f39244", icon:"⚔️" },
+  antonine: { label:"오현제·안토니누스", full:"오현제 · 안토니누스 왕조", color:"#7fb0e8", icon:"📜" },
+  severan: { label:"세베루스 왕조", full:"세베루스 왕조", color:"#c58af0", icon:"🌹" },
+  crisis: { label:"3세기 위기", full:"3세기 위기 · 군인 황제와 팔미라", color:"#f0645a", icon:"🔥" },
+  tetrarchy: { label:"테트라르키아·콘스탄티누스", full:"테트라르키아 · 콘스탄티누스", color:"#5fd3c6", icon:"⚖️" },
+  late: { label:"테오도시우스·서로마", full:"테오도시우스 · 서로마 제국", color:"#8a9bd8", icon:"🕯" },
+  east: { label:"동로마 제국", full:"동로마 제국 · 비잔티움", color:"#5b9bf0", icon:"🏰" }
+};
+const COLS = [
+  { key:"republic", title:"공화정 말기", sub:"카이사르·폼페이우스·클레오파트라 — 제국의 문턱", color:"#d9a066", icon:"🏛" },
+  { key:"julio", title:"율리우스-클라우디우스", sub:"아우구스투스부터 네로까지 첫 황제 가문", color:"#e9c86e", icon:"👑" },
+  { key:"flavian", title:"네 황제·플라비우스", sub:"69년 내전과 베스파시아누스 가문", color:"#f39244", icon:"⚔️" },
+  { key:"antonine", title:"오현제·안토니누스", sub:"네르바~콤모두스, 양자 계승의 황금기", color:"#7fb0e8", icon:"📜" },
+  { key:"severan", title:"세베루스 왕조", sub:"군인 황제와 시리아 황후들", color:"#c58af0", icon:"🌹" },
+  { key:"crisis", title:"3세기 위기", sub:"군인 황제와 팔미라 제국", color:"#f0645a", icon:"🔥" },
+  { key:"tetrarchy", title:"테트라르키아·콘스탄티누스", sub:"사두정치, 밀라노 칙령, 기독교 공인", color:"#5fd3c6", icon:"⚖️" },
+  { key:"late", title:"테오도시우스·서로마", sub:"제국 분열부터 서로마 멸망(476)까지", color:"#8a9bd8", icon:"🕯" },
+  { key:"east", title:"동로마 제국", sub:"콘스탄티노폴리스의 황제들 — 유스티니아누스까지", color:"#5b9bf0", icon:"🏰" }
+];
+const EV_ERAS = ["전체", "공화정 말기", "율리우스-클라우디우스", "네 황제·플라비우스", "오현제", "세베루스", "3세기 위기", "테트라르키아·콘스탄티누스", "서·동로마 분열"];
+const DEFAULT_CENTER = "augustus";
+const SEARCH_BOOST = {"augustus": 6, "caesar": 6, "constantine": 5, "nero": 4, "trajan": 4, "marcus_aurelius": 4, "cleopatra": 4, "justinian": 4, "diocletian": 3, "theodosius": 3, "commodus": 3, "hadrian": 3, "septimius_severus": 2, "valens": 2};
+const LBL = {"f1i": "📅", "f1k": "재위·생몰", "f2i": "🏷", "f2k": "분류", "f3i": "🎖", "f3k": "역할", "f4i": "✨", "f4k": "별칭", "abilityTitle": "🏆 주요 업적 · 특징", "eventsIn": "관련 사건", "eventView": "사건 보기", "eventShort": "사건", "bgTitle": "배경", "flowTitle": "전개", "resultTitle": "결과", "eventNo": "사건", "eventPeople": "등장 인물", "eventMore": "배경·전개·결과", "unit": "인물", "eventUnit": "사건"};
+
+function buildClusters(){
+  const n = COLS.length;
+  const cols = n <= 4 ? 2 : (n <= 6 ? 3 : (n <= 9 ? 3 : 4));
+  const rows = Math.ceil(n / cols);
+  const cellW = 1000 / cols, cellH = 1000 / rows;
+  return COLS.map((c, i) => {
+    const r = i % cols, q = Math.floor(i / cols);
+    const count = P.filter(p => p.fac === c.key).length;
+    const cx = cellW * (r + 0.5);
+    const cy = cellH * (q + 0.5) + (rows > 1 ? 6 : 0);
+    const base = Math.min(cellW, cellH);
+    const rad = Math.max(52, Math.min(base * 0.40, base * (0.20 + Math.sqrt(count) * 0.036)));
+    return { key: c.key, x: cx, y: cy, r: rad };
+  });
+}
+
+
+
+// ── 인덱스 ────────────────────────────────────────────────────
+const byId = {};
+P.forEach(p => { byId[p.id] = p; });
+const labelOf = id => { const p = byId[id]; return p ? p.ko : id; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function norm(s){ return (s || '').toLowerCase().replace(/[\s·\-_.,()\/\[\]]/g, ''); }
+P.forEach(p => {
+  const f = FACTIONS[p.fac] || { label:'', full:'' };
+  p._keys = [p.ko, p.en, p.alias, p.role, f.label, f.full].concat(p.alt || []).map(norm).filter(Boolean);
+});
+function ziText(p){ return p.alias || ''; }
+function enText(p){ return p.en && p.en !== p.ko ? p.en : ''; }
+function lifeText(p){ return p.appears || '—'; }
+
+// ── 관계(엣지) ────────────────────────────────────────────────
+const EDGES = RELS.map((r, i) => ({ idx:i, a:r[0], b:r[1], k:r[2], t:r[3], d:r[4], ev:r[5] || null, on:true }));
+let DEGREE = {};
+
+function activeEdges(){ return EDGES.filter(e => e.on); }
+function incidentByOther(id){
+  const map = new Map();
+  EDGES.forEach((e, idx) => {
+    if (!e.on) return;
+    if (e.a !== id && e.b !== id) return;
+    const other = e.a === id ? e.b : e.a;
+    if (!byId[other]) return;
+    let o = map.get(other);
+    if (!o) { o = { id: other, kinds: new Set(), labels: [], edges: [] }; map.set(other, o); }
+    o.edges.push(idx);
+    o.kinds.add(e.k);
+    if (e.t && !o.labels.includes(e.t)) o.labels.push(e.t);
+  });
+  return Array.from(map.values());
+}
+function mainKind(kinds){ for (const k of KIND_ORDER) if (kinds.has(k)) return k; return 'ally'; }
+function edgesBetween(a, b){
+  return EDGES.filter(e => (e.a === a && e.b === b) || (e.a === b && e.b === a));
+}
+function edgeTag(e){ return e.t || KINDS[e.k].label; }
+function edgeDesc(e, me){
+  const other = e.a === me ? e.b : e.a;
+  return labelOf(me) + ' ↔ ' + labelOf(other) + ' · ' + edgeTag(e);
+}
+
+// ── DOM 유틸 ──────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+function El(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function chipHtml(id){
+  const p = byId[id]; if (!p) return '';
+  const f = FACTIONS[p.fac];
+  return `<button type="button" class="chip" data-pid="${p.id}"><span class="dot" style="background:${f.color}"></span>${esc(p.ko)}</button>`;
+}
+function evChipHtml(id){
+  const ev = EVENTS.find(x => x.id === id); if (!ev) return '';
+  return `<button type="button" class="chip evChip" data-ev="${ev.id}"><span class="eraDot">📜</span>${esc(ev.title)}</button>`;
+}
+
+// ── 상태 ──────────────────────────────────────────────────────
+const state = { tab:'board', sheet:null, stack:[], open:false, fac:'all', kinds:new Set(KIND_ORDER) };
+
+function applyKindFilter(){
+  EDGES.forEach(e => { e.on = state.kinds.has(e.k); });
+  DEGREE = {};
+  EDGES.forEach(e => { if (e.on){ DEGREE[e.a] = (DEGREE[e.a] || 0) + 1; DEGREE[e.b] = (DEGREE[e.b] || 0) + 1; } });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  분류별 인물 (열)
+// ══════════════════════════════════════════════════════════════
+const colEls = {};
+function renderLegend(){
+  $('facLegend').innerHTML = COLS.map(c => `<span class="lg"><i style="background:${c.color}"></i>${esc(c.title)}</span>`).join('')
+    + KIND_ORDER.map(k => `<span class="lg"><i style="background:${KINDS[k].color}"></i>${esc(KINDS[k].label)}</span>`).join('');
+}
+function renderFacFilter(){
+  const box = $('facFilter');
+  const items = [{ key:'all', label:'전체', color:'#a9b7d1' }].concat(COLS.map(c => ({ key:c.key, label:c.title, color:c.color })));
+  box.innerHTML = items.map(it => `<button type="button" class="fchip${state.fac === it.key ? ' on' : ''}" data-fac="${it.key}"><i style="background:${it.color}"></i>${esc(it.label)}</button>`).join('');
+}
+function renderKindChips(){
+  ['kindFilter','kindFilterGraph'].forEach(id => {
+    const box = $(id); if (!box) return;
+    box.innerHTML = KIND_ORDER.map(k => { const d = KINDS[k]; const on = state.kinds.has(k);
+      return `<button type="button" class="fchip kchip${on ? ' on' : ' dim'}" data-kind="${k}" aria-pressed="${on}"><i style="background:${d.color}"></i>${esc(d.label)}</button>`; }).join('');
+  });
+}
+function buildBoard(){
+  const board = $('board');
+  board.innerHTML = '';
+  COLS.forEach(def => {
+    const list = P.filter(p => p.fac === def.key);
+    const col = El('section', 'col');
+    col.dataset.col = def.key;
+    col.style.setProperty('--cc', def.color);
+    col.hidden = !(state.fac === 'all' || state.fac === def.key);
+    const head = El('div', 'colHead');
+    head.appendChild(El('span', 'colIcon', def.icon));
+    const tw = El('div', 'colTw');
+    tw.appendChild(El('div', 'colTitle', def.title));
+    tw.appendChild(El('div', 'colSub', def.sub));
+    head.appendChild(tw);
+    head.appendChild(El('span', 'colCount', list.length + '명'));
+    const fold = El('button', 'foldBtn', '접기 ▾');
+    fold.type = 'button';
+    fold.setAttribute('aria-label', def.title + ' 열 접기/펼치기');
+    fold.addEventListener('click', () => {
+      const c = col.classList.toggle('collapsed');
+      fold.textContent = c ? '펼치기 ▸' : '접기 ▾';
+    });
+    head.appendChild(fold);
+    col.appendChild(head);
+
+    const body = El('div', 'colBody');
+    list.forEach((p, i) => body.appendChild(makeCard(p, i)));
+    col.appendChild(body);
+    board.appendChild(col);
+    colEls[def.key] = { col, fold };
+  });
+  board.classList.toggle('single', state.fac !== 'all');
+}
+function makeCard(p, idx){
+  const f = FACTIONS[p.fac];
+  const card = El('div', 'card');
+  card.dataset.id = p.id;
+  card.style.setProperty('--tc', f.color);
+  card.style.setProperty('--i', Math.min(idx * 10, 420));
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', p.ko + ' 상세 보기');
+
+  const em = El('div', 'em', p.sym);
+  em.setAttribute('aria-hidden', 'true');
+  card.appendChild(em);
+
+  const body = El('div', 'cbody');
+  const nm = El('div', 'nm');
+  nm.appendChild(El('span', 'nmk', p.ko));
+  if (ziText(p)) nm.appendChild(El('span', 'subn', ziText(p)));
+  const badge = El('span', 'badge', f.label);
+  nm.appendChild(badge);
+  body.appendChild(nm);
+  const enT = enText(p) ? enText(p) + ' · ' : '';
+  body.appendChild(El('div', 'sym', enT + p.role));
+  body.appendChild(El('div', 'dom', p.blurb));
+
+  const rels = EDGES.filter(e => e.on && (e.a === p.id || e.b === p.id));
+  if (rels.length){
+    const kb = El('button', 'kidsBtn', '관계 ' + rels.length + ' ▾');
+    kb.type = 'button';
+    kb.setAttribute('aria-expanded', 'false');
+    kb.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const open = card.classList.toggle('open');
+      kb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      kb.textContent = '관계 ' + rels.length + (open ? ' ▴' : ' ▾');
+    });
+    body.appendChild(kb);
+  }
+  card.appendChild(body);
+
+  if (rels.length){
+    const kd = El('div', 'kids');
+    const seen = new Set();
+    rels.forEach(e => {
+      const other = e.a === p.id ? e.b : e.a;
+      if (seen.has(other) || !byId[other]) return;
+      seen.add(other);
+      const pp = byId[other];
+      const c = El('button', 'chip kid');
+      c.type = 'button';
+      c.dataset.pid = other;
+      const dot = El('span', 'dot');
+      dot.style.background = KINDS[e.k].color;
+      c.appendChild(dot);
+      c.appendChild(document.createTextNode(pp.ko));
+      c.addEventListener('click', ev => { ev.stopPropagation(); openPerson(other); });
+      kd.appendChild(c);
+    });
+    card.appendChild(kd);
+  }
+
+  card.addEventListener('click', () => openPerson(p.id));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPerson(p.id); }
+  });
+  return card;
+}
+function setAllCols(collapsed){
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.classList.toggle('collapsed', collapsed);
+    o.fold.textContent = collapsed ? '펼치기 ▸' : '접기 ▾';
+  });
+}
+function highlightCard(id){
+  const card = document.querySelector('.card[data-id="' + id + '"]');
+  if (!card) return;
+  if (state.tab === 'board' && !state.open){
+    try { card.scrollIntoView({ behavior:'smooth', block:'center', inline:'center' }); } catch(e) { card.scrollIntoView(); }
+  }
+  card.classList.remove('flash');
+  void card.offsetWidth;
+  card.classList.add('flash');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  상세 시트 (인물 / 작품)
+// ══════════════════════════════════════════════════════════════
+const overlayEl = $('overlay');
+const sheetEl = $('sheet');
+
+function openSheet(){
+  overlayEl.hidden = false;
+  sheetEl.hidden = false;
+  state.open = true;
+  document.body.classList.add('noScroll');
+  requestAnimationFrame(() => { overlayEl.classList.add('show'); sheetEl.classList.add('show'); });
+}
+function closeSheet(){
+  overlayEl.classList.remove('show');
+  sheetEl.classList.remove('show');
+  state.open = false;
+  state.sheet = null;
+  state.stack = [];
+  document.body.classList.remove('noScroll');
+  setTimeout(() => { if (!state.open){ overlayEl.hidden = true; sheetEl.hidden = true; } }, 230);
+}
+function pushState(){ if (state.open && state.sheet) state.stack.push(state.sheet); }
+function openPerson(id){
+  if (!byId[id]) return;
+  if (state.open) pushState();
+  state.sheet = { type:'person', id };
+  renderPerson();
+  openSheet();
+  highlightCard(id);
+}
+function openEvent(id){
+  if (!EVENTS.find(e => e.id === id)) return;
+  if (state.open) pushState();
+  state.sheet = { type:'event', id };
+  renderEvent();
+  openSheet();
+}
+function goBack(){
+  const st = state.stack.pop();
+  if (!st) return;
+  state.sheet = st;
+  if (st.type === 'person') renderPerson(); else renderEvent();
+}
+function backBtnHtml(){
+  if (!state.stack.length) return '';
+  return '<button type="button" class="backBtn" data-back aria-label="뒤로">←</button>';
+}
+function sectionTitle(t){ return `<div class="secTitle">${t}</div>`; }
+function relCardHtml(e, me){
+  const other = e.a === me ? e.b : e.a;
+  const kd = KINDS[e.k];
+  const evBtn = e.ev ? `<button type="button" class="lnk" data-ev="${e.ev}">${LBL.eventView} ▸</button>` : '';
+  return `<div class="relCard k-${e.k}" style="border-left-color:${kd.color}"><div class="relTop"><span class="tag k-${e.k}">${esc(kd.label)}</span><span class="relLab">${esc(e.t)}</span>${chipHtml(other)}${evBtn}</div><p class="desc">${esc(e.d)}</p></div>`;
+}
+
+function renderPerson(){
+  const p = byId[state.sheet.id];
+  const f = FACTIONS[p.fac];
+  const rels = EDGES.filter(e => e.a === p.id || e.b === p.id);
+  const evs = EVENTS.filter(ev => ev.people.includes(p.id));
+  const zt = ziText(p);
+
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:${f.color}">${p.sym}</div>`;
+  html += `<div class="sheetTitleWrap"><h2 class="sheetName">${esc(p.ko)}${enText(p) ? ` <small>${esc(enText(p))}</small>` : ''}</h2>`;
+  html += `<div class="sheetSub">${zt ? esc(zt) + (p.alt && p.alt.length ? ' · ' : '') : ''}${esc((p.alt || []).join(' · '))}</div>`;
+  html += `<div class="sheetBadges"><span class="badge" style="--tc:${f.color}">${f.icon} ${esc(f.full)}</span></div></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+
+  html += `<div class="sheetTop"><span class="fact">${LBL.f1i} <b>${LBL.f1k}</b> ${esc(lifeText(p))}</span><span class="fact">${LBL.f2i} <b>${LBL.f2k}</b> ${esc(f.label)}</span><span class="fact">${LBL.f3i} <b>${LBL.f3k}</b> ${esc(p.role)}</span>${zt ? `<span class="fact">${LBL.f4i} <b>${LBL.f4k}</b> ${esc(zt)}</span>` : ''}</div>`;
+  html += `<p class="blurb">${esc(p.blurb)}</p>`;
+  if (p.ability) html += `<div class="abilityBox"><div class="abTitle">${LBL.abilityTitle}</div><p>${esc(p.ability)}</p></div>`;
+
+  if (rels.length){
+    html += sectionTitle('관계 · ' + rels.length);
+    KIND_ORDER.forEach(k => {
+      const list = rels.filter(e => e.k === k);
+      if (!list.length) return;
+      const kd = KINDS[k];
+      html += `<div class="relGroupTitle"><i style="background:${kd.color}"></i>${esc(kd.label)}<span>${list.length}</span></div>`;
+      html += list.map(e => relCardHtml(e, p.id)).join('');
+    });
+  }
+  if (evs.length){
+    html += sectionTitle(LBL.eventsIn + ' · ' + evs.length);
+    html += `<div class="chips">${evs.map(ev => evChipHtml(ev.id)).join('')}</div>`;
+  }
+  if (p.note){
+    html += sectionTitle('알아 두기');
+    html += `<p class="note">${esc(p.note)}</p>`;
+  }
+  if (p.wiki){
+    html += `<div class="evLinks"><a class="evLink" href="${esc(p.wiki)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.ko)} — 출처 문서 새 창에서 열기"><span class="evLinkIc" aria-hidden="true">📖</span><span class="evLinkBody"><span class="evLinkT">출처 — 위키백과 · ${esc(p.en || p.ko)}</span><span class="evLinkK">2026-12-27 확인 · 문서 새 창에서 열기</span></span><span class="evLinkGo" aria-hidden="true">↗</span></a></div>`;
+  }
+  html += `<div class="sheetActions"><button type="button" class="btn gold" data-center="${p.id}">🕸 관계 지도에서 보기</button></div>`;
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+function evStoryHtml(ev){
+  const secs = [
+    { k:'bg',     t:LBL.bgTitle,       p: ev.bg },
+    { k:'flow',   t:LBL.flowTitle,   p: ev.flow },
+    { k:'result', t:LBL.resultTitle,   p: ev.result },
+  ].filter(s => s.p);
+  if (!secs.length) return '';
+  return '<div class="evStory">' + secs.map(s => `<section class="evSec ${s.k}"><h3 class="evSecTitle"><i aria-hidden="true"></i>${s.t}</h3><p>${esc(s.p)}</p></section>`).join('') + '</div>';
+}
+function evNoteHtml(ev){
+  if (!ev.note) return '';
+  return `<div class="evNote"><span class="evNoteTag">알아 두기 · 참고</span><p>${esc(ev.note)}</p></div>`;
+}
+function evLinksHtml(ev){
+  const links = ev.links || [];
+  if (!links.length) return '';
+  return '<div class="evLinks">' + links.map((l, i) => `<a class="evLink" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.t)} — 출처 문서 새 창에서 열기"><span class="evLinkIc" aria-hidden="true">📖</span><span class="evLinkBody"><span class="evLinkT">${esc(l.t)}</span><span class="evLinkK">${i === 0 ? '출처 문서 열기' : '관련 문서'}</span></span><span class="evLinkGo" aria-hidden="true">↗</span></a>`).join('') + '</div>';
+}
+function renderEvent(){
+  const ev = EVENTS.find(e => e.id === state.sheet.id);
+  const rels = EDGES.filter(e => e.ev === ev.id);
+  const idx = EVENTS.findIndex(e => e.id === ev.id) + 1;
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:#e9c86e">📜</div>`;
+  html += `<div class="sheetTitleWrap"><div class="evTopLine"><span class="evNo">${LBL.eventNo} ${String(idx).padStart(2,'0')}</span><span class="evEra">${esc(ev.year)}</span><span class="evEra">${esc(ev.era)}</span></div>`;
+  html += `<h2 class="sheetName evSheetTitle">${esc(ev.title)}</h2></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+  html += `<p class="blurb">${esc(ev.sum)}</p>`;
+  html += evStoryHtml(ev);
+  html += evNoteHtml(ev);
+  html += evLinksHtml(ev);
+  if (ev.people.length){
+    html += sectionTitle(LBL.eventPeople + ' · ' + ev.people.length);
+    html += `<div class="chips">${ev.people.map(chipHtml).join('')}</div>`;
+  }
+  if (rels.length){
+    html += sectionTitle('엮인 관계 · ' + rels.length);
+    html += rels.map(e => {
+      const kd = KINDS[e.k];
+      return `<div class="relCard k-${e.k}" style="border-left-color:${kd.color}"><div class="relTop"><span class="tag k-${e.k}">${esc(kd.label)}</span><span class="relLab">${esc(e.t)}</span>${chipHtml(e.a)}${chipHtml(e.b)}</div><p class="desc">${esc(e.d)}</p></div>`;
+    }).join('');
+  }
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+sheetEl.addEventListener('click', e => {
+  const t = e.target.closest('[data-pid],[data-ev],[data-close],[data-back],[data-center]');
+  if (!t) return;
+  if (t.hasAttribute('data-close')) closeSheet();
+  else if (t.hasAttribute('data-back')) goBack();
+  else if (t.hasAttribute('data-pid')) openPerson(t.getAttribute('data-pid'));
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+  else if (t.hasAttribute('data-center')) { const id = t.getAttribute('data-center'); closeSheet(); goGraph(id); }
+});
+overlayEl.addEventListener('click', closeSheet);
+document.addEventListener('click', e => {
+  const b = e.target.closest('.gChipLink[data-pid]');
+  if (b){ e.preventDefault(); openPerson(b.getAttribute('data-pid')); }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  검색
+// ══════════════════════════════════════════════════════════════
+const qEl = $('q');
+const resEl = $('results');
+const clearEl = $('qclear');
+let resList = [];
+let resSel = -1;
+
+function runSearch(){
+  const raw = qEl.value.trim();
+  if (!raw){ resEl.hidden = true; resEl.innerHTML = ''; resList = []; resSel = -1; return; }
+  const terms = raw.split(/\s+/).map(norm).filter(Boolean);
+  const hits = [];
+  P.forEach(p => {
+    if (!terms.every(t => p._keys.some(k => k.includes(t)))) return;
+    let score = 0;
+    terms.forEach(t => {
+      if (p._keys.some(k => k === t)) score += 100;
+      else if (p._keys.some(k => k.startsWith(t))) score += 40;
+      else score += 5;
+      const big = SEARCH_BOOST[p.id] || 0;
+      score += big;
+    });
+    hits.push({ p, score });
+  });
+  hits.sort((a, b) => b.score - a.score || a.p.ko.localeCompare(b.p.ko));
+  resList = hits.slice(0, 16).map(h => h.p);
+  resSel = resList.length ? 0 : -1;
+  renderResults();
+}
+function renderResults(){
+  if (!resList.length){ resEl.innerHTML = '<div class="noRes">일치하는 인물이 없습니다.</div>'; resEl.hidden = false; return; }
+  resEl.innerHTML = resList.map((p, i) => {
+    const f = FACTIONS[p.fac];
+    const sub = [ziText(p), p.role].filter(Boolean).join(' · ');
+    return `<button type="button" class="resItem${i === resSel ? ' sel' : ''}" data-pid="${p.id}"><span class="e">${p.sym}</span><span class="rtxt"><span class="rname">${esc(p.ko)}${enText(p) ? ` <small>${esc(enText(p))}</small>` : ''} <span class="badge" style="--tc:${f.color}">${esc(f.label)}</span></span><span class="rsub">${esc(sub)}</span></span></button>`;
+  }).join('');
+  resEl.hidden = false;
+}
+function chooseResult(id){
+  resEl.hidden = true;
+  qEl.blur();
+  openPerson(id);
+}
+resEl.addEventListener('click', e => {
+  const b = e.target.closest('.resItem');
+  if (b) chooseResult(b.dataset.pid);
+});
+qEl.addEventListener('input', () => { clearEl.hidden = !qEl.value; runSearch(); });
+qEl.addEventListener('focus', () => { if (qEl.value.trim()) runSearch(); });
+qEl.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown'){ e.preventDefault(); if (resList.length){ resSel = (resSel + 1) % resList.length; renderResults(); } }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); if (resList.length){ resSel = (resSel - 1 + resList.length) % resList.length; renderResults(); } }
+  else if (e.key === 'Enter'){ e.preventDefault(); if (resList.length){ const p = resList[resSel >= 0 ? resSel : 0]; chooseResult(p.id); } }
+  else if (e.key === 'Escape'){ resEl.hidden = true; qEl.blur(); }
+});
+clearEl.addEventListener('click', () => { qEl.value = ''; clearEl.hidden = true; resEl.hidden = true; qEl.focus(); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('.searchWrap')) resEl.hidden = true;
+});
+
+// ══════════════════════════════════════════════════════════════
+//  작품 연표 탭
+// ══════════════════════════════════════════════════════════════
+let evFilter = '전체';
+function buildEventsFilter(){
+  const wrap = $('eventsFilter');
+  wrap.innerHTML = EV_ERAS.map(era => `<button type="button" class="eraBtn${era === evFilter ? ' on' : ''}" data-era="${era}">${era}</button>`).join('');
+  wrap.addEventListener('click', e => {
+    const b = e.target.closest('.eraBtn'); if (!b) return;
+    evFilter = b.dataset.era;
+    wrap.querySelectorAll('.eraBtn').forEach(x => x.classList.toggle('on', x.dataset.era === evFilter));
+    renderEvents();
+  });
+}
+function renderEvents(){
+  const box = $('events');
+  const list = EVENTS.filter(ev => evFilter === '전체' || ev.era === evFilter);
+  box.innerHTML = list.map(ev => {
+    const n = EVENTS.indexOf(ev) + 1;
+    const relCount = EDGES.filter(s => s.ev === ev.id).length;
+    const wl = (ev.links && ev.links[0]) ? `<a class="evWiki" href="${esc(ev.links[0].u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ev.links[0].t)} — 출처 문서 새 창에서 열기">📖 출처 ↗</a>` : '';
+    return `<article class="evCard" data-ev="${ev.id}" tabindex="0" role="button" aria-label="${esc(ev.title)} ${LBL.eventView}">
+      <div class="evHead"><span class="evNo">${String(n).padStart(2,'0')}</span><h3 class="evTitle">${esc(ev.title)}</h3><span class="evEra">${esc(ev.year)} · ${esc(ev.era)}</span></div>
+      <p class="evSum">${esc(ev.sum)}</p>
+      <div class="evMeta">${ev.people.length ? `<span>👥 ${ev.people.length}명 등장</span>` : ''}<span>🔗 관계 ${relCount}</span>${wl}<span class="evMore">${LBL.eventMore} ▸</span></div>
+    </article>`;
+  }).join('');
+}
+$('events').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const c = e.target.closest('.evCard'); if (c) openEvent(c.dataset.ev);
+});
+$('events').addEventListener('keydown', e => {
+  if (e.target.closest('a')) return;
+  if (e.key === 'Enter' || e.key === ' '){ const c = e.target.closest('.evCard'); if (c){ e.preventDefault(); openEvent(c.dataset.ev); } }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  관계 지도 (SVG)
+// ══════════════════════════════════════════════════════════════
+const NS = 'http://www.w3.org/2000/svg';
+const gSvg = $('graph');
+const graph = {
+  mode: 'ego',       // 'ego' | 'all'
+  center: DEFAULT_CENTER,
+  fullSel: null,
+  vb: { x:0, y:0, w:1000, h:1000 },
+  fitSize: 1000,
+  fullPos: null,
+  rendered: false,
+};
+function S(tag, attrs, text){
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs){ if (attrs[k] !== '' && attrs[k] != null) e.setAttribute(k, attrs[k]); }
+  if (text != null) e.textContent = text;
+  return e;
+}
+function clearSvg(){ while (gSvg.firstChild) gSvg.removeChild(gSvg.firstChild); }
+function applyVB(){
+  const vb = graph.vb;
+  gSvg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+}
+function fitView(){ graph.vb = { x:0, y:0, w:graph.fitSize, h:graph.fitSize }; applyVB(); }
+function zoomAt(f, sx, sy){
+  const vb = graph.vb;
+  const minW = Math.max(120, graph.fitSize * 0.10);
+  const maxW = graph.fitSize * 1.8;
+  const nw = Math.min(maxW, Math.max(minW, vb.w / f));
+  const k = nw / vb.w;
+  graph.vb = { x: sx - (sx - vb.x) * k, y: sy - (sy - vb.y) * k, w: nw, h: nw };
+  applyVB();
+}
+function zoomByCenter(f){
+  const vb = graph.vb;
+  zoomAt(f, vb.x + vb.w / 2, vb.y + vb.h / 2);
+}
+function clientToSvg(cx, cy, vb){
+  const r = gSvg.getBoundingClientRect();
+  const v = vb || graph.vb;
+  const s = Math.min(r.width / v.w, r.height / v.h);
+  const ox = (r.width - v.w * s) / 2;
+  const oy = (r.height - v.h * s) / 2;
+  return { x: v.x + (cx - r.left - ox) / s, y: v.y + (cy - r.top - oy) / s };
+}
+
+// 포인터 팬·줌
+const ptrs = new Map();
+let dragState = null, pinchState = null, dragMoved = false;
+gSvg.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  dragMoved = false;
+  if (ptrs.size === 1){
+    dragState = { x: e.clientX, y: e.clientY, vb: { ...graph.vb } };
+  } else if (ptrs.size === 2){
+    const a = Array.from(ptrs.values());
+    pinchState = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, vb: { ...graph.vb } };
+    dragState = null;
+  }
+});
+function onPtrMove(e){
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2 && pinchState){
+    const a = Array.from(ptrs.values());
+    const nd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1;
+    const f = nd / pinchState.d;
+    const mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
+    const vb0 = pinchState.vb;
+    const base = clientToSvg(mx, my, vb0);
+    const minW = Math.max(120, graph.fitSize * 0.10);
+    const maxW = graph.fitSize * 1.8;
+    const nw = Math.min(maxW, Math.max(minW, vb0.w / f));
+    const k = nw / vb0.w;
+    graph.vb = { x: base.x - (base.x - vb0.x) * k, y: base.y - (base.y - vb0.y) * k, w: nw, h: nw };
+    applyVB();
+    dragMoved = true;
+  } else if (ptrs.size === 1 && dragState){
+    const dx = e.clientX - dragState.x, dy = e.clientY - dragState.y;
+    if (Math.abs(dx) + Math.abs(dy) > 5) dragMoved = true;
+    if (dragMoved){
+      const r = gSvg.getBoundingClientRect();
+      const s = Math.max(0.0001, Math.min(r.width / dragState.vb.w, r.height / dragState.vb.h));
+      graph.vb = { x: dragState.vb.x - dx / s, y: dragState.vb.y - dy / s, w: dragState.vb.w, h: dragState.vb.h };
+      applyVB();
+    }
+  }
+}
+function onPtrEnd(e){
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinchState = null;
+  if (ptrs.size === 0) dragState = null;
+}
+window.addEventListener('pointermove', onPtrMove);
+window.addEventListener('pointerup', onPtrEnd);
+window.addEventListener('pointercancel', onPtrEnd);
+gSvg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const pt = clientToSvg(e.clientX, e.clientY);
+  zoomAt(e.deltaY < 0 ? 1.15 : 0.87, pt.x, pt.y);
+}, { passive: false });
+
+// ── 인물 중심 레이아웃 (충돌 회피 원형) ───────────────────────
+function seeded(i){ const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function layoutEgo(neigh, size){
+  const cx = size / 2, cy = size / 2, n = neigh.length;
+  const pts = neigh.map((o, i) => {
+    const a = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
+    const rr = size * (0.30 + 0.05 * seeded(i + 1));
+    return { id: o.id, x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr };
+  });
+  const k = size * (n <= 10 ? 0.125 : n <= 22 ? 0.092 : n <= 40 ? 0.068 : 0.052);
+  const rest = size * (n > 20 ? 0.34 : 0.30);
+  const margin = size * 0.075;
+  const iters = 300;
+  for (let it = 0; it < iters; it++){
+    const cool = Math.max(0.2, 1 - it / iters);
+    for (let i = 0; i < pts.length; i++){
+      for (let j = i + 1; j < pts.length; j++){
+        let dx = pts[j].x - pts[i].x, dy = pts[j].y - pts[i].y;
+        let d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        if (d < k){
+          const push = (k - d) * 0.5 * cool;
+          const ux = dx / d, uy = dy / d;
+          pts[i].x -= ux * push; pts[i].y -= uy * push;
+          pts[j].x += ux * push; pts[j].y += uy * push;
+        }
+        const rep = (k * k * 0.03) / d * cool;
+        const ux2 = dx / d, uy2 = dy / d;
+        pts[i].x -= ux2 * rep; pts[i].y -= uy2 * rep;
+        pts[j].x += ux2 * rep; pts[j].y += uy2 * rep;
+      }
+    }
+    pts.forEach(p => {
+      let dx = p.x - cx, dy = p.y - cy;
+      let d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      const f = (d - rest) * 0.02 * cool;
+      p.x -= (dx / d) * f; p.y -= (dy / d) * f;
+      p.x = Math.min(size - margin, Math.max(margin, p.x));
+      p.y = Math.min(size - margin, Math.max(margin, p.y));
+    });
+  }
+  return { cx, cy, pts };
+}
+
+function nodeGroup(id, x, y, r, fsEm, fsName, opts){
+  opts = opts || {};
+  const p = byId[id];
+  const f = FACTIONS[p.fac];
+  const g = S('g', { class: 'g-node', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  g.dataset.pid = id;
+  g.appendChild(S('title', null, p.ko + (ziText(p) ? ' (' + ziText(p) + ')' : '') + ' · ' + p.role));
+  if (opts.center){
+    g.appendChild(S('circle', { r: r * 1.35, fill: 'rgba(233,200,110,.07)', stroke: 'rgba(233,200,110,.22)', 'stroke-width': r * 0.06 }));
+  }
+  g.appendChild(S('circle', {
+    r: r,
+    fill: opts.dim ? 'rgba(20,30,52,.7)' : 'rgba(16,26,46,.92)',
+    stroke: opts.highlight ? '#f8e4ac' : (opts.center ? '#e9c86e' : f.color),
+    'stroke-width': opts.center ? r * 0.13 : (opts.highlight ? r * 0.12 : r * 0.09),
+    'fill-opacity': opts.dim ? 0.45 : 1,
+    opacity: opts.dim ? 0.35 : 1
+  }));
+  g.appendChild(S('text', { y: fsEm * 0.35, 'text-anchor': 'middle', 'font-size': fsEm, opacity: opts.dim ? 0.5 : 1 }, p.sym));
+  g.appendChild(S('text', {
+    y: r + fsName * 1.02, 'text-anchor': 'middle', 'font-size': fsName,
+    fill: opts.center ? '#f8e4ac' : (opts.highlight ? '#fff4d6' : '#dbe3f3'),
+    stroke: '#070d1b', 'stroke-width': fsName * 0.32, 'paint-order': 'stroke',
+    'font-weight': opts.center || opts.highlight ? 700 : 500,
+    opacity: opts.dim ? 0.3 : 1
+  }, p.ko));
+  return g;
+}
+
+function edgeLabelGroup(x, y, text, fs, color, otherId, maxChars){
+  let tx = text;
+  if (tx.length > maxChars) tx = tx.slice(0, maxChars - 1) + '…';
+  const w = tx.split('').reduce((a, ch) => a + (ch.charCodeAt(0) > 255 ? 1.0 : 0.58), 0) * fs + fs * 0.9;
+  const g = S('g', { class: 'g-edge-label', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  if (otherId) g.dataset.other = otherId;
+  g.appendChild(S('rect', { x: -w / 2, y: -fs * 0.92, width: w, height: fs * 1.84, rx: fs * 0.55, fill: '#0b1428', stroke: color, 'stroke-opacity': 0.55, 'stroke-width': fs * 0.08, opacity: 0.94 }));
+  g.appendChild(S('text', { y: fs * 0.02, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fs, fill: '#f4e7c8', 'font-weight': 600 }, tx));
+  return g;
+}
+
+function renderEgo(){
+  const centerId = byId[graph.center] ? graph.center : DEFAULT_CENTER;
+  graph.center = centerId;
+  const p = byId[centerId];
+  const neigh = incidentByOther(centerId);
+  const n = neigh.length;
+  const size = Math.max(760, Math.round(300 + n * 46));
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const { cx, cy, pts } = layoutEgo(neigh, size);
+  const fsName = size * 0.029, fsEdge = size * (n > 24 ? 0.0195 : 0.023), fsEm = size * 0.031, rNode = size * 0.028, rCenter = size * 0.047;
+
+  const bg = S('g');
+  bg.appendChild(S('circle', { cx: cx, cy: cy, r: size * 0.48, fill: 'rgba(233,200,110,.02)' }));
+  gSvg.appendChild(bg);
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g');
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mk = mainKind(o.kinds);
+    const kd = KINDS[mk];
+    const line = S('line', {
+      x1: cx, y1: cy, x2: pt.x.toFixed(1), y2: pt.y.toFixed(1),
+      stroke: kd.color, 'stroke-width': size * 0.0028, 'stroke-opacity': 0.66,
+      'stroke-dasharray': kd.dash ? `${size * 0.008} ${size * 0.007}` : '',
+      'stroke-linecap': 'round'
+    });
+    line.dataset.other = o.id;
+    line.style.cursor = 'pointer';
+    eLayer.appendChild(line);
+  });
+  gSvg.appendChild(eLayer);
+
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mk = mainKind(o.kinds);
+    const kd = KINDS[mk];
+    const ts = n > 20 ? [0.46, 0.62, 0.78, 0.93] : n > 12 ? [0.50, 0.68, 0.84] : [0.56, 0.72];
+    const t = ts[i % ts.length];
+    const lx = cx + (pt.x - cx) * t, ly = cy + (pt.y - cy) * t;
+    const maxC = n > 28 ? 8 : n > 18 ? 10 : n > 12 ? 11 : 13;
+    lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), fsEdge, kd.color, o.id, maxC));
+  });
+  gSvg.appendChild(lLayer);
+
+  neigh.forEach((o, i) => nLayer.appendChild(nodeGroup(o.id, pts[i].x, pts[i].y, rNode, fsEm, fsName, {})));
+  nLayer.appendChild(nodeGroup(centerId, cx, cy, rCenter, fsEm * 1.35, fsName * 1.12, { center: true }));
+  gSvg.appendChild(nLayer);
+
+  const f = FACTIONS[p.fac];
+  const gi = $('graphInfo');
+  gi.innerHTML = `<span class="who">${p.sym} ${esc(p.ko)}</span><span class="whoSub">${esc(f.full)} · ${esc(p.role)}</span>
+    <button type="button" class="miniBtn gold" data-open="${centerId}">상세 카드</button>
+    <span class="gHint">인물을 누르면 중심이 바뀜 · 선/라벨을 누르면 관계 설명 · 핀치·휠로 확대</span>`;
+  buildRelList(centerId);
+}
+
+// 전체 지도 — 분류별 8개 군집(나선 배치)
+const CLUSTERS = buildClusters();
+function computeFullPositions(){
+  const pos = {};
+  CLUSTERS.forEach(c => {
+    const list = P.filter(p => p.fac === c.key);
+    const n = list.length;
+    list.forEach((p, i) => {
+      const ang = i * 2.39996323 + (c.key.length * 1.3);
+      const rr = n > 1 ? c.r * Math.sqrt(i / (n - 1)) : 0;
+      pos[p.id] = {
+        x: Math.min(975, Math.max(25, c.x + Math.cos(ang) * rr)),
+        y: Math.min(975, Math.max(25, c.y + Math.sin(ang) * rr)),
+      };
+    });
+  });
+  return pos;
+}
+function renderFull(){
+  if (!graph.fullPos) graph.fullPos = computeFullPositions();
+  const pos = graph.fullPos;
+  const size = 1000;
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const sel = graph.fullSel && byId[graph.fullSel] ? graph.fullSel : null;
+  const neighMap = sel ? new Map(incidentByOther(sel).map(o => [o.id, o])) : null;
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g'), bLayer = S('g');
+
+  CLUSTERS.forEach(c => {
+    const f = FACTIONS[c.key];
+    bLayer.appendChild(S('circle', { cx: c.x, cy: c.y, r: c.r + 18, fill: 'rgba(255,255,255,.018)', stroke: f.color, 'stroke-opacity': 0.28, 'stroke-width': 1.4, 'stroke-dasharray': '4 6' }));
+    bLayer.appendChild(S('text', { x: c.x, y: c.y - c.r - 26, 'text-anchor': 'middle', 'font-size': 21, fill: f.color, opacity: 0.9, 'font-weight': 700, style: 'font-family:serif' }, f.full));
+  });
+  gSvg.appendChild(bLayer);
+
+  const pairDrawn = new Set();
+  activeEdges().forEach(e => {
+    const pa = pos[e.a], pb = pos[e.b]; if (!pa || !pb) return;
+    const key = [e.a, e.b].sort().join('|');
+    const related = sel && (e.a === sel || e.b === sel);
+    const kd = KINDS[e.k];
+    const baseOp = sel ? (related ? 0.85 : 0.035) : 0.10;
+    if (pairDrawn.has(key) && !related) return;
+    pairDrawn.add(key);
+    eLayer.appendChild(S('line', {
+      x1: pa.x.toFixed(1), y1: pa.y.toFixed(1), x2: pb.x.toFixed(1), y2: pb.y.toFixed(1),
+      stroke: related ? kd.color : kd.color,
+      'stroke-width': related ? 2.8 : 1,
+      'stroke-opacity': baseOp,
+      'stroke-dasharray': kd.dash ? '5 4' : '',
+      'stroke-linecap': 'round'
+    }));
+  });
+  gSvg.appendChild(eLayer);
+
+  if (sel && neighMap){
+    const me = sel;
+    const listed = Array.from(neighMap.values()).sort((a, b) => (DEGREE[b.id] || 0) - (DEGREE[a.id] || 0));
+    const maxLab = listed.length > 22 ? 14 : listed.length;
+    listed.slice(0, maxLab).forEach((o, i) => {
+      const a = pos[me], b = pos[o.id]; if (!a || !b) return;
+      const t = [0.58, 0.42, 0.72][i % 3];
+      const lx = a.x + (b.x - a.x) * t, ly = a.y + (b.y - a.y) * t;
+      const mk = mainKind(o.kinds);
+      lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), 11.5, KINDS[mk].color, o.id, 11));
+    });
+  }
+  gSvg.appendChild(lLayer);
+
+  const major = id => (DEGREE[id] || 0) >= 10;
+  P.forEach(p => {
+    const pt = pos[p.id]; if (!pt) return;
+    const isSel = sel === p.id;
+    const isNeigh = neighMap && neighMap.has(p.id);
+    const dim = sel && !isSel && !isNeigh;
+    const r = isSel ? 20 : isNeigh ? 17 : 13.5;
+    const g = nodeGroup(p.id, pt.x, pt.y, r, isSel ? 20 : 14.5, 11.5, { center: isSel, highlight: isNeigh, dim });
+    if (!major(p.id) && !isSel && !isNeigh){
+      const texts = g.querySelectorAll('text');
+      if (texts.length > 1) texts[1].remove();
+    }
+    nLayer.appendChild(g);
+  });
+  gSvg.appendChild(nLayer);
+
+  graphRenderedCommonFull(sel);
+}
+function graphRenderedCommonFull(sel){
+  const gi = $('graphInfo');
+  if (sel){
+    const p = byId[sel]; const f = FACTIONS[p.fac];
+    gi.innerHTML = `<span class="who">${p.sym} ${esc(p.ko)}</span><span class="whoSub">${esc(f.full)} · ${esc(p.role)}</span>
+      <button type="button" class="miniBtn gold" data-open="${sel}">상세 카드</button>
+      <button type="button" class="miniBtn" data-ego="${sel}">인물 중심으로 ▸</button>
+      <span class="gHint">${esc(f.label)} · 관계 ${incidentByOther(sel).length}명</span>`;
+    buildRelList(sel);
+  } else {
+    gi.innerHTML = '<span class="whoSub">인물을 누르면 연결된 관계와 설명이 표시됩니다. · 핀치/휠로 확대, 드래그로 이동</span>';
+    $('graphList').innerHTML = '';
+  }
+}
+
+// 관계 목록 (그래프 아래)
+function buildRelList(id){
+  const all = EDGES.map((e, idx) => ({ e, idx })).filter(o => o.e.on && (o.e.a === id || o.e.b === id));
+  const byK = {}; KIND_ORDER.forEach(k => byK[k] = 0);
+  all.forEach(o => { byK[o.e.k] = (byK[o.e.k] || 0) + 1; });
+  const ordered = [];
+  KIND_ORDER.forEach(k => all.filter(o => o.e.k === k).forEach(o => ordered.push(o)));
+  const box = $('graphList');
+  if (!ordered.length){ box.innerHTML = ''; return; }
+  const cnt = KIND_ORDER.filter(k => byK[k]).map(k => `${KINDS[k].label} ${byK[k]}`).join(' · ');
+  const rows = ordered.map(({ e, idx }) => {
+    const other = e.a === id ? e.b : e.a;
+    const otherP = byId[other];
+    const kd = KINDS[e.k];
+    return `<div class="relRow k-${e.k}" style="border-left-color:${kd.color}" data-eidx="${idx}">
+      <div class="top"><span class="tag k-${e.k}">${esc(kd.label)}</span><span class="relLab">${esc(e.t)}</span>${chipHtml(other)}<span class="rowArrow">${otherP ? otherP.sym : ''}</span></div>
+      <p class="desc">${esc(e.d)}${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">${LBL.eventShort} ▸</button>` : ''}</p>
+    </div>`;
+  }).join('');
+  box.innerHTML = `<div class="relHead"><span>관계 <b>${all.length}</b> · ${cnt}</span><span class="relHeadHint">줄을 누르면 관계 설명이 위에 표시</span></div>` + rows;
+}
+function showPairInfo(aId, bId){
+  if (!aId || !bId) return;
+  const list = edgesBetween(aId, bId).filter(e => e.on);
+  const a = byId[aId], b = byId[bId];
+  if (!a || !b || !list.length) return;
+  const gi = $('graphInfo');
+  const rows = list.map(e => {
+    const kd = KINDS[e.k];
+    return `<span class="tag k-${e.k}">${esc(kd.label)}</span> <span class="relLab">${esc(e.t)}</span> <span class="pairDesc">${esc(e.d)}</span>${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">${LBL.eventView} ▸</button>` : ''}`;
+  });
+  gi.innerHTML = `<span class="who">${a.sym} ${esc(a.ko)}</span><span class="pairDash">—</span><span class="who">${b.sym} ${esc(b.ko)}</span>
+    <button type="button" class="miniBtn" data-open="${aId}">${esc(a.ko)} 카드</button>
+    <button type="button" class="miniBtn" data-open="${bId}">${esc(b.ko)} 카드</button>
+    <div class="pairLines">${rows.map(r => `<div class="pairLine">${r}</div>`).join('')}</div>`;
+}
+
+// 그래프 위임 클릭 (노드·라벨·버튼)
+gSvg.addEventListener('click', e => {
+  if (dragMoved){ dragMoved = false; return; }
+  const node = e.target.closest('.g-node');
+  if (node){
+    const id = node.dataset.pid;
+    if (graph.mode === 'ego'){
+      if (id === graph.center) openPerson(id);
+      else { graph.center = id; renderEgo(); }
+    } else {
+      graph.fullSel = id;
+      graph.center = id;
+      renderFull();
+    }
+    return;
+  }
+  const lbl = e.target.closest('[data-other]');
+  if (lbl){
+    const other = lbl.dataset.other;
+    const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+    showPairInfo(a, other);
+  }
+});
+$('graphInfo').addEventListener('click', e => {
+  const t = e.target.closest('[data-open],[data-ego],[data-ev]');
+  if (!t) return;
+  if (t.hasAttribute('data-open')) openPerson(t.getAttribute('data-open'));
+  else if (t.hasAttribute('data-ego')){ goGraph(t.getAttribute('data-ego')); }
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+});
+$('graphList').addEventListener('click', e => {
+  const evb = e.target.closest('[data-ev]');
+  if (evb){ e.stopPropagation(); openEvent(evb.getAttribute('data-ev')); return; }
+  const chip = e.target.closest('.chip[data-pid]');
+  if (chip){ openPerson(chip.getAttribute('data-pid')); return; }
+  const row = e.target.closest('.relRow');
+  if (row){
+    const edge = EDGES[+row.dataset.eidx];
+    if (edge){
+      const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+      if (a) showPairInfo(a, edge.a === a ? edge.b : edge.a);
+    }
+  }
+});
+
+function renderGraph(){
+  if (graph.mode === 'ego') renderEgo(); else renderFull();
+}
+function goGraph(id){
+  if (id && byId[id]){ graph.center = id; graph.fullSel = id; }
+  graph.mode = 'ego';
+  updateGraphCtrl();
+  showTab('graph');
+  renderEgo();
+}
+function updateGraphCtrl(){
+  $('modeEgo').classList.toggle('on', graph.mode === 'ego');
+  $('modeAll').classList.toggle('on', graph.mode === 'all');
+}
+$('modeEgo').addEventListener('click', () => { graph.mode = 'ego'; updateGraphCtrl(); renderEgo(); });
+$('modeAll').addEventListener('click', () => { graph.mode = 'all'; graph.fullSel = null; updateGraphCtrl(); renderFull(); });
+$('zoomIn').addEventListener('click', () => zoomByCenter(1.25));
+$('zoomOut').addEventListener('click', () => zoomByCenter(0.8));
+$('zoomFit').addEventListener('click', fitView);
+$('graphReset').addEventListener('click', () => {
+  graph.fullSel = null;
+  if (graph.mode === 'ego') graph.center = DEFAULT_CENTER;
+  renderGraph();
+});
+
+// ══════════════════════════════════════════════════════════════
+//  필터 · 탭 전환 · 초기화
+// ══════════════════════════════════════════════════════════════
+$('facFilter').addEventListener('click', e => {
+  const b = e.target.closest('.fchip'); if (!b) return;
+  state.fac = b.dataset.fac;
+  renderFacFilter();
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.hidden = !(state.fac === 'all' || state.fac === def.key);
+    o.col.classList.remove('collapsed');
+    o.fold.textContent = '접기 ▾';
+  });
+  $('board').classList.toggle('single', state.fac !== 'all');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+function onKindClick(e){
+  const b = e.target.closest('.kchip'); if (!b) return;
+  const k = b.dataset.kind;
+  if (state.kinds.has(k)){
+    if (state.kinds.size <= 1) return;   // 최소 하나는 켜 둠
+    state.kinds.delete(k);
+  } else {
+    state.kinds.add(k);
+  }
+  applyKindFilter();
+  renderKindChips();
+  buildBoard();
+  if (state.tab === 'graph') renderGraph();
+}
+$('kindFilter').addEventListener('click', onKindClick);
+$('kindFilterGraph').addEventListener('click', onKindClick);
+
+const tabBtns = Array.from(document.querySelectorAll('.tab'));
+function showTab(name){
+  state.tab = name;
+  tabBtns.forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  ['board','graph','events','guide'].forEach(k => {
+    const pane = $('tab-' + k);
+    if (pane) pane.hidden = (k !== name);
+  });
+  if (name === 'graph') renderGraph();
+  if (name === 'events') renderEvents();
+  window.scrollTo({ top: 0 });
+}
+tabBtns.forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+$('expandAll').addEventListener('click', () => setAllCols(false));
+$('collapseAll').addEventListener('click', () => setAllCols(true));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (!resEl.hidden){ resEl.hidden = true; qEl.blur(); }
+    else if (state.open) closeSheet();
+  }
+});
+
+function init(){
+  applyKindFilter();
+  renderLegend();
+  renderFacFilter();
+  renderKindChips();
+  buildBoard();
+  buildEventsFilter();
+  renderEvents();
+  const stat = $('statLine');
+  if (stat) stat.textContent = `${P.length}명 ${LBL.unit} · 관계 ${EDGES.length} · ${LBL.eventUnit} ${EVENTS.length}`;
+  updateGraphCtrl();
+}
+init();
+</script>
+</body>
+</html>

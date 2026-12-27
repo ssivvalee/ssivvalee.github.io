@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a18">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="해리포터 인물관계도 — 해리·론·헤르미온느·덤블도어·스네이프·볼드모트 등 주요 인물 99명, 관계 324개, 7권 사건 27개를 한눈에 보는 인터랙티브 관계 지도·연표. 호그와트 4기숙사·피닉스 기사단·죽음을 먹는 자·마법부 세력 분류. 오프라인에서도 열리는 한 파일 사이트.">
+<title>해리포터 인물관계도 — 호그와트 4기숙사·세력·7권 사건 연표</title>
+<style>:root{
+  --bg:#070c18; --panel:#101a30; --panel2:#0e172c; --card:#141f38; --card2:#1a2947;
+  --line:#27375a; --line2:#3b4f7c; --text:#f4ecd9; --muted:#a9b7d1; --dim:#7e8cab;
+  --gold:#e9c86e; --gold2:#f8e4ac; --hero:#f39244;
+  --tc:#e9c86e; --cc:#e9c86e;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Nanum Myeongjo","AppleMyungjo",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);line-height:1.45;
+  background:
+    radial-gradient(1000px 520px at 78% -8%, rgba(58,88,150,.34), transparent 60%),
+    radial-gradient(820px 520px at -10% 18%, rgba(110,72,160,.22), transparent 62%),
+    radial-gradient(900px 600px at 50% 108%, rgba(160,110,50,.13), transparent 65%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6;
+  background-image:
+    radial-gradient(1.3px 1.3px at 22px 34px, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(1px 1px at 140px 88px, rgba(255,255,255,.4), transparent 100%),
+    radial-gradient(1.2px 1.2px at 280px 190px, rgba(255,240,200,.5), transparent 100%),
+    radial-gradient(1px 1px at 420px 60px, rgba(255,255,255,.35), transparent 100%),
+    radial-gradient(1.5px 1.5px at 520px 300px, rgba(200,220,255,.45), transparent 100%),
+    radial-gradient(1px 1px at 90px 330px, rgba(255,255,255,.35), transparent 100%),
+    radial-gradient(1.1px 1.1px at 360px 420px, rgba(255,255,255,.3), transparent 100%),
+    radial-gradient(1px 1px at 600px 140px, rgba(255,255,255,.35), transparent 100%);
+  background-size:640px 520px;background-repeat:repeat;
+}
+body.noScroll{overflow:hidden}
+a{color:var(--gold)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── 상단 바 ── */
+header.top{
+  position:sticky;top:0;z-index:70;
+  background:linear-gradient(180deg, rgba(7,12,24,.985), rgba(7,12,24,.94));
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 22px rgba(0,0,0,.35);
+  padding-top:env(safe-area-inset-top);
+}
+.inner{max-width:1500px;margin:0 auto;padding:8px 14px 0}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:0}
+.mark{
+  width:35px;height:35px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(circle at 32% 26%, #fff0c0, #e9c86e 45%, #a37420 85%);
+  color:#241a05;font-family:Georgia,serif;font-weight:700;font-size:20px;line-height:1;
+  box-shadow:0 0 20px rgba(233,200,110,.35), inset 0 0 0 1px rgba(255,255,255,.4);
+}
+.brandTxt{min-width:0}
+h1{
+  margin:0;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.005em;line-height:1.2;
+  background:linear-gradient(92deg,#fff4d6 10%,#e9c86e 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;
+}
+.sub{margin:1px 0 0;font-size:10.5px;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.searchWrap{position:relative;flex:1 1 240px;min-width:150px}
+.searchIcon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.65;pointer-events:none}
+#q{
+  width:100%;padding:10px 36px 10px 33px;border-radius:12px;border:1px solid var(--line2);
+  background:#0b1327;color:var(--text);font-size:15px;outline:none;transition:border-color .15s, box-shadow .15s;
+  min-height:42px;
+}
+#q::placeholder{color:#7b89a6}
+#q:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,200,110,.18)}
+#q::-webkit-search-cancel-button{display:none}
+#qclear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
+  border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;
+}
+.results{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:85;background:#0c1529;
+  border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 46px rgba(0,0,0,.6);
+  max-height:62vh;overflow:auto;padding:6px;overscroll-behavior:contain;
+}
+.resItem{
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:10px;border:0;
+  background:transparent;color:var(--text);text-align:left;cursor:pointer;font-size:14.5px;
+}
+.resItem:hover,.resItem.sel{background:#182643}
+.resItem .e{font-size:21px;width:30px;text-align:center;flex:0 0 auto}
+.resItem .rtxt{display:flex;flex-direction:column;min-width:0}
+.resItem .rname{font-weight:700}
+.resItem .rname small{color:var(--muted);font-weight:500;font-size:11.5px}
+.resItem .rsub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noRes{padding:12px 10px;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;margin-top:7px}
+.tab{
+  flex:1;padding:9px 6px 8px;border:0;background:transparent;color:var(--muted);
+  font-size:14.5px;font-weight:700;letter-spacing:.01em;border-bottom:2.5px solid transparent;cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s;border-radius:8px 8px 0 0;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.tab.on{color:var(--gold2);border-bottom-color:var(--gold);background:linear-gradient(180deg,transparent,rgba(233,200,110,.07))}
+
+main{position:relative;z-index:1}
+
+/* ── 계보도 ── */
+.toolbar{
+  max-width:1500px;margin:0 auto;padding:8px 14px 2px;display:flex;align-items:center;gap:8px;
+}
+.legend{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;padding-bottom:2px;scrollbar-width:none}
+.legend::-webkit-scrollbar{display:none}
+.lg{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);
+  background:#0e172c;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;flex:0 0 auto;
+}
+.lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.toolBtns{display:flex;gap:6px;flex:0 0 auto}
+.tbtn{
+  font-size:11.5px;color:var(--muted);background:#0e172c;border:1px solid var(--line);
+  border-radius:9px;padding:6px 9px;cursor:pointer;white-space:nowrap;min-height:32px;
+}
+.tbtn:hover{color:var(--text);border-color:var(--line2)}
+.hint{max-width:1500px;margin:0 auto;padding:2px 16px 0;font-size:11px;color:var(--dim);line-height:1.5}
+.hint b{color:var(--muted);font-weight:600}
+.boardWrap{max-width:1500px;margin:0 auto}
+.board{
+  display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:8px 14px 22px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-color:var(--line2) transparent;
+}
+.board::-webkit-scrollbar{height:8px}
+.board::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
+.col{
+  flex:0 0 min(86vw, 336px);min-width:0;scroll-snap-align:start;
+  display:flex;flex-direction:column;gap:8px;
+}
+.colHead{
+  display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:14px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--cc) 20%, #0e172c), #0e172c 72%);
+  border:1px solid color-mix(in srgb, var(--cc) 48%, var(--line));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.colIcon{font-size:19px;flex:0 0 auto;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--cc) 55%, transparent))}
+.colTw{min-width:0;flex:1 1 auto}
+.colTitle{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.01em;line-height:1.2;color:#fff6e2}
+.colSub{font-size:10.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.colCount{font-size:10.5px;background:#0a1224;border:1px solid var(--line);padding:2px 7px;border-radius:999px;color:var(--muted);flex:0 0 auto}
+.foldBtn{
+  font-size:11px;border:1px solid var(--line);background:#0a1224;color:var(--muted);
+  border-radius:8px;padding:5px 8px;cursor:pointer;flex:0 0 auto;min-height:30px;
+}
+.foldBtn:hover{color:var(--text);border-color:var(--line2)}
+.col.collapsed .colBody{display:none}
+.col.collapsed{flex-basis:min(86vw, 336px)}
+.colBody{display:flex;flex-direction:column;gap:7px}
+
+.card{
+  position:relative;display:grid;grid-template-columns:42px 1fr;column-gap:9px;align-items:start;
+  padding:9px 11px 9px 10px;border-radius:14px;cursor:pointer;
+  background:linear-gradient(155deg, var(--card2), var(--card) 62%);
+  border:1px solid var(--line);border-left:4px solid var(--tc);
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+  transition:transform .16s ease, border-color .16s ease, box-shadow .2s ease;
+  animation:rise .45s both;animation-delay:calc(var(--i) * 1ms);
+  -webkit-tap-highlight-color:transparent;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card:hover{border-color:var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.42)}
+.card:active{transform:scale(.988)}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{
+  0%,55%{box-shadow:0 0 0 2px var(--gold), 0 0 28px rgba(233,200,110,.55)}
+  100%{box-shadow:0 4px 14px rgba(0,0,0,.28)}
+}
+.card .em{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px;line-height:1;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 38%, #1a2744), #0b1428 78%);
+  border:1px solid color-mix(in srgb, var(--tc) 45%, transparent);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.35);
+  -webkit-user-select:none;user-select:none;
+}
+.cbody{min-width:0;display:flex;flex-direction:column;gap:1px}
+.card .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.25}
+.card .nmk{font-weight:700;font-size:15.5px;letter-spacing:-.01em;color:#fff8ea}
+.card .subn{font-weight:500;font-size:11px;color:var(--muted)}
+.badge{
+  font-size:9.5px;font-weight:700;padding:1.5px 6px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb, var(--tc) 20%, transparent);color:var(--tc);
+  border:1px solid color-mix(in srgb, var(--tc) 42%, transparent);letter-spacing:.02em;
+}
+.card .sym{font-size:11px;color:var(--gold);opacity:.9;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .dom{font-size:11.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.kidsBtn{
+  align-self:flex-start;margin-top:3px;font-size:11px;color:var(--muted);background:#0b1428;
+  border:1px solid var(--line);border-radius:8px;padding:3px 8px;cursor:pointer;line-height:1.3;
+}
+.kidsBtn:hover{color:var(--gold2);border-color:var(--line2)}
+.card .kids{
+  grid-column:1/-1;display:none;flex-wrap:wrap;gap:5px;padding-top:6px;margin-top:5px;
+  border-top:1px dashed var(--line);
+}
+.card.open .kids{display:flex}
+.card[data-type="hero"]{
+  background:linear-gradient(155deg, #3a2a1c, #1a2034 68%);
+  border-left-color:var(--hero);
+  box-shadow:0 4px 16px rgba(0,0,0,.3), inset 0 0 0 1px rgba(243,146,68,.08);
+}
+.card[data-type="hero"] .em{
+  background:radial-gradient(circle at 30% 25%, #ffd08c, #7c3d11 82%);
+  border-color:rgba(255,200,130,.55);
+}
+.card[data-type="hero"] .nmk{color:#ffe7c4}
+.card[data-type="hero"] .badge.heroBadge{
+  background:linear-gradient(92deg,#f39244,#ffcf8a);color:#2a1505;border-color:transparent;
+  box-shadow:0 0 10px rgba(243,146,68,.35);
+}
+.card[data-type="hero"] .dom{color:#d9c4ab}
+.card[data-type="olympian"]{background:linear-gradient(155deg, #242a4a, #161f38 62%)}
+.card[data-type="primordial"] .nmk{color:#dbe6f7}
+
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line2);background:#0d1730;color:var(--text);
+  cursor:pointer;transition:border-color .14s, background .14s;max-width:100%;
+}
+.chip:hover{border-color:var(--gold);background:#152340}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.chip .csub{color:var(--muted);font-size:.88em}
+.chip.kid{font-size:11.5px;padding:3px 8px}
+.chip.evChip{white-space:normal;text-align:left;border-radius:10px;border-color:#5c4a26;background:#221a0e;color:#f4dfb8}
+.chip.evChip:hover{border-color:var(--gold)}
+.chip .eraDot{font-size:11px}
+
+/* ── 상세 시트 ── */
+.overlay{position:fixed;inset:0;background:rgba(3,6,13,.78);z-index:90;opacity:0;transition:opacity .2s ease}
+.overlay.show{opacity:1}
+.sheet{
+  position:fixed;z-index:100;left:0;right:0;bottom:0;margin:0 auto;width:min(700px,100%);
+  max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  background:linear-gradient(170deg,#1a2745,#0e172c 46%);
+  border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:0 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 60px rgba(0,0,0,.65);
+  transform:translateY(26px);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+}
+.sheet.show{transform:none;opacity:1}
+@media(min-width:760px){
+  .sheet{bottom:16px;border-radius:22px;border-bottom:1px solid var(--line2);max-height:86vh}
+}
+.sheetGrab{width:44px;height:4px;border-radius:99px;background:#5a6b92;margin:9px auto 5px}
+.sheetHead{display:flex;align-items:flex-start;gap:11px;padding-top:4px}
+.backBtn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#0e172c;color:var(--gold2);
+  font-size:15px;cursor:pointer;flex:0 0 auto;margin-top:14px;
+}
+.sheetEm{
+  width:62px;height:62px;border-radius:17px;display:grid;place-items:center;font-size:34px;line-height:1;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tc) 42%, #1a2744), #0b1428 80%);
+  border:1px solid color-mix(in srgb, var(--tc) 50%, transparent);
+  box-shadow:inset 0 0 18px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+}
+.sheetTitleWrap{flex:1 1 auto;min-width:0}
+.sheetName{font-family:var(--serif);font-size:23px;font-weight:700;margin:2px 0 0;line-height:1.18;letter-spacing:-.005em;color:#fff7e6;overflow-wrap:anywhere}
+.sheetName small{font-size:.55em;color:var(--muted);font-weight:500;font-family:var(--sans)}
+.sheetSub{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+.sheetBadges{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.sheetTop{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 2px}
+.fact{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;background:#0d1730;
+  border:1px solid var(--line);padding:5px 9px;border-radius:10px;line-height:1.35;max-width:100%;
+}
+.fact b{color:var(--gold2);font-weight:600;font-size:10.5px;letter-spacing:.04em}
+.blurb{font-size:14px;line-height:1.55;margin:10px 0 2px;color:#eae3d1}
+.secTitle{
+  font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:17px 0 8px;
+  display:flex;align-items:center;gap:9px;text-transform:uppercase;
+}
+.secTitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.famRow{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
+.famLabel{flex:0 0 76px;font-size:11px;color:var(--gold);padding-top:5px;letter-spacing:.02em;line-height:1.3}
+.famRow .chips{flex:1 1 auto;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.empty{font-size:12px;color:var(--dim);padding-top:4px}
+.relCard{
+  border:1px solid var(--line);border-radius:12px;background:#0c1529;padding:8px 10px;margin-bottom:6px;
+}
+.relTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.relCard .desc{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#c3cfe4}
+.tag{
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;
+  background:#1a2a49;color:#bcd0f5;border:1px solid var(--line2);letter-spacing:.01em;
+}
+.tag.story{background:#3a2a1a;color:#ffd59c;border-color:#6b4a26}
+.lnk{
+  border:0;background:transparent;color:var(--gold);font-size:11.5px;cursor:pointer;padding:0 2px;
+  text-decoration:underline;text-underline-offset:2px;
+}
+.note{
+  font-size:12.5px;line-height:1.6;color:#bcc8de;background:#0c1529;
+  border-left:3px solid var(--line2);border-radius:0 10px 10px 0;padding:8px 10px;margin:0;
+}
+.sheetActions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line2);background:#101a30;color:var(--text);font-size:13px;font-weight:600;
+  padding:9px 14px;border-radius:11px;cursor:pointer;min-height:42px;
+}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(92deg,#e9c86e,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.btn.gold:hover{filter:brightness(1.06)}
+.evTopLine{display:flex;align-items:center;gap:7px;margin-top:3px;flex-wrap:wrap}
+.evNo{font-family:Georgia,serif;color:var(--gold);font-size:12px;letter-spacing:.05em}
+.evEra{
+  font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);
+  color:var(--muted);background:#0d1730;white-space:nowrap;
+}
+.evSheetTitle{font-size:21px;margin-top:4px}
+.closeBtn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0e172c;
+  color:var(--text);font-size:15px;cursor:pointer;flex:0 0 auto;margin-left:4px;
+}
+.closeBtn:hover{border-color:var(--line2)}
+
+/* ── 사건 탭 ── */
+.eventsHead{max-width:900px;margin:0 auto;padding:12px 14px 0}
+.paneTitle{font-family:var(--serif);font-size:21px;margin:0 0 9px;color:var(--gold2);letter-spacing:.01em}
+.eventsFilter{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.eventsFilter::-webkit-scrollbar{display:none}
+.eraBtn{
+  font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+  background:#0e172c;color:var(--muted);white-space:nowrap;cursor:pointer;min-height:30px;
+}
+.eraBtn.on{background:linear-gradient(180deg,#3a2d12,#2a2008);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.events{max-width:900px;margin:0 auto;padding:10px 14px 34px;display:flex;flex-direction:column;gap:10px}
+.evCard{
+  border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;
+  background:linear-gradient(155deg,#182541,#101a2f 65%);
+  transition:border-color .16s, transform .16s, box-shadow .2s;
+  animation:rise .4s both;-webkit-tap-highlight-color:transparent;
+}
+.evCard:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line));transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.evHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.evTitle{font-family:var(--serif);font-weight:700;font-size:16.5px;margin:0;line-height:1.3;color:#fff7e6;flex:1 1 auto;min-width:0}
+.evHead .evEra{margin-left:auto}
+.evSum{font-size:12.8px;color:#cbd5e8;margin:6px 0 8px;line-height:1.55}
+.evMeta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--dim);flex-wrap:wrap}
+.evMore{margin-left:auto;color:var(--gold)}
+
+/* ── 사건 상세: 배경·전개·결과 · 링크 ── */
+.evWiki{display:inline-flex;align-items:center;gap:3px;color:var(--gold);text-decoration:none;font-weight:700;font-size:11px;line-height:1.3;padding:2px 8px;border:1px solid #4a3c20;border-radius:999px;background:#1a160d;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.evWiki:hover{border-color:var(--gold);background:#241d0f}
+.evStory{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.evSec{position:relative;border:1px solid var(--line);border-radius:13px;background:linear-gradient(160deg,#13203a,#0d162b);padding:10px 12px 11px 15px;overflow:hidden}
+.evSec::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--sec,var(--gold))}
+.evSecTitle{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--sec,var(--gold2))}
+.evSecTitle i{width:7px;height:7px;border-radius:50%;background:var(--sec,var(--gold));display:inline-block;flex:0 0 auto}
+.evSec p{margin:0;font-size:13.6px;line-height:1.72;color:#e7e1d3;word-break:keep-all;overflow-wrap:anywhere}
+.evSec.bg{--sec:#7fb0f0}
+.evSec.flow{--sec:#e9c86e}
+.evSec.result{--sec:#6fd6a4}
+.evNote{margin-top:9px;border:1px dashed #6b5a35;border-radius:12px;background:#1a160d;padding:9px 11px}
+.evNoteTag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#241a05;background:linear-gradient(92deg,#e9c86e,#c79a3a);border-radius:999px;padding:2px 8px;margin-bottom:5px}
+.evNote p{margin:0;font-size:12.6px;line-height:1.65;color:#dbd1b8;word-break:keep-all;overflow-wrap:anywhere}
+.evLinks{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.evLink{display:flex;align-items:center;gap:10px;text-decoration:none;border:1px solid #4a3c20;border-radius:12px;background:linear-gradient(160deg,#1b2438,#12192c);padding:9px 11px;color:var(--text);min-height:48px;transition:border-color .15s, background .15s, transform .15s;-webkit-tap-highlight-color:transparent}
+.evLink:hover{border-color:var(--gold);background:linear-gradient(160deg,#222d47,#151e35);transform:translateY(-1px)}
+.evLinkIc{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#2a2110;border:1px solid #5c4a26;font-size:16px}
+.evLinkBody{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.evLinkT{font-size:13.6px;font-weight:700;color:#fff4d8;line-height:1.35}
+.evLinkK{font-size:10.5px;color:var(--gold);letter-spacing:.03em;margin-top:2px}
+.evLinkGo{flex:0 0 auto;font-size:15px;color:var(--gold)}
+@media (max-width:640px){
+  .evSec{padding:9px 10px 10px 13px}
+  .evSec p{font-size:13.2px}
+  .evLink{min-height:46px;padding:8px 10px;gap:8px}
+  .evMeta{gap:6px 8px}
+}
+
+/* ── 관계 지도 ── */
+.graphBar{
+  max-width:1200px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:11px;overflow:hidden;background:#0c1529}
+.seg button{
+  border:0;background:transparent;color:var(--muted);padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;
+}
+.seg button.on{background:linear-gradient(180deg,#2b3f6b,#1b2b4d);color:var(--gold2)}
+.gctrl{margin-left:auto;display:flex;gap:6px}
+.gctrl button{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#0e172c;
+  color:var(--text);font-size:17px;cursor:pointer;line-height:1;
+}
+.gctrl button#zoomFit{width:auto;padding:0 11px;font-size:12px}
+.gctrl button:hover{border-color:var(--line2)}
+.graphWrap{max-width:1200px;margin:0 auto;padding:0 10px}
+#graph{
+  display:block;width:100%;height:min(62vh, 600px);min-height:330px;
+  background:radial-gradient(circle at 50% 45%, #14203a, #091021 74%);
+  border:1px solid var(--line);border-radius:18px;
+  touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#graph:active{cursor:grabbing}
+#graph text{
+  font-family:var(--sans);pointer-events:none;-webkit-user-select:none;user-select:none;
+}
+.g-node{cursor:pointer}
+.g-edge-label{cursor:pointer}
+.gHint{margin-left:auto;font-size:10.5px;color:var(--dim);line-height:1.4}
+.graphInfo{
+  max-width:1200px;margin:10px auto 0;padding:0 14px;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted);min-height:36px;
+}
+.graphInfo .who{color:var(--gold2);font-weight:700;font-size:15px}
+.graphInfo .whoSub{color:var(--muted)}
+.pairDash{color:var(--dim)}
+.pairLines{flex-basis:100%;display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.pairLine{font-size:12.5px;color:#cbd6ea;display:flex;flex-wrap:wrap;align-items:center;gap:5px;line-height:1.45}
+.pairDesc{color:var(--muted)}
+.miniBtn{
+  border:1px solid var(--line2);background:#0e172c;color:var(--text);font-size:11.5px;
+  padding:5px 9px;border-radius:9px;cursor:pointer;min-height:30px;white-space:nowrap;
+}
+.miniBtn:hover{border-color:var(--gold)}
+.miniBtn.gold{background:linear-gradient(92deg,#e9c86e,#c79a3a);color:#241804;border-color:transparent;font-weight:700}
+.graphList{max-width:1200px;margin:8px auto 34px;padding:0 14px;display:flex;flex-direction:column;gap:6px}
+.relHead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);padding:3px 3px 2px}
+.relHead b{color:var(--gold2)}
+.relHeadHint{color:var(--dim)}
+.relRow{
+  display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:12px;background:#0d162b;cursor:pointer;transition:border-color .14s, background .14s;
+}
+.relRow:hover{border-color:var(--line2);background:#101b33}
+.relRow.storyRow{border-left:3px solid #8a6535}
+.relRow .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rowArrow{margin-left:auto;font-size:17px;opacity:.85}
+.relRow .desc{margin:0;font-size:12.5px;color:#bcc8de;line-height:1.45}
+
+/* ── 꼬리말 ── */
+.foot{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:10px 16px 30px;border-top:1px solid rgba(255,255,255,.05)}
+.foot p{margin:8px 0 0;font-size:11px;color:var(--dim);line-height:1.6;text-align:center}
+
+/* ── 반응형 ── */
+@media (max-width:640px){
+  .inner{padding:7px 10px 0}
+  h1{font-size:15.5px}
+  .sub{font-size:9.5px}
+  .mark{width:31px;height:31px;font-size:17px}
+  .searchWrap{flex:1 1 100%;order:3}
+  .bar{gap:8px}
+  .tabs{margin-top:4px}
+  .tab{font-size:13.5px;padding:8px 4px 7px}
+  .toolbar{padding:8px 10px 2px}
+  .hint{padding:2px 12px 0}
+  .board{padding:8px 10px 20px;gap:10px}
+  .col{flex-basis:min(88vw, 336px)}
+  .legend .lg{font-size:10.5px}
+  .sheet{padding:0 13px calc(16px + env(safe-area-inset-bottom))}
+  .sheetName{font-size:20px}
+  .sheetEm{width:54px;height:54px;font-size:29px}
+  .famLabel{flex-basis:64px;font-size:10.5px}
+  #graph{height:min(58vh, 520px);min-height:320px}
+  .gHint{flex-basis:100%;margin-left:0}
+  .graphList{padding:0 10px}
+  .evCard{padding:11px 12px}
+  .evTitle{font-size:15.5px}
+}
+@media (min-width:1240px){
+  .col{flex:1 1 250px;max-width:360px}
+  .board{overflow-x:visible}
+  .boardWrap{padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
+/* ── MCU 인물관계도 추가 스타일 ── */
+.filterRow{max-width:1500px;margin:0 auto;padding:6px 14px 0;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.filterRow::-webkit-scrollbar{display:none}
+.fLabel{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--gold);padding-right:2px}
+.fChips{display:flex;gap:6px;flex-wrap:nowrap}
+.fchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#0e172c;color:var(--muted);white-space:nowrap;cursor:pointer;min-height:30px}
+.fchip i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.fchip:hover{border-color:var(--line2);color:var(--text)}
+.fchip.on{background:linear-gradient(180deg,#2b3f6b,#1b2b4d);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.fchip.kchip.on{background:linear-gradient(180deg,#233150,#16223c)}
+.fchip.dim{opacity:.48;text-decoration:line-through}
+.graphKinds{padding-top:0}
+.board.single{align-items:flex-start}
+.board.single .col{flex:1 1 100%;max-width:760px;margin:0 auto}
+.tag.k-family{background:#16243f;color:#c3d5f5;border-color:#3f5d8f}
+.tag.k-sworn{background:#3a2d10;color:#f6df9f;border-color:#7a5e22}
+.tag.k-bond{background:#3a2238;color:#f3c0e4;border-color:#7d4a7c}
+.tag.k-mentor{background:#12302e;color:#a8ede2;border-color:#2f7a72}
+.tag.k-rival{background:#3d1a1c;color:#ffb3ad;border-color:#8f3a3a}
+.relLab{font-size:11.5px;font-weight:700;color:#f3e7cd}
+.relCard.k-family,.relCard.k-sworn,.relCard.k-bond,.relCard.k-mentor,.relCard.k-rival{border-left-width:3px;border-left-style:solid}
+.relRow.k-family,.relRow.k-sworn,.relRow.k-bond,.relRow.k-mentor,.relRow.k-rival{border-left-width:3px;border-left-style:solid}
+.relGroupTitle{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#d7e1f4;margin:12px 0 6px;letter-spacing:.02em}
+.relGroupTitle i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.relGroupTitle span{font-size:10.5px;font-weight:600;color:var(--dim);background:#0d1730;border:1px solid var(--line);border-radius:999px;padding:0 7px}
+@media (max-width:640px){
+  .filterRow{padding:6px 10px 0}
+  .board.single .col{max-width:100%}
+}
+
+.graphWrap{max-width:900px}
+#graph{height:min(70vh, 680px)}
+#graphReset{width:auto;padding:0 11px;font-size:12px}
+@media (max-width:640px){ .graphWrap{padding:0 10px} #graph{height:min(60vh, 560px)} }
+
+
+/* ── MCU 인물관계도 추가 스타일 ── */
+.abilityBox{border:1px solid var(--line2);border-radius:13px;background:linear-gradient(160deg,#162644,#0e1830);padding:10px 12px;margin:10px 0 2px}
+.abilityBox .abTitle{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gold);margin-bottom:4px}
+.abilityBox p{margin:0;font-size:13.4px;line-height:1.65;color:#f0e8d6;word-break:keep-all;overflow-wrap:anywhere}
+.tab{font-size:13.5px;padding:9px 4px 8px}
+@media (max-width:640px){ .tab{font-size:12px;padding:8px 1px 7px} h1{font-size:15px} }
+.tag.k-ally{background:#3a2d10;color:#f6df9f;border-color:#7a5e22}
+.tag.k-romance{background:#3a2238;color:#f3c0e4;border-color:#7d4a7c}
+.relCard.k-ally,.relCard.k-romance,.relCard.k-family,.relCard.k-mentor,.relCard.k-rival{border-left-width:3px;border-left-style:solid}
+.relRow.k-ally,.relRow.k-romance,.relRow.k-family,.relRow.k-mentor,.relRow.k-rival{border-left-width:3px;border-left-style:solid}
+/* ── 세력·팀 탭 ── */
+.guide{max-width:960px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:14px}
+.gHero{border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(155deg,#1a2946,#0f1930 70%);box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.gKicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#241a05;background:linear-gradient(92deg,#e9c86e,#c79a3a);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.gLead{font-size:14px;line-height:1.75;color:#e7e1d3;margin:0 0 12px;word-break:keep-all}
+.gLead b{color:var(--gold2)}
+.gFacts{display:flex;flex-wrap:wrap;gap:6px}
+.gFact{font-size:11.5px;color:#cbd5e8;background:#0d1730;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.gFact b{color:#fff4d8}
+.gSec{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#131f38,#0c152a);padding:14px 14px 12px}
+.gH{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--serif);font-size:17px;color:var(--gold2);letter-spacing:.01em;line-height:1.3}
+.gNo{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:13px;font-weight:700;color:#241a05;background:radial-gradient(circle at 32% 26%,#fff0c0,#e9c86e 45%,#a37420 85%)}
+.gSub{font-size:12.4px;color:var(--muted);margin:-4px 0 10px;line-height:1.65;word-break:keep-all}
+.gSteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gStep{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;background:#0f1a31;padding:10px 11px}
+.gStepN{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#24365c;border:1px solid var(--line2);color:var(--gold2);font-weight:700;font-size:13px}
+.gStep > div > b{display:block;font-size:13.5px;color:#fff4d8;margin-bottom:2px}
+.gStep p b{display:inline;font-size:inherit;color:var(--gold2);margin:0}
+.gStep p{margin:0;font-size:12.6px;line-height:1.65;color:#cbd5e8;word-break:keep-all}
+.gGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gTile{border:1px solid var(--line);border-radius:12px;background:#0f1a31;padding:9px 10px}
+.gTile .t{font-size:13px;font-weight:700;color:#fff4d8;display:flex;align-items:center;gap:6px}
+.gTile .d{font-size:11.8px;line-height:1.55;color:#b9c6dd;margin-top:3px;word-break:keep-all}
+.gList{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.gList li{font-size:12.8px;line-height:1.65;color:#d7e1f4;word-break:keep-all}
+.gList b{color:var(--gold2)}
+.gTable{width:100%;border-collapse:collapse;font-size:12.4px}
+.gTable th,.gTable td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.55}
+.gTable th{background:#14233f;color:var(--gold2);font-size:11.5px;white-space:nowrap}
+.gTable td{color:#d7e1f4}
+.gTable td b{color:#fff4d8}
+.gTableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.gWarn{border:1px dashed #6b5a35;border-radius:12px;background:#1a160d;padding:9px 11px;font-size:12.2px;line-height:1.6;color:#dbd1b8;margin-top:8px}
+.gLinks{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.gGloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.gTerm{border:1px solid var(--line);border-radius:12px;background:#0f1a31;padding:8px 10px;margin:0}
+.gTerm dt{font-size:12.8px;font-weight:700;color:#fff4d8}
+.gTerm dd{margin:3px 0 0;font-size:11.8px;line-height:1.6;color:#b9c6dd;word-break:keep-all}
+.gChipLink{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+@media (max-width:640px){ .guide{padding:10px 10px 34px} .gSec{padding:12px 11px 10px} .gH{font-size:15.5px} .gTable{font-size:11.6px} .gTable th,.gTable td{padding:6px 6px} .gLead{font-size:13.4px} }
+@media (min-width:1240px){
+  .board{overflow-x:auto}
+  .col{flex:1 0 232px;max-width:360px;min-width:232px}
+}
+
+
+/* ── 해리포터 인물관계도 테마 ── */
+:root{ --bg:#0d0a18; }
+body{
+  background:
+    radial-gradient(1000px 520px at 78% -8%, rgba(120,70,190,.32), transparent 60%),
+    radial-gradient(820px 520px at -10% 18%, rgba(180,130,50,.20), transparent 62%),
+    radial-gradient(900px 600px at 50% 108%, rgba(60,110,170,.16), transparent 65%),
+    var(--bg);
+}
+header.top{ background:linear-gradient(180deg, rgba(13,10,24,.985), rgba(13,10,24,.94)); }
+.spoilerBar{
+  max-width:1200px;margin:10px auto 0;padding:9px 14px;border-radius:12px;
+  border:1px solid #7a5e22;background:linear-gradient(160deg,#2a1f0c,#1a1409);
+  color:#f6df9f;font-size:12.8px;line-height:1.55;text-align:center;
+}
+.spoilerBar b{color:#ffe9b0}
+.card{grid-template-columns:46px 1fr}
+.card .em{width:46px;height:46px;font-size:26px}
+.sheetEm{font-size:38px}
+@media (max-width:640px){ .spoilerBar{margin:8px 10px 0;font-size:11.8px;padding:8px 10px} }
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <div class="bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">⚡</span>
+        <div class="brandTxt">
+          <h1>해리포터 인물관계도</h1>
+          <p class="sub" id="statLine">호그와트 4기숙사 · 피닉스 기사단 · 죽음을 먹는 자 · 7권 사건 연표</p>
+        </div>
+      </div>
+      <div class="searchWrap">
+        <span class="searchIcon" aria-hidden="true">🔍</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="인물 검색 — 해리, 헤르미온느, 덤블도어, 볼드모트…" aria-label="인물 이름 검색">
+        <button id="qclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        <div id="results" class="results" hidden role="listbox" aria-label="검색 결과"></div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab on" data-tab="board" role="tab" aria-selected="true" type="button">🦁 인물</button>
+      <button class="tab" data-tab="graph" role="tab" aria-selected="false" type="button">🕸 관계 지도</button>
+      <button class="tab" data-tab="events" role="tab" aria-selected="false" type="button">📜 사건 연표</button>
+      <button class="tab" data-tab="guide" role="tab" aria-selected="false" type="button">🏰 기숙사·세력</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="spoilerBar" role="note">⚠️ <b>스포일러 주의</b> — 이 페이지에는 《해리 포터》 7권 전체의 결말과 반전이 담겨 있어요. 아직 안 읽은 권이 있다면 조심하세요!</div>
+
+  <section id="tab-board" class="tabpane" role="tabpanel" aria-label="분류별 인물">
+    <div class="toolbar">
+      <div class="legend" id="facLegend" aria-label="분류 색 안내"></div>
+      <div class="toolBtns">
+        <button id="expandAll" class="tbtn" type="button">열 모두 펼치기</button>
+        <button id="collapseAll" class="tbtn" type="button">열 모두 접기</button>
+      </div>
+    </div>
+    <div class="filterRow">
+      <span class="fLabel">분류</span>
+      <div id="facFilter" class="fChips" role="group" aria-label="분류 필터"></div>
+    </div>
+    <div class="filterRow">
+      <span class="fLabel">관계 유형</span>
+      <div id="kindFilter" class="fChips" role="group" aria-label="관계 유형 필터"></div>
+    </div>
+    <p class="hint">카드를 누르면 상세 · 카드의 <b>관계 ▾</b>는 연결 인물 펼치기 · <b>분류</b>는 기숙사·세력, <b>관계 유형</b>으로 보드와 관계 지도에 그릴 선을 고릅니다 · 4기숙사 소개는 <b>🏰 기숙사·세력</b> 탭에</p>
+    <div class="boardWrap">
+      <div id="board" class="board" aria-label="분류별 인물"></div>
+    </div>
+  </section>
+
+  <section id="tab-graph" class="tabpane" role="tabpanel" aria-label="관계 지도" hidden>
+    <div class="graphBar">
+      <div class="seg" role="group" aria-label="지도 방식">
+        <button id="modeEgo" class="on" type="button">인물 중심</button>
+        <button id="modeAll" type="button">전체 지도</button>
+      </div>
+      <div class="gctrl">
+        <button id="zoomOut" type="button" aria-label="축소">－</button>
+        <button id="zoomIn" type="button" aria-label="확대">＋</button>
+        <button id="zoomFit" type="button">맞춤</button>
+        <button id="graphReset" type="button">초기화</button>
+      </div>
+    </div>
+    <div class="filterRow graphKinds">
+      <span class="fLabel">관계 유형</span>
+      <div id="kindFilterGraph" class="fChips" role="group" aria-label="관계 유형 필터"></div>
+    </div>
+    <div class="graphWrap">
+      <svg id="graph" role="img" aria-label="해리포터 인물 관계 그래프" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div id="graphInfo" class="graphInfo"></div>
+    <div id="graphList" class="graphList"></div>
+  </section>
+
+  <section id="tab-events" class="tabpane" role="tabpanel" aria-label="사건 연표" hidden>
+    <div class="eventsHead">
+      <h2 class="paneTitle">사건 연표</h2>
+      <div id="eventsFilter" class="eventsFilter" role="group" aria-label="시대 필터"></div>
+    </div>
+    <div id="events" class="events"></div>
+  </section>
+
+  <section id="tab-guide" class="tabpane" role="tabpanel" aria-label="호그와트 기숙사와 세력 안내" hidden>
+  <div class="guide">
+    <div class="gHero">
+      <div class="gKicker">🏰 기숙사 · 세력</div>
+      <h2 class="paneTitle">호그와트 4기숙사와 세력 한눈에 보기</h2>
+      <p class="gLead">《해리 포터》 원작 소설 7권에 나오는 인물 <b>99명</b>, 관계 <b>324개</b>, 사건 <b>27개</b>를 한 파일에 담았습니다. 아래에서 <b>이름을 누르면</b> 상세 카드가 열려요. 카드에는 큰 그림(이모지)과 함께 기숙사·세력 색이 붙어 있어요.</p>
+      <div class="gFacts">
+        <span class="gFact">🦁 그리핀도어</span>
+        <span class="gFact">🐍 슬리데린</span>
+        <span class="gFact">🦅 래번클로</span>
+        <span class="gFact">🦡 후플푸프</span>
+        <span class="gFact">🧑‍🤝‍🧑 인물 <b>99명</b></span>
+        <span class="gFact">🔗 관계 <b>324개</b></span>
+        <span class="gFact">📜 사건 <b>27개</b></span>
+        <span class="gFact">✅ 자료 확인 <b>2026-12-28</b></span>
+      </div>
+      <div class="gWarn">⚠️ 스포일러 주의 — 이 안내와 카드에는 7권 전체의 결말·반전이 들어 있습니다.</div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">1</span>호그와트 4기숙사</h3>
+      <div class="gTableWrap"><table class="gTable">
+        <tr><th>기숙사</th><th>창시자</th><th>상징</th><th>특성</th><th>대표 인물</th></tr>
+        <tr><td><b style="color:#e05a4f">🦁 그리핀도어</b></td><td><button type="button" class="gChipLink" data-pid="godric">고드릭 그리핀도어</button></td><td>사자 · 불</td><td>용기, 기사도, 대담함</td><td><button type="button" class="gChipLink" data-pid="harry">해리 포터</button> · <button type="button" class="gChipLink" data-pid="ron">론 위즐리</button> · <button type="button" class="gChipLink" data-pid="hermione">헤르미온느</button> · <button type="button" class="gChipLink" data-pid="neville">네빌 롱바텀</button> · <button type="button" class="gChipLink" data-pid="ginny">지니</button></td></tr>
+        <tr><td><b style="color:#3fae7a">🐍 슬리데린</b></td><td><button type="button" class="gChipLink" data-pid="salazar">살라자르 슬리데린</button></td><td>뱀 · 물</td><td>야망, 교활함, 결단력</td><td><button type="button" class="gChipLink" data-pid="draco">드레이코 말포이</button> · <button type="button" class="gChipLink" data-pid="snape">세베루스 스네이프</button> · <button type="button" class="gChipLink" data-pid="regulus">레귤러스 블랙</button> · <button type="button" class="gChipLink" data-pid="slughorn">슬러그혼</button></td></tr>
+        <tr><td><b style="color:#4f8fd8">🦅 래번클로</b></td><td><button type="button" class="gChipLink" data-pid="rowena">로웨나 래번클로</button></td><td>독수리 · 공기</td><td>지혜, 학구열, 창의성</td><td><button type="button" class="gChipLink" data-pid="luna">루나 러브굿</button> · <button type="button" class="gChipLink" data-pid="cho">초 챙</button> · <button type="button" class="gChipLink" data-pid="flitwick">플리트윅 교수</button> · <button type="button" class="gChipLink" data-pid="helena">회색의 숙녀</button></td></tr>
+        <tr><td><b style="color:#e8b93a">🦡 후플푸프</b></td><td><button type="button" class="gChipLink" data-pid="helga">헬가 후플푸프</button></td><td>오소리 · 흙</td><td>성실, 공평, 우정</td><td><button type="button" class="gChipLink" data-pid="cedric">세드릭 디고리</button> · <button type="button" class="gChipLink" data-pid="tonks">톤스</button> · <button type="button" class="gChipLink" data-pid="sprout">스프라우트 교수</button> · <button type="button" class="gChipLink" data-pid="hannah">한나 애벗</button></td></tr>
+      </table></div>
+      <div class="gWarn">📌 분류는 호그와트 학생의 ‘기숙사’ 기준이고, 성인 인물은 대표 소속(피닉스 기사단·죽음을 먹는 자·마법부·기타)으로 나눴습니다. 한 인물이 여러 세력에 걸쳐 있을 때는 카드의 ‘알아 두기’에 함께 적었습니다.</div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">2</span>세력 소개</h3>
+      <div class="gGloss">
+        <div class="gTerm"><dt>🔥 피닉스 기사단</dt><dd>덤블도어가 이끄는 볼드모트 대항 조직. <button type="button" class="gChipLink" data-pid="dumbledore">덤블도어</button> · <button type="button" class="gChipLink" data-pid="mcgonagall">맥고나걸</button> · <button type="button" class="gChipLink" data-pid="sirius">시리우스</button> · <button type="button" class="gChipLink" data-pid="lupin">루핀</button> · <button type="button" class="gChipLink" data-pid="moody">무디</button> · <button type="button" class="gChipLink" data-pid="kingsley">킹슬리</button> · <button type="button" class="gChipLink" data-pid="molly">몰리</button> · <button type="button" class="gChipLink" data-pid="arthur">아서</button></dd></div>
+        <div class="gTerm"><dt>💀 죽음을 먹는 자</dt><dd>볼드모트의 추종자들. <button type="button" class="gChipLink" data-pid="voldemort">볼드모트</button> · <button type="button" class="gChipLink" data-pid="bellatrix">벨라트릭스</button> · <button type="button" class="gChipLink" data-pid="lucius">루시우스</button> · <button type="button" class="gChipLink" data-pid="crouchjr">크라우치 주니어</button> · <button type="button" class="gChipLink" data-pid="pettigrew">페티그루</button> · <button type="button" class="gChipLink" data-pid="yaxley">야크슬리</button> · <button type="button" class="gChipLink" data-pid="carrows">카로 남매</button></dd></div>
+        <div class="gTerm"><dt>🏛 마법부</dt><dd>마법사 세계의 정부. <button type="button" class="gChipLink" data-pid="fudge">퍼지 장관</button> · <button type="button" class="gChipLink" data-pid="umbridge">엄브리지</button> · <button type="button" class="gChipLink" data-pid="scrimgeour">스크림저 장관</button> · <button type="button" class="gChipLink" data-pid="crouchsr">크라우치 시니어</button> · <button type="button" class="gChipLink" data-pid="amelia">아멜리아 본즈</button> · <button type="button" class="gChipLink" data-pid="bagman">루도 배그먼</button></dd></div>
+        <div class="gTerm"><dt>✨ 기타 · 머글 · 마법생물</dt><dd>더즐리 가문(머글), 집요정 <button type="button" class="gChipLink" data-pid="dobby">도비</button> · <button type="button" class="gChipLink" data-pid="kreacher">크리처</button>, 고블린 <button type="button" class="gChipLink" data-pid="griphook">그립훅</button>, 올빼미 <button type="button" class="gChipLink" data-pid="hedwig">헤드위그</button>, 히포그리프 <button type="button" class="gChipLink" data-pid="buckbeak">벅비크</button>, 불사조 <button type="button" class="gChipLink" data-pid="fawkes">포크스</button>, 지팡이 장인 <button type="button" class="gChipLink" data-pid="ollivander">올리반더</button> 등</dd></div>
+        <div class="gTerm"><dt>🐍 호그와트 교직원</dt><dd><button type="button" class="gChipLink" data-pid="dumbledore">덤블도어 교장</button> · <button type="button" class="gChipLink" data-pid="mcgonagall">맥고나걸</button> · <button type="button" class="gChipLink" data-pid="snape">스네이프</button> · <button type="button" class="gChipLink" data-pid="hagrid">해그리드</button> · <button type="button" class="gChipLink" data-pid="flitwick">플리트윅</button> · <button type="button" class="gChipLink" data-pid="sprout">스프라우트</button> · <button type="button" class="gChipLink" data-pid="slughorn">슬러그혼</button> · <button type="button" class="gChipLink" data-pid="lockhart">록하트</button></dd></div>
+      </div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">3</span>7권 한 줄 연표</h3>
+      <div class="gTableWrap"><table class="gTable">
+        <tr><th>권</th><th>제목</th><th>핵심 사건</th></tr>
+        <tr><td><b>1권</b></td><td>마법사의 돌</td><td>호그와트 입학 · 트롤 사건 · 마법사의 돌과 퀴렐/볼드모트</td></tr>
+        <tr><td><b>2권</b></td><td>비밀의 방</td><td>도비의 경고 · 비밀의 방 · 바실리스크 · 톰 리들의 일기장</td></tr>
+        <tr><td><b>3권</b></td><td>아즈카반의 죄수</td><td>시리우스 탈옥 · 페티그루의 진실 · 시간돌리개와 대부의 도주</td></tr>
+        <tr><td><b>4권</b></td><td>불의 잔</td><td>트라이위저드 대회 · 세드릭의 죽음 · 볼드모트의 부활</td></tr>
+        <tr><td><b>5권</b></td><td>불사조 기사단</td><td>엄브리지의 장악 · 덤블도어의 군대 · 신비부 사건과 시리우스의 죽음</td></tr>
+        <tr><td><b>6권</b></td><td>혼혈 왕자</td><td>슬러그혼의 기억 · 호크룩스 · 천문탑과 덤블도어의 죽음</td></tr>
+        <tr><td><b>7권</b></td><td>죽음의 성물</td><td>호크룩스 사냥 · 말포이 저택과 도비 · 호그와트 전투 · 볼드모트의 최후</td></tr>
+      </table></div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">4</span>자주 나오는 용어</h3>
+      <div class="gGloss">
+        <div class="gTerm"><dt>머글 (Muggle)</dt><dd>마법을 쓰지 못하는 사람. 머글 출신 마녀·마법사는 ‘머글 태생’이라 불린다.</dd></div>
+        <div class="gTerm"><dt>호크룩스</dt><dd>살인으로 영혼을 나눠 물건에 담아 둔 것. 볼드모트는 7개의 호크룩스로 죽음을 피했다.</dd></div>
+        <div class="gTerm"><dt>죽음의 성물</dt><dd>엘더 완드, 부활의 돌, 투명 망토 세 가지. 7권의 중심 소재다.</dd></div>
+        <div class="gTerm"><dt>파셀텅</dt><dd>뱀과 대화하는 능력. 살라자르 슬리데린과 볼드모트, 해리가 이 능력을 지녔다.</dd></div>
+        <div class="gTerm"><dt>애니마구스</dt><dd>동물로 변신하는 마법사. 맥고나걸(고양이), 시리우스(개), 제임스(사슴), 리타 스키터(딱정벌레) 등.</dd></div>
+        <div class="gTerm"><dt>분류 모자</dt><dd>신입생을 4기숙사에 배정하는 마법 모자. 원래 고드릭 그리핀도어의 모자였다.</dd></div>
+        <div class="gTerm"><dt>퀴디치</dt><dd>빗자루를 타고 골대에 공을 넣는 마법사 스포츠. 그리핀도어 팀에는 해리·지니·올리버 우드가 있었다.</dd></div>
+        <div class="gTerm"><dt>아즈카반</dt><dd>마법사 감옥. 디멘터들이 지키며, 시리우스와 벨라트릭스가 탈옥했다.</dd></div>
+        <div class="gTerm"><dt>덤블도어의 군대 (D.A.)</dt><dd>5권에서 해리가 만든 비밀 방어술 모임. 7권 호그와트 전투의 주력이 됐다.</dd></div>
+        <div class="gTerm"><dt>호크룩스 7개</dt><dd>일기장, 반지, 메달리언, 컵, 머리띠, 나가이니, 해리. 모두 없애야 볼드모트를 죽일 수 있었다.</dd></div>
+      </div>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">5</span>이 관계도에 담은 것 · 뺀 것</h3>
+      <ul class="gList">
+        <li><b>담은 것:</b> 원작 소설 7권의 주요 인물 — 호그와트 학생·교직원, 피닉스 기사단, 죽음을 먹는 자, 마법부, 머글 더즐리 가문, 마법생물과 기타 인물.</li>
+        <li><b>뺀 것:</b> 영화·게임 오리지널 캐릭터, 《신비한 동물사전》 시리즈와 연극 《저주받은 아이》의 인물, ‘해리 포터: 호그와트 미스터리’ 등 게임 캐릭터.</li>
+        <li><b>스포일러:</b> 7권 전체의 결말과 반전이 카드·연표에 들어 있습니다. 상단의 스포일러 안내를 참고하세요.</li>
+        <li><b>기준:</b> ‘분류’는 대표 소속 기준입니다. 스네이프처럼 슬리데린 교수이면서 이중첩자인 경우 카드의 ‘알아 두기’에 함께 적었습니다.</li>
+      </ul>
+    </div>
+
+    <div class="gSec">
+      <h3 class="gH"><span class="gNo">6</span>출처 · 확인 방법</h3>
+      <p class="gSub">2026-12-28에 확인한 자료를 바탕으로 했고, 각 인물·사건 카드의 <b>📖 출처</b> 링크로 한국어 위키백과 문서를 열 수 있습니다.</p>
+      <ul class="gList">
+        <li><b>원작 소설</b> — J. K. 롤링, 《해리 포터》 1~7권.</li>
+        <li><b>한국어 위키백과</b> — 인물·권별 문서.</li>
+        <li><b>연표 기준</b> — 작품 안의 시간 순서(1권 1991년 ~ 7권 1998년, 에필로그 2017년)를 따랐습니다.</li>
+      </ul>
+      <div class="gWarn">이 페이지는 외부 라이브러리·외부 이미지 없이 한 파일로 동작하며, 오프라인에서도 열립니다. 자료 확인일 2026-12-28.</div>
+    </div>
+  </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>해리포터 인물관계도 · 인물 99명 · 관계 324개 · 사건 27개 (원작 소설 7권 기준) · 자료 확인 2026-12-28<br>⚠️ 7권 전체 스포일러 포함 · 출처: J. K. 롤링 《해리 포터》 1~7권, 한국어 위키백과 · 외부 라이브러리·외부 이미지 없이 한 파일로 동작 — 오프라인에서도 열립니다.</p>
+</footer>
+
+<div id="overlay" class="overlay" hidden></div>
+<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="상세 정보" hidden></aside>
+
+<script>
+'use strict';
+const P = [{"id":"harry","ko":"해리 포터","en":"Harry Potter","alias":"살아남은 아이","alt":["Harry","포터","선택받은 아이"],"fac":"gryffindor","role":"그리핀도어 · 이야기의 주인공","appears":"1~7권 (전권)","sym":"⚡","blurb":"볼드모트의 저주를 견디고 살아남은 ‘살아남은 아이’. 호그와트에서 친구들과 함께 볼드모트에 맞선다.","ability":"파셀텅(뱀과 대화), 뛰어난 비행 실력과 수호마법, 진정한 그리핀도어의 검. 후반부에 죽음의 성물을 다룬다.","note":"이마의 번개 모양 흉터는 볼드모트의 저주가 남긴 자국이다. 7권에서 호크룩스의 하나가 그 안에 있었다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0"},{"id":"ron","ko":"론 위즐리","en":"Ron Weasley","alias":"론","alt":["Ronald Weasley","위즐리"],"fac":"gryffindor","role":"그리핀도어 · 해리의 절친 · 위즐리 가문","appears":"1~7권 (전권)","sym":"♟","blurb":"해리와 헤르미온느의 절친. 위즐리 가문의 여섯째 아들로, 마법사 체스에 능하다.","ability":"탁월한 마법사 체스 실력과 유머 감각, 용기. 7권에서 부러진 요정 검으로 호크룩스를 없앤다.","note":"헤르미온느와 결혼해 로즈·휴고 남매를 낳는다(에필로그).","wiki":"https://ko.wikipedia.org/wiki/%EB%A1%A0_%EC%9C%84%EC%A6%90%EB%A6%AC"},{"id":"hermione","ko":"헤르미온느 그레인저","en":"Hermione Granger","alias":"헤르미온느","alt":["Hermione","머글 출신 마녀"],"fac":"gryffindor","role":"그리핀도어 · 해리·론의 절친 · 머글 출신 마녀","appears":"1~7권 (전권)","sym":"📚","blurb":"학업이 뛰어난 머글 출신 마녀. 해리와 론의 가장 든든한 동료다.","ability":"뛰어난 마법 지식과 주문 실력, 시간돌리개로 여러 과목을 동시에 듣는다. 변신술·주문에 특히 강하다.","note":"론과 결혼해 로즈·휴고 남매를 낳는다(에필로그).","wiki":"https://ko.wikipedia.org/wiki/%ED%97%A4%EB%A5%B4%EB%AF%B8%EC%98%A8%EB%8A%90_%EA%B7%B8%EB%A0%88%EC%9D%B8%EC%A0%80"},{"id":"ginny","ko":"지니 위즐리","en":"Ginny Weasley","alias":"지니","alt":["Ginevra Weasley","위즐리"],"fac":"gryffindor","role":"그리핀도어 · 위즐리 가문의 외동딸 · 퀴디치 추격자","appears":"1~7권","sym":"🧹","blurb":"위즐리 가문의 막내딸. 어릴 때 톰 리들의 일기장에 홀렸으나 성장해 뛰어난 마법사가 된다.","ability":"빠른 비행과 강한 공격마법(박쥐 주문 등), 퀴디치 추격자.","note":"해리와 연인이 되고 결혼해 제임스·알버스·릴리를 낳는다(에필로그).","wiki":"https://ko.wikipedia.org/wiki/%EC%A7%80%EB%8B%88_%EC%9C%84%EC%A6%90%EB%A6%AC"},{"id":"neville","ko":"네빌 롱바텀","en":"Neville Longbottom","alias":"네빌","alt":["Neville"],"fac":"gryffindor","role":"그리핀도어 · 롱바텀 가문 · 허브학에 소질","appears":"1~7권","sym":"🌿","blurb":"처음에는 소심했지만 꾸준히 성장해 7권에서 볼드모트에 맞선 용기를 보여 준다.","ability":"허브학에 뛰어나고, 7권에서 나가이니를 베어 호크룩스를 없앤다.","note":"예언이 가리킬 수 있었던 또 다른 아이(해리와 생일이 같다).","wiki":"https://ko.wikipedia.org/wiki/%EB%84%A4%EB%B9%8C_%EB%A1%B1%EB%B0%94%ED%85%80"},{"id":"fred","ko":"프레드 위즐리","en":"Fred Weasley","alias":"프레드","alt":["Fred","위즐리 쌍둥이"],"fac":"gryffindor","role":"그리핀도어 · 위즐리 쌍둥이 형 · 장난꾸러기","appears":"1~5권, 7권","sym":"🎆","blurb":"조지와 함께 ‘위즐리 마법 장난감 가게’를 연 쌍둥이 형. 호그와트에 웃음을 퍼뜨렸다.","ability":"재치 있는 마법 장난감 발명과 순간이동.","note":"7권 호그와트 전투에서 전사한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%94%84%EB%A0%88%EB%93%9C_%EC%9C%84%EC%A6%90%EB%A6%AC"},{"id":"george","ko":"조지 위즐리","en":"George Weasley","alias":"조지","alt":["George","위즐리 쌍둥이"],"fac":"gryffindor","role":"그리핀도어 · 위즐리 쌍둥이 동생","appears":"1~7권","sym":"🎇","blurb":"프레드와 함께 장난감 가게를 연 쌍둥이 동생.","ability":"프레드와 비슷한 발명·장난 실력.","note":"7권 호그와트 전투에서 형 프레드를 잃고 한쪽 귀를 다쳤다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%A7%80_%EC%9C%84%EC%A6%90%EB%A6%AC"},{"id":"percy","ko":"퍼시 위즐리","en":"Percy Weasley","alias":"퍼시","alt":["Percy","위즐리"],"fac":"gryffindor","role":"그리핀도어 · 위즐리 셋째 아들 · 마법부 공무원","appears":"1~7권","sym":"📋","blurb":"규칙과 출세를 중시한 위즐리 가문의 셋째 아들.","ability":"조직력과 문서 처리 능력. 그리핀도어 선배.","note":"마법부에서 승진을 좇아 가족과 갈라섰다가 7권에서 화해하고 볼드모트와 맞선다.","wiki":"https://ko.wikipedia.org/wiki/%ED%8D%BC%EC%8B%9C_%EC%9C%84%EC%A6%90%EB%A6%AC"},{"id":"seamus","ko":"시무스 피니건","en":"Seamus Finnigan","alias":"시무스","alt":["Seamus"],"fac":"gryffindor","role":"그리핀도어 · 해리의 같은 방 친구","appears":"1~7권","sym":"💥","blurb":"해리와 같은 방을 쓰는 그리핀도어 친구. 폭발 주문에 소질이 있다.","ability":"폭발 계열 주문에 강하지만 자주 실수한다.","note":"5권에서 해리와 신문 기사 문제로 다퉜다가 화해한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"dean","ko":"딘 토마스","en":"Dean Thomas","alias":"딘","alt":["Dean"],"fac":"gryffindor","role":"그리핀도어 · 해리의 같은 방 친구","appears":"1~7권","sym":"🎨","blurb":"그림을 잘 그리는 그리핀도어 친구. 머글 아버지를 둔 혼혈 마법사.","ability":"그림 솜씨와 전투 마법.","note":"7권에서 해리·론·헤르미온느와 함께 도망 다니며 볼드모트와 맞선다.","wiki":"https://ko.wikipedia.org/wiki/%EB%94%98_%ED%86%A0%EB%A7%88%EC%8A%A4"},{"id":"parvati","ko":"파르바티 파틸","en":"Parvati Patil","alias":"파르바티","alt":["Parvati"],"fac":"gryffindor","role":"그리핀도어 · 해리의 크리스마스 무도회 짝","appears":"1~7권","sym":"🔮","blurb":"쌍둥이 파드마의 자매로, 그리핀도어 학생.","ability":"점술 수업에 관심이 많다.","note":"4권 크리스마스 무도회에서 해리의 짝을 했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"lavender","ko":"라벤더 브라운","en":"Lavender Brown","alias":"라벤더","alt":["Lavender"],"fac":"gryffindor","role":"그리핀도어 · 6권에서 론의 연인","appears":"1~6권","sym":"🌸","blurb":"발랄한 그리핀도어 학생. 6권에서 론과 잠시 사귄다.","ability":"점술과 수다.","note":"6권 론과 헤어지고, 7권 호그와트 전투에서 크게 다친다.","wiki":"https://ko.wikipedia.org/wiki/%EB%9D%BC%EB%B2%A4%EB%8D%94_%EB%B8%8C%EB%9D%BC%EC%9A%B4"},{"id":"oliver","ko":"올리버 우드","en":"Oliver Wood","alias":"올리버 우드","alt":["Oliver Wood"],"fac":"gryffindor","role":"그리핀도어 · 퀴디치 팀 주장 · 키퍼","appears":"1~3권","sym":"🥅","blurb":"그리핀도어 퀴디치 팀의 열정적인 주장.","ability":"뛰어난 키퍼 실력과 전술.","note":"3권을 끝으로 졸업하고, 성인이 된 뒤에도 그리핀도어 팀을 응원한다.","wiki":"https://ko.wikipedia.org/wiki/%EC%98%AC%EB%A6%AC%EB%B2%84_%EC%9A%B0%EB%93%9C"},{"id":"colin","ko":"콜린 크리비","en":"Colin Creevey","alias":"콜린","alt":["Colin"],"fac":"gryffindor","role":"그리핀도어 · 해리의 열혈 팬 · 카메라 애호가","appears":"1~2권, 4권, 6~7권","sym":"📷","blurb":"해리를 동경하는 어린 후배. 카메라로 호그와트 생활을 찍어 다닌다.","ability":"카메라와 사진.","note":"7권 호그와트 전투에서 동생 데니스와 함께 참전했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"katie","ko":"케이티 벨","en":"Katie Bell","alias":"케이티","alt":["Katie"],"fac":"gryffindor","role":"그리핀도어 · 퀴디치 팀 추격자","appears":"1~6권","sym":"⚡","blurb":"그리핀도어 퀴디치 팀의 추격자.","ability":"빠른 비행과 퀴디치 실력.","note":"6권에서 저주 걸린 목걸이를 건드려 병원에 실려 갔다.","wiki":"https://ko.wikipedia.org/wiki/%EC%BC%80%EC%9D%B4%ED%8B%B0_%EB%B2%A8"},{"id":"godric","ko":"고드릭 그리핀도어","en":"Godric Gryffindor","alias":"그리핀도어 창시자","alt":["Godric Gryffindor","고드릭"],"fac":"gryffindor","role":"호그와트 4대 창시자 · 그리핀도어 창시자","appears":"2권·7권 회상","sym":"🦁","blurb":"용기와 기사도를 중시한 그리핀도어 창시자. 분류 모자의 원래 주인이었다.","ability":"뛰어난 결투 실력과 용기, 그리핀도어의 검.","note":"볼드모트의 호크룩스가 된 그리핀도어의 검은 원래 그의 것이었다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"draco","ko":"드레이코 말포이","en":"Draco Malfoy","alias":"드레이코","alt":["Draco","말포이"],"fac":"slytherin","role":"슬리데린 · 말포이 가문 · 해리의 라이벌","appears":"1~7권","sym":"🐍","blurb":"순혈 우월주의를 내세우며 해리를 괴롭히던 슬리데린 학생. 6권에서 볼드모트의 임무를 떠맡아 고민한다.","ability":"뛰어난 마법 실력과 말재주, 비행 실력.","note":"7권 끝에서 볼드모트를 배신하고 부모와 함께 떠나며, 19년 뒤에는 아들 스콜피우스를 데리고 기차역에 모습을 보인다.","wiki":"https://ko.wikipedia.org/wiki/%EB%93%9C%EB%A0%88%EC%9D%B4%EC%BD%94_%EB%A7%90%ED%8F%AC%EC%9D%B4"},{"id":"crabbe","ko":"빈센트 크랩","en":"Vincent Crabbe","alias":"크랩","alt":["Crabbe"],"fac":"slytherin","role":"슬리데린 · 드레이코의 친구","appears":"1~7권","sym":"🐗","blurb":"드레이코를 따라다니며 행동이 거친 슬리데린 학생.","ability":"근력과 겁 없는 행동.","note":"7권 ‘필요의 방’에서 악마의 불을 피우려다 그 불에 휩싸여 죽는다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"goyle","ko":"그레고리 고일","en":"Gregory Goyle","alias":"고일","alt":["Goyle"],"fac":"slytherin","role":"슬리데린 · 드레이코의 친구","appears":"1~7권","sym":"🐗","blurb":"크랩과 함께 드레이코를 따라다니는 슬리데린 학생.","ability":"근력.","note":"7권 필요의 방에서 드레이코와 함께 해리를 덮쳤다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%A0%88%EA%B3%A0%EB%A6%AC_%EA%B3%A0%EC%9D%BC"},{"id":"pansy","ko":"판스 파킨슨","en":"Pansy Parkinson","alias":"판스","alt":["Pansy"],"fac":"slytherin","role":"슬리데린 · 드레이코의 연인(6권)","appears":"1~6권","sym":"💅","blurb":"드레이코의 짝을 지망하는 슬리데린 학생.","ability":"말재주와 무리 지어 다니는 능력.","note":"7권 호그와트 전투 직전 해리를 넘기자고 말했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"regulus","ko":"레귤러스 블랙","en":"Regulus Black","alias":"레귤러스","alt":["Regulus","R.A.B."],"fac":"slytherin","role":"슬리데린 · 블랙 가문 · 죽음을 먹는 자였다가 배신","appears":"7권 회상, 5~7권","sym":"🕯","blurb":"시리우스의 동생. 젊은 시절 죽음을 먹는 자가 됐다가 볼드모트의 호크룩스를 빼돌리며 배신한다.","ability":"호그와트 학생 때 뛰어난 비행 실력, 어둠의 마법 지식.","note":"7권에서 ‘R.A.B.’가 바로 레귤러스였음이 밝혀진다. 메달리언 호크룩스를 동굴에서 빼냈으나 크리처가 지켰다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"snape","ko":"세베루스 스네이프","en":"Severus Snape","alias":"스네이프 교수","alt":["Severus Snape","스네이프"],"fac":"slytherin","role":"슬리데린 교수 · 이중첩자 · 해리에게 빼앗긴 사랑","appears":"1~7권","sym":"🖤","blurb":"겉으로는 해리를 싫어하는 냉정한 마법약 교수이자, 실은 덤블도어 편의 이중첩자.","ability":"뛰어난 마법약·마법 지식, 두뇌폐쇄술·사념술, 박쥐처럼 날아다니는 마법.","note":"어린 시절 릴리 포터를 사랑했고, 그 약속 하나로 볼드모트 곁에서 해리를 지켰다. 7권에서 볼드모트에게 살해된다.","wiki":"https://ko.wikipedia.org/wiki/%EC%84%B8%EB%B2%A0%EB%A3%A8%EC%8A%A4_%EC%8A%A4%EB%84%A4%EC%9D%B4%ED%94%84"},{"id":"slughorn","ko":"호러스 슬러그혼","en":"Horace Slughorn","alias":"슬러그혼 교수","alt":["Horace Slughorn"],"fac":"slytherin","role":"슬리데린 원장 · 마법약 교수 · 슬러그 클럽","appears":"6~7권","sym":"🧪","blurb":"6권에 복귀한 마법약 교수. 유망한 제자를 모아 ‘슬러그 클럽’을 만든다.","ability":"뛰어난 마법약 실력과 인맥.","note":"6권에서 해리가 진짜 기억을 얻어낼 때까지 질질 끌다 결국 넘겨준다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"salazar","ko":"살라자르 슬리데린","en":"Salazar Slytherin","alias":"슬리데린 창시자","alt":["Salazar Slytherin"],"fac":"slytherin","role":"호그와트 4대 창시자 · 슬리데린 창시자","appears":"2권·7권 회상","sym":"🐍","blurb":"호그와트를 세운 4대 창시자 중 하나. 순혈만 받겠다며 학교를 떠났다.","ability":"파셀텅과 결투·어둠의 마법, 뱀의 언어.","note":"비밀의 방을 만들어 바실리스크를 두었고, 자신과 가장 비슷한 후계자를 기다렸다(톰 리들=볼드모트).","wiki":"https://ko.wikipedia.org/wiki/%EC%82%B4%EB%9D%BC%EC%9E%90%EB%A5%B4_%EC%8A%AC%EB%A6%AC%EB%8D%B0%EB%A6%B0"},{"id":"narcissa","ko":"나시사 말포이","en":"Narcissa Malfoy","alias":"나시사","alt":["Narcissa","블랙 가문"],"fac":"slytherin","role":"슬리데린 출신 · 루시우스의 아내 · 드레이코의 어머니","appears":"6~7권","sym":"👑","blurb":"말포이 가문의 어머니이자 벨라트릭스의 여동생. 아들을 지키기 위해 거짓말을 한다.","ability":"블랙 가문의 기품과 사교술.","note":"7권 금지된 숲에서 “죽었다”고 거짓 보고해 해리를 살려 냈다.","wiki":"https://ko.wikipedia.org/wiki/%EB%82%98%EC%8B%9C%EC%82%AC_%EB%A7%90%ED%8F%AC%EC%9D%B4"},{"id":"luna","ko":"루나 러브굿","en":"Luna Lovegood","alias":"루나","alt":["Luna","러브굿"],"fac":"ravenclaw","role":"래번클로 · 《파격》 기자 제노필리우스의 딸","appears":"5~7권","sym":"🌙","blurb":"남다른 시각과 느긋한 성격의 래번클로 친구. 생물 ‘스너카크’를 믿는다.","ability":"사람을 꿰뚫어 보는 관찰력과 강한 정신력. 패트로누스는 토끼.","note":"7권 말포이 저택에서 해리를 알아보고도 모른 척 해리를 지켜 줬다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A3%A8%EB%82%98_%EB%9F%AC%EB%B8%8C%EA%B5%BF"},{"id":"cho","ko":"초 챙","en":"Cho Chang","alias":"초","alt":["Cho"],"fac":"ravenclaw","role":"래번클로 · 퀴디치 추격자 · 해리의 첫 연인","appears":"4~5권","sym":"🕊","blurb":"4권에서 해리의 무도회 짝, 5권에서 해리와 사귀지만 세드릭의 죽음으로 흔들린다.","ability":"퀴디치 추격수 실력과 뛰어난 마법 실력.","note":"덤블도어의 군대에 참가하려다 해리와 다툰 뒤 한동안 멀어졌다가 5권 끝에서 화해한다.","wiki":"https://ko.wikipedia.org/wiki/%EC%B4%88_%EC%B1%99"},{"id":"flitwick","ko":"필리우스 플리트윅","en":"Filius Flitwick","alias":"플리트윅 교수","alt":["Filius Flitwick"],"fac":"ravenclaw","role":"래번클로 원장 · 주문학 교수 · 결투 챔피언","appears":"1~7권","sym":"🪄","blurb":"작은 체구의 주문학 교수. 래번클로의 원장이다.","ability":"뛰어난 주문 실력과 결투 솜씨(젊을 때 결투 챔피언).","note":"7권 호그와트 전투에서 교사들과 함께 싸웠다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"rowena","ko":"로웨나 래번클로","en":"Rowena Ravenclaw","alias":"래번클로 창시자","alt":["Rowena Ravenclaw"],"fac":"ravenclaw","role":"호그와트 4대 창시자 · 래번클로 창시자","appears":"2권·7권 회상","sym":"🦅","blurb":"호그와트 4대 창시자 중 하나. 지혜와 학구열을 중시했다.","ability":"뛰어난 지혜와 마법.","note":"딸 헬레나가 훔친 머리띠가 훗날 볼드모트의 호크룩스가 됐다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A1%9C%EC%9B%A8%EB%82%98_%EB%9E%98%EB%B2%88%ED%81%B4%EB%A1%9C"},{"id":"helena","ko":"헬레나 래번클로","en":"Helena Ravenclaw","alias":"회색의 숙녀","alt":["Helena Ravenclaw","회색의 숙녀"],"fac":"ravenclaw","role":"래번클로 유령 · 로웨나의 딸","appears":"7권 회상","sym":"👻","blurb":"래번클로의 유령 ‘회색의 숙녀’. 로웨나의 머리띠를 훔쳐 달아났다.","ability":"유령의 지식과 비밀.","note":"7권에서 해리에게 머리띠의 진실을 털어놓는다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"padma","ko":"파드마 파틸","en":"Padma Patil","alias":"파드마","alt":["Padma"],"fac":"ravenclaw","role":"래번클로 · 파르바티의 쌍둥이 자매","appears":"3~7권","sym":"🔮","blurb":"파르바티의 쌍둥이 자매이자 래번클로 학생.","ability":"점술과 학업.","note":"4권 크리스마스 무도회에서 론의 짝을 했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%8C%8C%EB%93%9C%EB%A7%88_%ED%8C%8C%ED%8B%B8"},{"id":"lockhart","ko":"길더로이 록하트","en":"Gilderoy Lockhart","alias":"록하트 교수","alt":["Gilderoy Lockhart"],"fac":"ravenclaw","role":"래번클로 출신 · 2권 어둠의 마법 방어술 교수","appears":"2권","sym":"🪞","blurb":"자기 자랑을 일삼은 베스트셀러 작가이자 2권 교수.","ability":"결투 클럽 경력(자칭)과 기억 주문.","note":"다른 마법사의 얘기를 훔쳐 책으로 냈으며, 기억 주문이 되돌아와 기억을 잃는다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"cedric","ko":"세드릭 디고리","en":"Cedric Diggory","alias":"세드릭","alt":["Cedric"],"fac":"hufflepuff","role":"후플푸프 · 퀴디치 추격자 · 트라이위저드 챔피언","appears":"3~4권","sym":"🏆","blurb":"존경받는 후플푸프 선배. 4권 트라이위저드 대회에서 해리와 함께 챔피언이 된다.","ability":"퀴디치 실력과 정직한 성품, 뛰어난 마법.","note":"4권 트라이위저드 최종 시험에서 해리와 함께 포트키에 닿지만, 볼드모트의 명령으로 죽는다.","wiki":"https://ko.wikipedia.org/wiki/%EC%84%B8%EB%93%9C%EB%A6%AD_%EB%94%94%EA%B3%A0%EB%A6%AC"},{"id":"tonks","ko":"님파도라 톤스","en":"Nymphadora Tonks","alias":"톤스","alt":["Tonks","님파도라"],"fac":"hufflepuff","role":"후플푸프 출신 · 오로라 · 피닉스 기사단","appears":"5~7권","sym":"🦎","blurb":"머리색을 마음대로 바꾸는 변신술사 오로라. 피닉스 기사단의 일원.","ability":"변신술(메타모포마구스)과 강한 전투 마법.","note":"리무스 루핀과 결혼해 아들 테디를 낳았고, 7권 호그와트 전투에서 전사한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"helga","ko":"헬가 후플푸프","en":"Helga Hufflepuff","alias":"후플푸프 창시자","alt":["Helga Hufflepuff"],"fac":"hufflepuff","role":"호그와트 4대 창시자 · 후플푸프 창시자","appears":"2권·4권 회상","sym":"🦡","blurb":"호그와트 4대 창시자 중 하나. 누구든 공평하게 받아들였다.","ability":"뛰어난 음식 마법과 공평함.","note":"후플푸프의 컵이 볼드모트의 호크룩스가 됐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%97%AC%EA%B0%80_%ED%9B%84%ED%94%8C%ED%91%B8%ED%94%84"},{"id":"sprout","ko":"포모나 스프라우트","en":"Pomona Sprout","alias":"스프라우트 교수","alt":["Pomona Sprout"],"fac":"hufflepuff","role":"후플푸프 원장 · 허브학 교수","appears":"1~7권","sym":"🌱","blurb":"온실을 지키는 허브학 교수. 후플푸프의 원장이다.","ability":"식물 마법과 허브학.","note":"7권 호그와트 전투에서 만드레이크 등 식물로 싸웠다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"hannah","ko":"한나 애벗","en":"Hannah Abbott","alias":"한나","alt":["Hannah"],"fac":"hufflepuff","role":"후플푸프 · 덤블도어의 군대","appears":"1~7권","sym":"🌼","blurb":"후플푸프 학생. 5권에서 덤블도어의 군대에 가입한다.","ability":"허브학과 마법 실력.","note":"에필로그에서 롱바텀 교수(네빌)와 결혼했다고 전한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"ernie","ko":"어니 맥밀런","en":"Ernie Macmillan","alias":"어니","alt":["Ernie"],"fac":"hufflepuff","role":"후플푸프 · 후플푸프 선배","appears":"2~7권","sym":"📜","blurb":"점잖은 말투의 후플푸프 학생.","ability":"마법 실력과 책임감.","note":"2권에서 해리를 의심했다가 화해하고, 5권에서 덤블도어의 군대에 가입한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"susan","ko":"수잔 본즈","en":"Susan Bones","alias":"수잔","alt":["Susan"],"fac":"hufflepuff","role":"후플푸프 · 아멜리아 본즈의 조카","appears":"1~5권","sym":"🌼","blurb":"후플푸프 학생. 마법부의 아멜리아 본즈의 조카다.","ability":"마법 실력.","note":"5권에서 덤블도어의 군대에 가입한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"dumbledore","ko":"알버스 덤블도어","en":"Albus Dumbledore","alias":"덤블도어 교장","alt":["Albus Dumbledore","덤블도어"],"fac":"order","role":"호그와트 교장 · 피닉스 기사단 창립자","appears":"1~7권","sym":"🧙","blurb":"볼드모트를 두려워하는 호그와트 교장. 마법계에서 가장 위대한 마법사로 꼽힌다.","ability":"불사조 포크스, 강력한 주문과 마법 지식, 덤블도어의 군대·피닉스 기사단을 이끈다. 죽음의 성물 중 ‘엘더 완드’의 주인이었다.","note":"6권 천문탑에서 스네이프의 손에 죽는다(스스로 꾸민 계획).","wiki":"https://ko.wikipedia.org/wiki/%EC%95%8C%EB%B2%84%EC%8A%A4_%EB%8D%A4%EB%B8%94%EB%8F%84%EC%96%B4"},{"id":"mcgonagall","ko":"미네르바 맥고나걸","en":"Minerva McGonagall","alias":"맥고나걸 교수","alt":["Minerva McGonagall"],"fac":"order","role":"그리핀도어 원장 · 변신술 교수 · 피닉스 기사단","appears":"1~7권","sym":"🐈","blurb":"엄격하지만 따뜻한 변신술 교수. 호그와트 부교장이자 피닉스 기사단원이다.","ability":"변신술의 대가(고양이로 변신), 강력한 마법과 결단력.","note":"7권에서 호그와트를 볼드모트에게 맞선다.","wiki":"https://ko.wikipedia.org/wiki/%EB%AF%B8%EB%84%A4%EB%A5%B4%EB%B0%94_%EB%A7%A5%EA%B3%A0%EB%82%98%EA%B1%B8"},{"id":"hagrid","ko":"루베우스 해그리드","en":"Rubeus Hagrid","alias":"해그리드","alt":["Rubeus Hagrid"],"fac":"order","role":"호그와트 사냥터지기 · 마법생물 애호가 · 피닉스 기사단","appears":"1~7권","sym":"🧔","blurb":"하프 자이언트 사냥터지기. 해리를 호그와트로 데려온 장본인이다.","ability":"거인의 힘과 마법생물 돌보기(노버타·벅비크·아라그크·플러피).","note":"7권에서 해리를 지키고 볼드모트와 맞선다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A3%A8%EB%B2%A0%EC%9A%B0%EC%8A%A4_%ED%95%B4%EA%B7%B8%EB%A6%AC%EB%93%9C"},{"id":"sirius","ko":"시리우스 블랙","en":"Sirius Black","alias":"대장발","alt":["Sirius Black","아즈카반 탈옥수"],"fac":"order","role":"그리핀도어 출신 · 해리의 대부 · 피닉스 기사단","appears":"3권 이후","sym":"🐕","blurb":"해리의 대부. 페티그루의 누명을 쓰고 아즈카반 12년을 보냈다.","ability":"변신술(개로 변신), 뛰어난 결투 실력과 비행 오토바이.","note":"5권 신비부 사건에서 벨라트릭스에게 밀려 아치문 너머로 떨어져 죽는다.","wiki":"https://ko.wikipedia.org/wiki/%EC%8B%9C%EB%A6%AC%EC%9A%B0%EC%8A%A4_%EB%B8%94%EB%9E%99"},{"id":"lupin","ko":"리무스 루핀","en":"Remus Lupin","alias":"루핀 교수","alt":["Remus Lupin","무니"],"fac":"order","role":"그리핀도어 출신 · 3권 어둠의 마법 방어술 교수 · 늑대인간 · 피닉스 기사단","appears":"3권 이후","sym":"🐺","blurb":"해리의 아버지 세대 친구. 늑대인간이지만 학생들에게 친절한 교수다.","ability":"뛰어난 마법 지식과 전투 실력, 변신술.","note":"톤스와 결혼했고, 7권 호그와트 전투에서 전사한다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A6%AC%EB%AC%B4%EC%8A%A4_%EB%A3%A8%ED%95%80"},{"id":"james","ko":"제임스 포터","en":"James Potter","alias":"프롱스","alt":["James Potter","프롱스"],"fac":"order","role":"그리핀도어 출신 · 해리의 아버지 · 피닉스 기사단","appears":"3권·7권 회상","sym":"🦌","blurb":"해리의 아버지. 호그와트에서 ‘머라우더스’ 일원으로 활약했고, 해리와 똑 닮은 얼굴이었다.","ability":"변신술(사슴으로 변신), 뛰어난 비행과 결투.","note":"1981년 10월 31일 고드릭스 할로우에서 릴리·해리를 지키려다 볼드모트에게 죽는다.","wiki":"https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%9E%84%EC%8A%A4_%ED%8F%AC%ED%84%B0"},{"id":"lily","ko":"릴리 포터","en":"Lily Potter","alias":"릴리","alt":["Lily Potter","릴리 에번스"],"fac":"order","role":"그리핀도어 출신 · 해리의 어머니 · 스네이프의 첫사랑","appears":"3권·7권 회상","sym":"🌷","blurb":"해리의 어머니. 머글 출신으로 뛰어난 마녀였다.","ability":"뛰어난 주문·마법약 실력, 희생으로 해리를 지켰다.","note":"1981년 고드릭스 할로우에서 해리를 지키며 볼드모트에게 죽는다. 그 희생이 해리를 살렸다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A6%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0"},{"id":"moody","ko":"알라스터 무디","en":"Alastor Moody","alias":"매드아이 무디","alt":["Alastor Moody","매드아이"],"fac":"order","role":"오로라 · 피닉스 기사단","appears":"4~7권","sym":"🪝","blurb":"‘눈알굴리기’로 불리는 베테랑 오로라. 4권에서는 바티 크라우치 주니어가 변장한 가짜였다.","ability":"강력한 결투 실력과 끈질긴 생존력, 보안에 대한 집착.","note":"7권 ‘일곱 명의 해리 구조 작전’에서 추격을 막다 전사한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"kingsley","ko":"킹슬리 셰클볼트","en":"Kingsley Shacklebolt","alias":"킹슬리","alt":["Kingsley"],"fac":"order","role":"오로라 · 피닉스 기사단 · 훗날 마법부 장관","appears":"5~7권","sym":"🏛","blurb":"차분하고 강한 오로라. 피닉스 기사단의 핵심 전력이다.","ability":"뛰어난 전투 마법과 리더십.","note":"에필로그에서 마법부 장관이 된다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"aberforth","ko":"애버포스 덤블도어","en":"Aberforth Dumbledore","alias":"애버포스","alt":["Aberforth Dumbledore"],"fac":"order","role":"알버스 덤블도어의 동생 · ‘엉뚱한 돼지’ 주인 · 피닉스 기사단","appears":"5·7권","sym":"🐐","blurb":"호그스미드에서 ‘엉뚱한 돼지’ 여관을 운영하는 알버스의 동생.","ability":"결투 실력과 염소 사육.","note":"7권에서 해리 일행을 숨겨 주고 호그와트 전투에 참전한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"figg","ko":"아라벨라 피그","en":"Arabella Figg","alias":"피그 부인","alt":["Arabella Figg"],"fac":"order","role":"머글 이웃 · 피닉스 기사단 · 스쿼브","appears":"1·5권","sym":"🐈","blurb":"해리의 이웃 할머니. 해리를 지켜보는 스쿼브(마법사 집안 출신이지만 마법을 쓰지 못함).","ability":"고양이 돌보기와 기다림.","note":"5권에서 해리가 디멘터에게 공격받았을 때 증인으로 나섰다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"molly","ko":"몰리 위즐리","en":"Molly Weasley","alias":"몰리","alt":["Molly Weasley","위즐리 엄마"],"fac":"order","role":"피닉스 기사단 · 위즐리 가문의 어머니","appears":"1~7권","sym":"🧶","blurb":"위즐리 가문의 대가족을 돌보는 어머니. 해리를 친아들처럼 챙긴다.","ability":"뛰어난 주부 마법과 돌보는 마음.","note":"7권 호그와트 전투에서 벨라트릭스를 꺾는다.","wiki":"https://ko.wikipedia.org/wiki/%EB%AA%B0%EB%A6%AC_%EC%9C%84%EC%A6%90%EB%A6%AC"},{"id":"arthur","ko":"아서 위즐리","en":"Arthur Weasley","alias":"아서","alt":["Arthur Weasley"],"fac":"order","role":"마법부 · 피닉스 기사단 · 위즐리 가문의 아버지","appears":"1~7권","sym":"🔌","blurb":"머글 물건을 좋아하는 위즐리 가문의 아버지. 마법부에서 근무한다.","ability":"머글 물건을 다루는 재주와 아들들에게 물려준 용기.","note":"7권에서 볼드모트 일파의 공격을 받지만 살아남는다.","wiki":"https://ko.wikipedia.org/wiki/%EC%95%84%EC%84%9C_%EC%9C%84%EC%A6%90%EB%A6%AC"},{"id":"bill","ko":"빌 위즐리","en":"Bill Weasley","alias":"빌","alt":["Bill Weasley"],"fac":"order","role":"위즐리 장남 · 그링고츠 저주해제사 · 피닉스 기사단","appears":"4~7권","sym":"💍","blurb":"위즐리 장남으로 그링고츠 은행의 저주해제사. 플뢰르와 결혼한다.","ability":"저주 해제와 고고학 지식.","note":"6권에서 늑대인간에게 물려 얼굴에 상처를 입었고, 7권에서 셸 코티지로 해리 일행을 숨겨 준다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B9%8C_%EC%9C%84%EC%A6%90%EB%A6%AC"},{"id":"fleur","ko":"플뢰르 델라쿠르","en":"Fleur Delacour","alias":"플뢰르","alt":["Fleur Delacour","보바통"],"fac":"order","role":"보바통 출신 · 트라이위저드 챔피언 · 빌의 아내","appears":"4~7권","sym":"🌹","blurb":"프랑스 마법학교 보바통의 챔피언. 빌 위즐리와 결혼해 피닉스 기사단에 합류한다.","ability":"뛰어난 마법 실력과 프랑스어.","note":"7권에서 셸 코티지에 해리 일행을 숨겨 줬다.","wiki":"https://ko.wikipedia.org/wiki/%ED%94%8C%EB%A2%B0%EB%A5%B4_%EB%8D%B8%EB%9D%BC%EC%BF%A0%EB%A5%B4"},{"id":"voldemort","ko":"볼드모트","en":"Lord Voldemort","alias":"톰 리들","alt":["Voldemort","톰 리들","어둠의 군주"],"fac":"deatheaters","role":"죽음을 먹는 자의 수장 · 최후의 적","appears":"1~7권","sym":"🐍","blurb":"마법계를 공포에 몰아넣은 어둠의 군주. 톰 마볼로 리들의 이름을 바꾼 인물.","ability":"파셀텅, 강력한 어둠의 마법과 7개의 호크룩스로 죽음을 피했다.","note":"7권에서 해리에게 패해 스스로의 저주에 맞아 소멸한다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B3%BC%EB%93%9C%EB%AA%A8%ED%8A%B8"},{"id":"bellatrix","ko":"벨라트릭스 레스트레인지","en":"Bellatrix Lestrange","alias":"벨라트릭스","alt":["Bellatrix","미친 벨라트릭스"],"fac":"deatheaters","role":"죽음을 먹는 자 · 블랙 가문 · 볼드모트의 최측근","appears":"4~7권","sym":"🗡","blurb":"볼드모트에게 광적으로 충성하는 마녀. 아즈카반에서 탈옥한 뒤 최전방에서 활약한다.","ability":"강력한 어둠의 마법과 결투 실력, 무모한 공격.","note":"7권에서 몰리 위즐리에게 꺾인다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B2%A8%EB%9D%BC%ED%8A%B8%EB%A6%AD%EC%8A%A4_%EB%A0%88%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%EC%A7%80"},{"id":"lucius","ko":"루시우스 말포이","en":"Lucius Malfoy","alias":"루시우스","alt":["Lucius Malfoy"],"fac":"deatheaters","role":"죽음을 먹는 자 · 말포이 가문 · 마법부 로비","appears":"1~7권","sym":"🪄","blurb":"드레이코의 아버지. 순혈 가문의 권세를 믿으며 볼드모트에게 협력한다.","ability":"권력과 재력, 어둠의 마법 금지 물품 거래.","note":"2권에서 톰 리들의 일기장을 해리에게 흘려보낸 장본인. 6권 이후 볼드모트에게 실망하고 겁에 질린다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A3%A8%EC%8B%9C%EC%9A%B0%EC%8A%A4_%EB%A7%90%ED%8F%AC%EC%9D%B4"},{"id":"crouchjr","ko":"바티 크라우치 주니어","en":"Barty Crouch Jr.","alias":"크라우치 주니어","alt":["Barty Crouch Jr."],"fac":"deatheaters","role":"죽음을 먹는 자 · 4권에서 무디로 변장","appears":"4권·6권","sym":"🎭","blurb":"볼드모트에게 가장 충성스러운 추종자 중 하나. 4권에서 무디 교수로 변장해 해리를 속였다.","ability":"변신술, 강력한 어둠의 마법.","note":"4권에서 무디로 변장해 트라이위저드 대회를 조종했고, 발각 뒤 디멘터의 키스를 받는다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B0%94%ED%8B%B0_%ED%81%AC%EB%9D%BC%EC%9A%B0%EC%B9%98_%EC%A3%BC%EB%8B%88%EC%96%B4"},{"id":"pettigrew","ko":"피터 페티그루","en":"Peter Pettigrew","alias":"웜테일","alt":["Peter Pettigrew","웜테일"],"fac":"deatheaters","role":"그리핀도어 출신 · 머라우더스 · 배신자","appears":"3~7권","sym":"🐀","blurb":"제임스·시리우스·루핀의 친구였으나 볼드모트에게 포터 가족을 팔아넘긴 배신자.","ability":"변신술(쥐로 변신), 아첨과 잔꾀.","note":"3권에서 누명을 벗기고 도망쳤고, 7권 말포이 저택에서 해리에게 은혜를 갚으려다 자신의 은제 손에 목이 졸려 죽는다.","wiki":"https://ko.wikipedia.org/wiki/%ED%94%BC%ED%84%B0_%ED%8E%98%ED%8B%B0%EA%B7%B8%EB%A3%A8"},{"id":"yaxley","ko":"야크슬리","en":"Yaxley","alias":"야크슬리","alt":["Yaxley"],"fac":"deatheaters","role":"죽음을 먹는 자 · 마법부 침투","appears":"6~7권","sym":"💼","blurb":"마법부에 침투해 영향력을 넓힌 죽음을 먹는 자.","ability":"교활함과 마법부 내부 조종.","note":"7권에서 마법부를 장악하는 데 앞장선다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"dolohov","ko":"안토닌 도로호프","en":"Antonin Dolohov","alias":"도로호프","alt":["Antonin Dolohov"],"fac":"deatheaters","role":"죽음을 먹는 자 · 아즈카반 탈옥수","appears":"5~7권","sym":"🩸","blurb":"강력한 어둠의 마법을 쓰는 죽음을 먹는 자.","ability":"강력한 저주 마법.","note":"5권 신비부에서 해리 일행을 습격했고, 7권 호그와트 전투에도 참전한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"macnair","ko":"왈든 맥네어","en":"Walden Macnair","alias":"맥네어","alt":["Walden Macnair"],"fac":"deatheaters","role":"죽음을 먹는 자 · 마법부 신비동물 처형인","appears":"3~7권","sym":"🪓","blurb":"마법부에서 위험한 생물을 처형하는 일을 하던 죽음을 먹는 자.","ability":"근력과 처형용 도끼.","note":"3권에서 벅비크의 처형을 맡았고, 7권 호그와트 전투에 참전했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"carrows","ko":"카로 남매","en":"Amycus and Alecto Carrow","alias":"카로 남매","alt":["Amycus Carrow","Alecto Carrow"],"fac":"deatheaters","role":"죽음을 먹는 자 · 7권 호그와트 교사","appears":"6~7권","sym":"🖤","blurb":"7권에서 호그와트를 장악한 뒤 각각 어둠의 마법과 머글학을 맡은 남매.","ability":"잔인한 어둠의 마법.","note":"7권 호그와트 전투에서 해리 일행과 맞선다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"rookwood","ko":"오거스터스 루크우드","en":"Augustus Rookwood","alias":"루크우드","alt":["Augustus Rookwood"],"fac":"deatheaters","role":"죽음을 먹는 자 · 마법부 신비부의 spy","appears":"4~7권","sym":"🕵️","blurb":"마법부 신비부에 잠입해 있던 죽음을 먹는 자.","ability":"마법부 내부 정보와 어둠의 마법.","note":"7권에서 마법부 침공에 관여했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"karkaroff","ko":"이고르 카르카로프","en":"Igor Karkaroff","alias":"카르카로프","alt":["Igor Karkaroff"],"fac":"deatheaters","role":"전직 죽음을 먹는 자 · 더름스트랑 교장","appears":"4권·6권","sym":"🐍","blurb":"과거 죽음을 먹는 자였으나 배신하고 더름스트랑 마법학교 교장이 됐다.","ability":"어둠의 마법 지식과 비겁한 생존술.","note":"4권에서 어둠의 표식이 되살아난 것을 보고 도망쳤고, 6권에서 죽은 채 발견된다.","wiki":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EA%B3%A0%EB%A5%B4_%EC%B9%B4%EB%A5%B4%EC%B9%B4%EB%A1%9C%ED%94%84"},{"id":"fudge","ko":"코넬리우스 퍼지","en":"Cornelius Fudge","alias":"퍼지 장관","alt":["Cornelius Fudge"],"fac":"ministry","role":"마법부 장관(1~5권)","appears":"1~5권","sym":"🎩","blurb":"겉모습과 여론을 중시한 마법부 장관. 볼드모트의 부활을 부정한다.","ability":"정치적 말재주와 여론 몰이.","note":"5권에서 해리와 덤블도어를 공격하다 6권에서 경질된다.","wiki":"https://ko.wikipedia.org/wiki/%EC%BD%94%EB%84%AC%EB%A6%AC%EC%9A%B0%EC%8A%A4_%ED%8D%BC%EC%A7%80"},{"id":"umbridge","ko":"돌로레스 엄브리지","en":"Dolores Umbridge","alias":"엄브리지 교수","alt":["Dolores Umbridge"],"fac":"ministry","role":"마법부 차관보 → 5권 호그와트 교수 · 최고조사관","appears":"5~7권","sym":"🐸","blurb":"분홍색 옷을 즐겨 입는 마법부 관료. 5권에서 호그와트를 장악한다.","ability":"잔혹한 ‘피의 펜’과 학교 통제, 규율을 빌미로 한 처벌.","note":"7권에서 마법부가 장악된 뒤 ‘머글 태생 등록법’으로 머글 출신 마법사를 박해한다.","wiki":"https://ko.wikipedia.org/wiki/%EB%8F%8C%EB%A1%9C%EB%A0%88%EC%8A%A4_%EC%97%84%EB%B8%8C%EB%A6%AC%EC%A7%80"},{"id":"scrimgeour","ko":"루퍼스 스크림저","en":"Rufus Scrimgeour","alias":"스크림저 장관","alt":["Rufus Scrimgeour"],"fac":"ministry","role":"마법부 장관(6~7권) · 전 오로라","appears":"6~7권","sym":"🦁","blurb":"퍼지의 뒤를 이어 장관이 된 전직 오로라. 강한 태도를 취하지만 볼드모트를 막지 못한다.","ability":"오로라로서의 전투 능력과 정치적 결단.","note":"7권에서 마법부가 넘어간 뒤 고문을 견디다 살해된다.","wiki":"https://ko.wikipedia.org/wiki/%EB%A3%A8%ED%8D%BC%EC%8A%A4_%EC%8A%A4%ED%81%AC%EB%A6%BC%EC%A0%80"},{"id":"crouchsr","ko":"바티 크라우치 시니어","en":"Bartemius Crouch Sr.","alias":"크라우치 시니어","alt":["Bartemius Crouch Sr."],"fac":"ministry","role":"마법부 고위 관료 · 4권 트라이위저드 대회 주관","appears":"4권·6권","sym":"⚖️","blurb":"냉정한 법 집행으로 이름을 떨친 마법부 고위 관료. 아들 크라우치 주니어를 탈옥시켜 숨겨 두었다.","ability":"법률 지식과 철저한 규율.","note":"4권에서 아들의 정체를 숨기려다 발각되고, 곧 살해당한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"amos","ko":"아모스 디고리","en":"Amos Diggory","alias":"아모스","alt":["Amos Diggory"],"fac":"ministry","role":"마법부 신비동물 관리사 · 세드릭의 아버지","appears":"4권·7권","sym":"🦡","blurb":"세드릭의 아버지로 마법부에서 근무한다.","ability":"신비동물 지식.","note":"7권에서 ‘일곱 명의 해리 구조 작전’에 참여했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"amelia","ko":"아멜리아 본즈","en":"Amelia Bones","alias":"아멜리아","alt":["Amelia Bones"],"fac":"ministry","role":"마법부 마법집행부 장관","appears":"5~6권","sym":"⚖️","blurb":"공정하고 강단 있는 마법집행부 장관. 수잔 본즈의 고모다.","ability":"법률과 결단력.","note":"6권에서 볼드모트에게 살해당한다(마법부 발표).","wiki":"https://ko.wikipedia.org/wiki/%EC%95%84%EB%A9%9C%EB%A6%AC%EC%95%84_%EB%B3%B8%EC%A6%88"},{"id":"bagman","ko":"루도 배그먼","en":"Ludo Bagman","alias":"배그먼","alt":["Ludo Bagman"],"fac":"ministry","role":"마법부 마법게임체육부 장관 · 전 퀴디치 선수","appears":"4권","sym":"🏅","blurb":"4권에서 트라이위저드 대회를 주관한 명랑한 관료. 도박 빚에 시달린다.","ability":"전 퀴디치 타격수로서의 실력과 말솜씨.","note":"4권에서 고블린과의 도박 빚 때문에 도망쳤다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"thicknesse","ko":"피우스 티크니스","en":"Pius Thicknesse","alias":"티크니스 장관","alt":["Pius Thicknesse"],"fac":"ministry","role":"마법부 장관(7권) · 최면에 걸린 꼭두각시","appears":"7권","sym":"🏛","blurb":"7권에서 볼드모트가 장관으로 앉힌 인물. 임페리우스 저주에 조종당했다.","ability":"마법 실력과 충성(강제된).","note":"7권에서 마법부를 장악한 볼드모트 정권의 얼굴이 됐다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"vernon","ko":"버논 더즐리","en":"Vernon Dursley","alias":"버논 이모부","alt":["Vernon Dursley"],"fac":"others","role":"머글 · 더즐리 가문 · 해리의 이모부","appears":"1~7권","sym":"👔","blurb":"해리를 키운 머글 이모부. 드릴 회사 ‘그러닝스’의 사장이다.","ability":"고집과 정원 가꾸기.","note":"7권에서 해리를 안전한 곳으로 옮기는 데 협조한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"petunia","ko":"페투니아 더즐리","en":"Petunia Dursley","alias":"페투니아 이모","alt":["Petunia Dursley"],"fac":"others","role":"머글 · 릴리 포터의 언니 · 해리의 이모","appears":"1~7권","sym":"🌼","blurb":"릴리의 언니. 질투와 원망 속에 해리를 키웠다.","ability":"집안 살림과 머글 생활.","note":"7권에서 해리를 보내며 덤블도어가 릴리의 희생을 기억해 해리를 맡겼음을 알게 된다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"dudley","ko":"다들리 더즐리","en":"Dudley Dursley","alias":"다들리","alt":["Dudley Dursley"],"fac":"others","role":"머글 · 더즐리 가문의 아들","appears":"1~7권","sym":"🍰","blurb":"해리를 괴롭힌 사촌. 5권에서 디멘터에게 습격당한 뒤 조금 태도가 바뀐다.","ability":"권투와 둔한 체격.","note":"7권에서 해리에게 처음으로 ‘고맙다’는 말을 건넨다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"marge","ko":"마지 더즐리","en":"Marge Dursley","alias":"마지 이모","alt":["Marge Dursley"],"fac":"others","role":"머글 · 버논의 누나 · 개 사육사","appears":"3권","sym":"🐕","blurb":"버논의 누나로, 해리의 부모를 모욕하는 것을 즐기는 인물.","ability":"불독 사육.","note":"3권에서 해리가 분노해 그녀를 풍선처럼 부풀려 버렸다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"dobby","ko":"도비","en":"Dobby","alias":"자유로운 집요정","alt":["Dobby"],"fac":"others","role":"말포이 가문의 집요정 → 자유의 몸","appears":"2~7권","sym":"🧦","blurb":"말포이 가문의 집요정이었다가 해리에게 풀려난 집요정.","ability":"집요정 마법과 순간이동, 해리를 지키는 용기.","note":"7권 말포이 저택에서 해리를 구하다 벨라트릭스의 칼에 맞아 죽는다.","wiki":"https://ko.wikipedia.org/wiki/%EB%8F%84%EB%B9%84"},{"id":"kreacher","ko":"크리처","en":"Kreacher","alias":"블랙 가문의 집요정","alt":["Kreacher"],"fac":"others","role":"블랙 가문의 집요정 · 그리몰드 광장 12번지","appears":"5~7권","sym":"🕯","blurb":"블랙 가문을 섬긴 늙은 집요정. 처음에는 해리에게 적대적이다.","ability":"집요정 마법, 블랙 가문의 비밀.","note":"7권에서 레귤러스가 메달리언 호크룩스를 크리처에게 맡겼음이 밝혀진다.","wiki":"https://ko.wikipedia.org/wiki/%ED%81%AC%EB%A6%AC%EC%B2%98"},{"id":"griphook","ko":"그립훅","en":"Griphook","alias":"그립훅","alt":["Griphook"],"fac":"others","role":"그링고츠 은행 고블린","appears":"7권 (1권에서 이름 언급)","sym":"🪙","blurb":"그링고츠 은행에서 일하는 고블린. 7권에서 해리 일행을 도와 벨라트릭스의 금고에 들어가게 한다.","ability":"금고 보안 지식.","note":"7권에서 금고에 들어간 뒤 해리 일행을 배신하고 검을 들고 사라진다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"nagini","ko":"나가이니","en":"Nagini","alias":"나가이니","alt":["Nagini"],"fac":"others","role":"볼드모트의 뱀 · 호크룩스","appears":"4~7권","sym":"🐍","blurb":"볼드모트가 데리고 다니는 거대한 뱀. 호크룩스의 하나다.","ability":"맹독과 거대한 몸, 파셀텅.","note":"7권에서 네빌 롱바텀이 그리핀도르의 검으로 베어 호크룩스를 없앤다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"aragog","ko":"아라그크","en":"Aragog","alias":"아라그크","alt":["Aragog"],"fac":"others","role":"금지된 숲의 거미 무리 우두머리","appears":"2·6권","sym":"🕷","blurb":"해그리드가 어릴 때 키운 거대한 거미. 금지된 숲의 거미 무리를 이끈다.","ability":"거미줄과 무리 지휘.","note":"2권 비밀의 방에서 해리 일행을 구해 주고, 6권에서 죽는다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"buckbeak","ko":"벅비크","en":"Buckbeak","alias":"히포그리프","alt":["Buckbeak","히포그리프"],"fac":"others","role":"히포그리프 · 해그리드의 반려","appears":"3~6권","sym":"🦅","blurb":"독수리 머리와 말 몸을 가진 히포그리프. 해그리드가 돌본다.","ability":"비행과 충성.","note":"3권에서 처형 위기를 넘기고 시리우스의 도주를 도왔다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"crookshanks","ko":"크룩섕크","en":"Crookshanks","alias":"크룩섕크","alt":["Crookshanks"],"fac":"others","role":"험신돌이 고양이 · 헤르미온느의 반려","appears":"3~7권","sym":"🐈‍⬛","blurb":"헤르미온느가 데려온 페르시안 혼혈 고양이.","ability":"영민함과 직감.","note":"3권에서 페티그루(스캐버스)의 정체를 눈치챘다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"hedwig","ko":"헤드위그","en":"Hedwig","alias":"헤드위그","alt":["Hedwig"],"fac":"others","role":"해리의 올빼미","appears":"1~7권","sym":"🦉","blurb":"해그리드가 해리에게 생일 선물로 준 흰 올빼미.","ability":"편지 배달과 날개.","note":"7권 ‘일곱 명의 해리 구조 작전’에서 죽는다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"fawkes","ko":"포크스","en":"Fawkes","alias":"포크스","alt":["Fawkes"],"fac":"others","role":"덤블도어의 불사조","appears":"2·4~6권","sym":"🔥","blurb":"덤블도어의 불사조. 죽어도 다시 태어난다.","ability":"눈물의 치유, 불꽃 순간이동, 충성.","note":"2권에서 해리를 치유했고, 5권 신비부 사건과 6권 장례식에도 등장한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"fluffy","ko":"플러피","en":"Fluffy","alias":"플러피","alt":["Fluffy"],"fac":"others","role":"세 머리 개 · 1권 마법사의 돌 수호자","appears":"1권","sym":"🐶","blurb":"마법사의 돌을 지키던 세 머리 달린 거대한 개. 음악을 들으면 잠든다.","ability":"세 개의 머리와 거대한 힘.","note":"1권에서 마법사의 돌을 지키는 첫 관문을 담당했다.","wiki":"https://ko.wikipedia.org/wiki/%ED%94%8C%EB%9F%AC%ED%94%BC"},{"id":"ollivander","ko":"개릭 올리반더","en":"Garrick Ollivander","alias":"올리반더","alt":["Garrick Ollivander","올리반더"],"fac":"others","role":"다이애건 앨리의 지팡이 제작자","appears":"1·4·6~7권","sym":"🪄","blurb":"다이애건 앨리에서 지팡이를 만드는 장인. 해리의 지팡이도 그가 만들었다.","ability":"지팡이에 대한 깊은 지식(지팡이의 코어·균형).","note":"7권에서 볼드모트에게 붙잡혀 지팡이의 비밀을 추궁당한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"rita","ko":"리타 스키터","en":"Rita Skeeter","alias":"리타 스키터","alt":["Rita Skeeter"],"fac":"others","role":"《일간 예언자》 기자 · 딱정벌레 애니마구스","appears":"4~5권","sym":"🪶","blurb":"과장 보도를 일삼는 기자. 딱정벌레로 변해 몰래 취재한다.","ability":"딱정벌레 변신(애니마구스), 빠른 글쓰기.","note":"5권에서 헤르미온느에게 약점을 잡혀 협박당한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"xenophilius","ko":"제노필리우스 러브굿","en":"Xenophilius Lovegood","alias":"제노필리우스","alt":["Xenophilius Lovegood"],"fac":"others","role":"《파격》 잡지 발행인 · 루나의 아버지","appears":"7권","sym":"📰","blurb":"루나의 아버지이자 기이한 잡지 《파격》의 발행인.","ability":"죽음의 성물 전설에 대한 지식.","note":"7권에서 루나를 되찾으려 해리 일행을 볼드모트 일파에게 넘기려 한다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"maxime","ko":"막심 부인","en":"Olympe Maxime","alias":"막심 부인","alt":["Olympe Maxime"],"fac":"others","role":"보바통 마법학교 교장 · 하프 자이언트","appears":"4권","sym":"👩‍🎤","blurb":"프랑스 마법학교 보바통의 교장. 해그리드와 마음이 통하는 하프 자이언트.","ability":"뛰어난 마법과 리더십.","note":"4권 트라이위저드 대회에 보바통 학생들을 이끌고 왔다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"krum","ko":"빅터 크룸","en":"Viktor Krum","alias":"빅터 크룸","alt":["Viktor Krum","크룸"],"fac":"others","role":"더름스트랑 챔피언 · 불가리아 국가대표 퀴디치 추격자","appears":"4권","sym":"🧹","blurb":"불가리아 국가대표 퀴디치 추격자이자 더름스트랑 학생. 4권 트라이위저드 챔피언.","ability":"뛰어난 비행과 전투 마법.","note":"4권 크리스마스 무도회에서 헤르미온느의 짝을 했다.","wiki":"https://ko.wikipedia.org/wiki/%EB%B9%85%ED%84%B0_%ED%81%AC%EB%A3%B8"},{"id":"myrtle","ko":"울보 머틀","en":"Moaning Myrtle","alias":"울보 머틀","alt":["Myrtle Warren","머틀"],"fac":"others","role":"래번클로 출신 유령 · 2권 비밀의 방의 희생자","appears":"2권·4권","sym":"😭","blurb":"여자 화장실에 사는 울보 유령. 50년 전 비밀의 방에서 바실리스크에게 죽었다.","ability":"유령의 지식과 엿보기.","note":"2권에서 해리 일행에게 비밀의 방의 단서를 준다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"nick","ko":"거의 목 없는 닉","en":"Nearly Headless Nick","alias":"닉 경","alt":["Nearly Headless Nick","닉"],"fac":"others","role":"그리핀도어 유령 · 니콜라스 드 밈지포핑턴 경","appears":"1~7권","sym":"👻","blurb":"그리핀도어의 유령. 목이 ‘거의’ 잘려 있어 목을 완전히 자르지 못했다.","ability":"유령의 지식과 사교술.","note":"7권에서 해리를 그리핀도어 휴게실로 이끈다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"peeves","ko":"피브스","en":"Peeves","alias":"피브스","alt":["Peeves"],"fac":"others","role":"호그와트의 장난꾸러기 폴터가이스트","appears":"1~7권","sym":"😜","blurb":"호그와트에 떠도는 장난꾸러기 유령. 규칙을 깨고 교사들을 괴롭힌다.","ability":"물건을 던지고 비웃는 장난.","note":"7권 호그와트 전투에서 학생들 편에 서서 볼드모트 일파에게 물건을 던졌다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"grindelwald","ko":"겔러트 그린델왈드","en":"Gellert Grindelwald","alias":"그린델왈드","alt":["Gellert Grindelwald"],"fac":"others","role":"어둠의 마법사 · 덤블도어의 옛 친구","appears":"7권","sym":"⚡","blurb":"젊은 덤블도어의 친구이자 위험한 어둠의 마법사. ‘죽음의 성물’을 찾아 헤맸다.","ability":"강력한 어둠의 마법, 엘더 완드를 가졌던 인물.","note":"7권 뉘르멘가르드 감옥에서 해리 일행에게 죽음의 성물의 진실을 말해 준다.","wiki":"https://ko.wikipedia.org/wiki/%EA%B2%94%EB%9F%AC%ED%8A%B8_%EA%B7%B8%EB%A6%B0%EB%8D%B8%EC%99%88%EB%93%9C"},{"id":"ariana","ko":"아리애나 덤블도어","en":"Ariana Dumbledore","alias":"아리애나","alt":["Ariana Dumbledore"],"fac":"others","role":"덤블도어의 여동생","appears":"7권 회상","sym":"🕊","blurb":"어린 시절 머글 소년들에게 상처받아 마법이 폭주하는 아이가 된 덤블도어의 여동생.","ability":"폭주하는 마법.","note":"가족 다툼 중에 퍼져 나온 저주에 맞아 죽었다고 전해진다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"},{"id":"flamel","ko":"니콜라스 플라멜","en":"Nicolas Flamel","alias":"플라멜","alt":["Nicolas Flamel"],"fac":"others","role":"현자의 돌 제작자 · 덤블도어의 친구","appears":"1권","sym":"⚗️","blurb":"마법사의 돌(현자의 돌)을 만든 유일한 제작자.","ability":"연금술.","note":"1권에서 마법사의 돌이 파괴된 뒤 600여 년을 살고 죽음을 맞았다고 전한다.","wiki":"https://ko.wikipedia.org/wiki/%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%8A%A4_%ED%94%8C%EB%9D%BC%EB%A9%9C"},{"id":"merope","ko":"메로페 골런트","en":"Merope Gaunt","alias":"메로페","alt":["Merope Gaunt"],"fac":"others","role":"볼드모트의 어머니 · 골런트 가문","appears":"6권 회상","sym":"🕯","blurb":"볼드모트(톰 리들)의 어머니. 슬리데린의 후손 골런트 가문의 딸.","ability":"약한 마법 실력과 사랑의 물약.","note":"톰 리들 시니어가 그녀를 버린 뒤, 아들 톰을 낳고 곧 세상을 떠났다.","wiki":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"}];
+const RELS = [["harry","ron","ally","절친","1권 트롤 사건을 함께 겪으며 가장 친한 친구가 됐다.","p7"],["harry","hermione","ally","절친","1권 트롤 사건 이후 가장 든든한 동료가 됐다.","p7"],["ron","hermione","romance","연인 → 부부","6~7권에서 가까워지고, 에필로그에서 결혼해 로즈·휴고를 낳는다.","p27"],["harry","ginny","romance","연인 → 부부","6권에서 사귀고, 에필로그에서 결혼해 세 아이를 낳는다.","p27"],["harry","dumbledore","mentor","스승·멘토","덤블도어가 해리를 이끌고 볼드모트에 맞설 힘을 길러 준다.",""],["harry","sirius","family","대부·대자","시리우스는 해리의 대부이자 아버지의 절친이다.","p9"],["harry","james","family","부자","제임스 포터는 해리의 아버지다.","p3"],["harry","lily","family","모자","릴리 포터는 해리의 어머니로, 해리를 지키려 희생했다.","p3"],["james","lily","romance","부부","제임스와 릴리는 해리의 부모다.",""],["harry","snape","rival","오해와 보호","스네이프는 해리를 싫어했지만 릴리와의 약속으로 끝까지 지켰다.",""],["harry","voldemort","rival","숙적","예언이 해리와 볼드모트를 묶어 두었다.","p2"],["harry","draco","rival","라이벌","1권 첫 만남부터 티격태격한 호그와트의 라이벌.","p6"],["harry","lupin","mentor","스승·아버지의 친구","3권 교수로 해리에게 수호마법을 가르쳤다.","p9"],["harry","hagrid","ally","친구","해그리드가 해리를 호그와트로 데려온 뒤 계속 곁을 지켰다.","p5"],["harry","hedwig","ally","반려 올빼미","해그리드가 해리에게 선물한 흰 올빼미.","p5"],["harry","neville","ally","동료","1학년부터 같은 편이었고, 7권에서는 네빌이 볼드모트에 맞서 해리를 도왔다.",""],["harry","luna","ally","친구","5권 이후 친구가 된 래번클로 동료.","p16"],["harry","cho","romance","첫 연인","5권에서 해리와 사귀지만 세드릭의 죽음으로 어긋났다.","p18"],["harry","cedric","ally","트라이위저드 동료","4권 트라이위저드 대회의 호그와트 챔피언 동료.","p12"],["harry","moody","mentor","교수","4권의 무디는 크라우치 주니어가 변장한 것이었다.","p12"],["harry","dobby","ally","은인","도비가 2권과 7권에서 해리를 구했다.","p8"],["harry","kreacher","rival","집요정","처음에는 적대적이었으나, 7권에서 크리처가 해리를 따랐다.",""],["harry","vernon","family","이모부","해리를 키운 머글 이모부.","p4"],["harry","petunia","family","이모","해리를 키운 머글 이모.","p4"],["harry","dudley","family","사촌","해리를 괴롭힌 머글 사촌.","p4"],["harry","fawkes","ally","은인","2권에서 포크스의 눈물이 해리의 상처를 치유했다.","p10"],["harry","ollivander","ally","지팡이 장인","해리의 지팡이를 만든 장인.","p6"],["harry","griphook","ally","협력","7권에서 그립훅이 해리 일행을 벨라트릭스의 금고에 데려갔다.","p24"],["harry","xenophilius","ally","루나의 아버지","7권에서 죽음의 성물 이야기를 들려줬다.","p24"],["harry","rita","rival","기자","4~5권에서 해리를 곤란하게 만든 기자.","p12"],["harry","umbridge","rival","5권 대립","5권에서 엄브리지가 해리를 처벌하고 덤블도어의 군대를 탄압했다.","p18"],["harry","fudge","rival","5권 대립","5권에서 퍼지가 해리를 ‘정신이상’으로 몰았다.","p18"],["harry","scrimgeour","rival","7권 대립","7권에서 스크림저가 해리를 이용하려 했다.","p24"],["harry","molly","ally","가족 같은 사이","몰리가 해리를 친아들처럼 챙겼다.",""],["harry","arthur","ally","가족 같은 사이","아서와 위즐리 가족이 해리를 가족처럼 맞았다.",""],["harry","bellatrix","rival","숙적","벨라트릭스가 시리우스를 죽였다.","p19"],["harry","pettigrew","rival","배신자","페티그루가 해리의 부모를 볼드모트에게 팔았다.","p9"],["harry","dean","ally","같은 방 친구","그리핀도어 같은 방 친구.",""],["harry","seamus","ally","같은 방 친구","그리핀도어 같은 방 친구.",""],["harry","parvati","romance","무도회 짝","4권 크리스마스 무도회에서 해리의 짝을 했다.","p12"],["harry","fred","ally","친구","장난꾸러기 쌍둥이 형제와 친구.",""],["harry","george","ally","친구","장난꾸러기 쌍둥이 형제와 친구.",""],["harry","kingsley","ally","기사단","피닉스 기사단의 핵심 전력.","p18"],["harry","tonks","ally","기사단","피닉스 기사단원.","p18"],["harry","krum","ally","챔피언 동료","4권 트라이위저드 대회에서 만난 챔피언.","p12"],["harry","fleur","ally","챔피언 동료","4권 트라이위저드 대회에서 만난 챔피언.","p12"],["ron","ginny","family","남매","론과 지니는 남매다.",""],["ron","fred","family","형제","론과 프레드는 형제다.",""],["ron","george","family","형제","론과 조지는 형제다.",""],["ron","percy","family","형제","론과 퍼시는 형제다.",""],["ron","molly","family","모자","몰리는 론의 어머니다.",""],["ron","arthur","family","부자","아서는 론의 아버지다.",""],["ron","bill","family","형제","론과 빌은 형제다.",""],["ron","pettigrew","rival","쥐 스캐버스","페티그루가 12년간 쥐 ‘스캐버스’로 론 곁에 있었다.","p9"],["ron","lavender","romance","6권 연인","6권에서 론과 라벤더가 잠시 사귄다.","p21"],["ron","padma","romance","무도회 짝","4권 크리스마스 무도회에서 론의 짝을 했다.","p12"],["ron","hagrid","ally","친구","해그리드와 친한 친구.",""],["hermione","lavender","rival","6권 질투","라벤더와 론의 사귐으로 사이가 틀어졌다.","p21"],["hermione","rita","rival","협박","5권에서 헤르미온느가 리타의 약점을 잡아 협박했다.","p18"],["hermione","krum","romance","4권 무도회 짝","4권 크리스마스 무도회에서 크룸의 짝을 했다.","p12"],["hermione","mcgonagall","mentor","총애","맥고나걸이 헤르미온느의 재능을 아꼈다.",""],["hermione","crookshanks","ally","반려 고양이","헤르미온느가 데려온 고양이.","p9"],["hermione","umbridge","rival","5권 대립","엄브리지와 정면으로 맞섰다.","p18"],["hermione","dumbledore","ally","덤블도어의 신뢰","덤블도어가 헤르미온느를 신뢰했다.",""],["hermione","bellatrix","rival","고문","벨라트릭스가 말포이 저택에서 헤르미온느를 고문했다.","p24"],["hermione","dolohov","rival","5권 저주","5권 신비부에서 도로호프의 저주를 맞았다.","p18"],["hermione","luna","ally","친구","덤블도어의 군대에서 가까워진 친구.","p16"],["hermione","fleur","ally","시누이·며느리","처음엔 서먹했지만 7권에서 가까워졌다.","p24"],["hermione","snape","rival","6권 다툼","6권에서 스네이프와 자주 부딪혔다.","p21"],["ginny","fred","family","남매","지니와 프레드는 남매다.",""],["ginny","george","family","남매","지니와 조지는 남매다.",""],["ginny","molly","family","모녀","몰리는 지니의 어머니다.",""],["ginny","arthur","family","부녀","아서는 지니의 아버지다.",""],["ginny","hermione","ally","친구","지니와 헤르미온느는 친구다.",""],["ginny","dean","romance","6권 짝","딘은 6권에서 지니와 잠시 사귔다.","p21"],["ginny","oliver","ally","퀴디치","올리버 뒤를 이어 그리핀도어 퀴디치 추격자가 됐다.",""],["ginny","neville","ally","동료","덤블도어의 군대 동료.","p16"],["fred","george","family","쌍둥이 형제","프레드와 조지는 쌍둥이 형제다.",""],["fred","molly","family","모자","몰리는 프레드의 어머니다.",""],["george","molly","family","모자","몰리는 조지의 어머니다.",""],["fred","percy","family","형제","프레드와 퍼시는 형제다.",""],["percy","molly","family","모자","몰리는 퍼시의 어머니다.",""],["percy","arthur","family","부자","아서는 퍼시의 아버지다.",""],["percy","fudge","ally","상사·편애","퍼지가 퍼시를 곁에 두고 총애했다.","p18"],["percy","crouchsr","ally","상사","4권에서 크라우치 시니어 밑에서 일했다.","p12"],["percy","umbridge","ally","5권 보좌","5권에서 엄브리지의 마법부 정책을 보좌했다.","p18"],["seamus","dean","ally","룸메이트","그리핀도어 같은 방 친구.",""],["seamus","neville","ally","룸메이트","그리핀도어 같은 방 친구.",""],["parvati","padma","family","쌍둥이 자매","파르바티와 파드마는 쌍둥이 자매다.",""],["parvati","lavender","ally","친구","그리핀도어 친구.",""],["oliver","mcgonagall","ally","그리핀도어 감독","맥고나걸이 퀴디치 팀을 지도했다.",""],["oliver","katie","ally","퀴디치","그리핀도어 퀴디치 팀 동료.",""],["colin","harry","ally","열혈 팬","해리를 동경하는 후배.",""],["colin","ginny","ally","후배","그리핀도어 후배.",""],["katie","harry","ally","퀴디치 동료","그리핀도어 퀴디치 팀 동료.",""],["godric","harry","ally","후계자","해리가 그리핀도어의 검을 뽑아 썼다.","p8"],["godric","salazar","rival","창시자 간의 대립","순혈 문제로 살라자르가 학교를 떠났다.","p10"],["godric","rowena","ally","창시자","호그와트 4대 창시자 동료.",""],["godric","helga","ally","창시자","호그와트 4대 창시자 동료.",""],["draco","lucius","family","부자","루시우스는 드레이코의 아버지다.",""],["draco","narcissa","family","모자","나시사는 드레이코의 어머니다.",""],["lucius","narcissa","romance","부부","루시우스와 나시사는 부부다.",""],["draco","snape","mentor","교수·후원","스네이프가 슬리데린 원장으로서 드레이코를 후원했다.","p21"],["draco","crabbe","ally","친구","드레이코를 따라다니는 친구.",""],["draco","goyle","ally","친구","드레이코를 따라다니는 친구.",""],["crabbe","goyle","ally","친구","함께 다니는 친구.",""],["draco","pansy","romance","6권 연인","6권에서 판스와 가깝게 지냈다.","p21"],["draco","voldemort","rival","임무","6권에서 볼드모트에게 임무를 받아 겁에 질렸다.","p22"],["draco","dumbledore","rival","천문탑","6권에서 드레이코는 덤블도어를 죽이지 못했다.","p22"],["draco","bellatrix","family","이모","벨라트릭스는 나시사의 언니이자 드레이코의 이모.",""],["narcissa","bellatrix","family","자매","나시사와 벨라트릭스는 자매다.",""],["narcissa","voldemort","rival","거짓 보고","7권에서 나시사가 거짓 보고로 볼드모트를 속였다.","p25"],["narcissa","snape","ally","약속","7권에서 스네이프가 해리를 지키는 약속을 나시사와 이었다.",""],["regulus","sirius","family","형제","레귤러스는 시리우스의 동생이다.",""],["regulus","kreacher","ally","주인·집요정","레귤러스가 크리처에게 메달리언 호크룩스를 맡겼다.","p24"],["regulus","voldemort","rival","배신","레귤러스가 볼드모트의 호크룩스를 빼돌렸다.","p24"],["snape","lily","romance","첫사랑","스네이프는 평생 릴리를 사랑했다.","p25"],["snape","james","rival","학창 시절 원수","학창 시절 제임스와 스네이프는 서로 미워했다.",""],["snape","sirius","rival","서로 미워함","스네이프와 시리우스는 서로를 극도로 경계했다.",""],["snape","dumbledore","ally","이중첩자 약속","릴리를 살리지 못한 죄책감으로 덤블도어의 편에 섰다.",""],["snape","voldemort","ally","이중첩자","볼드모트의 신뢰를 얻어 내부에서 정보를 빼냈다.","p22"],["snape","mcgonagall","ally","동료 교수","호그와트 동료 교수.",""],["snape","umbridge","rival","5권 대립","엄브리지가 스네이프를 시험하고 견제했다.","p18"],["snape","lupin","rival","늑대인간 비밀","스네이프가 루핀의 비밀을 폭로하려 했다.","p9"],["snape","slughorn","ally","동료 교수","호그와트 동료 교수.",""],["slughorn","harry","mentor","교수","6권에서 해리를 ‘슬러그 클럽’에 들였다.","p21"],["slughorn","voldemort","ally","옛 스승과 제자","톰 리들 시절 그를 제자로 두었다.","p21"],["slughorn","lily","ally","총애한 제자","릴리를 가장 아낀 제자로 기억했다.","p25"],["slughorn","mcgonagall","ally","동료 교수","호그와트 동료 교수.",""],["salazar","voldemort","family","후손","볼드모트는 슬리데린의 후손이다.","p8"],["salazar","rowena","ally","창시자","호그와트 4대 창시자 동료.",""],["salazar","helga","ally","창시자","호그와트 4대 창시자 동료.",""],["luna","xenophilius","family","부녀","제노필리우스는 루나의 아버지다.","p24"],["luna","ginny","ally","친구","덤블도어의 군대 친구.","p16"],["luna","neville","ally","친구","5권 이후 가까워진 친구.","p16"],["cho","cedric","romance","4권 연인","초 챙은 세드릭의 무도회 짝이었다.","p12"],["cho","padma","ally","친구","래번클로 친구.",""],["cho","hermione","rival","오해","5권에서 초 챙이 헤르미온느를 오해했다.",""],["flitwick","mcgonagall","ally","동료 교수","호그와트 동료 교수.",""],["rowena","helena","family","모녀","헬레나는 로웨나의 딸이다.","p24"],["helena","voldemort","rival","머리띠","볼드모트가 헬레나의 머리띠를 호크룩스로 삼았다.","p24"],["helena","harry","ally","7권 조언","7권에서 해리에게 머리띠의 진실을 말해 줬다.","p25"],["helena","nick","ally","호그와트 유령들","호그와트의 유령 동료.",""],["lockhart","harry","rival","2권 교수","2권에서 해리를 곤란하게 한 교수.","p8"],["lockhart","snape","ally","동료 교수","호그와트 동료 교수.",""],["lockhart","dumbledore","ally","발탁","덤블도어가 록하트를 교수로 초빙했다.","p8"],["cedric","amos","family","부자","아모스는 세드릭의 아버지다.","p12"],["cedric","voldemort","rival","최종 시험","4권 최종 시험에서 볼드모트의 명령으로 죽었다.","p14"],["cedric","sprout","ally","교수·제자","후플푸프 원장과 제자.",""],["cedric","helga","ally","후플푸프의 계승","세드릭은 후플푸프의 자랑이었다.",""],["tonks","lupin","romance","부부","톤스와 루핀은 7권에서 결혼해 아들 테디를 낳았다.","p25"],["tonks","sirius","family","친척","톤스는 시리우스의 친척이다.",""],["tonks","moody","ally","오로라 동료","오로라 동료.",""],["tonks","kingsley","ally","오로라 동료","오로라 동료.",""],["tonks","bellatrix","rival","이모이자 적","벨라트릭스는 톤스의 이모이면서 볼드모트 편에 섰다.",""],["tonks","molly","ally","시어머니·며느리","몰리는 톤스를 며느리로 아꼈다.","p25"],["helga","sprout","ally","후플푸프의 계승","스프라우트가 후플푸프의 전통을 이었다.",""],["sprout","neville","mentor","허브학","스프라우트가 네빌의 허브학 재능을 키웠다.",""],["sprout","mcgonagall","ally","동료 교수","호그와트 동료 교수.",""],["hannah","neville","romance","에필로그 결혼","에필로그에서 네빌과 결혼한 것으로 전해진다.","p27"],["hannah","susan","ally","친구","후플푸프 친구.",""],["hannah","ernie","ally","친구","후플푸프 친구.",""],["ernie","susan","ally","친구","후플푸프 친구.",""],["susan","amelia","family","고모·조카","아멜리아 본즈는 수잔의 고모다.",""],["dumbledore","mcgonagall","ally","부교장·동료","맥고나걸은 덤블도어의 오랜 동료다.",""],["dumbledore","voldemort","rival","숙적","볼드모트가 두려워한 유일한 마법사였다.",""],["dumbledore","grindelwald","rival","옛 친구 → 적","젊은 시절 친구였으나 서로 다른 길을 걸었다.","p25"],["dumbledore","aberforth","family","형제","애버포스는 덤블도어의 동생이다.","p26"],["dumbledore","ariana","family","오빠·여동생","아리애나는 덤블도어의 여동생이다.","p26"],["dumbledore","moody","ally","친구","오랜 친구이자 기사단원.",""],["dumbledore","sirius","ally","기사단","피닉스 기사단의 핵심.",""],["dumbledore","lupin","ally","기사단","루핀을 교수로 초빙했다.","p9"],["dumbledore","james","ally","기사단","제임스는 1차 기사단원이었다.",""],["dumbledore","lily","ally","기사단","릴리도 1차 기사단원이었다.",""],["dumbledore","fawkes","ally","반려 불사조","포크스는 덤블도어의 불사조다.","p10"],["dumbledore","hagrid","ally","신뢰","해그리드에게 중요한 일을 맡겼다.",""],["dumbledore","slughorn","ally","동료 교수","호그와트 동료 교수.",""],["dumbledore","flamel","ally","친구","니콜라스 플라멜은 덤블도어의 오랜 친구다.","p10"],["dumbledore","fudge","rival","정치 대립","5권에서 퍼지가 덤블도어를 공격했다.","p18"],["dumbledore","umbridge","rival","5권 대립","5권에서 엄브리지와 정면으로 맞섰다.","p18"],["dumbledore","figg","ally","기사단","피그 부인은 해리를 지켜보는 기사단원이다.",""],["dumbledore","kingsley","ally","기사단","피닉스 기사단원.",""],["dumbledore","molly","ally","기사단","위즐리 가문은 기사단의 요충지였다.",""],["dumbledore","arthur","ally","기사단","아서는 기사단원이다.",""],["dumbledore","bill","ally","기사단","빌은 기사단원이다.",""],["dumbledore","fleur","ally","기사단","플뢰르는 기사단원이다.",""],["dumbledore","ollivander","ally","지팡이의 비밀","덤블도어는 엘더 완드를 다뤘고, 올리반더는 그 비밀을 알고 있었다.",""],["mcgonagall","harry","mentor","변신술 교수·그리핀도어 원장","해리의 그리핀도어 원장이자 변신술 교수.",""],["mcgonagall","umbridge","rival","5권 대립","엄브리지와 학교 운영을 두고 대립했다.","p18"],["mcgonagall","hagrid","ally","동료 교수","호그와트 동료 교수.",""],["mcgonagall","carrows","rival","7권 대립","7권에서 카로 남매와 맞섰다.","p25"],["mcgonagall","peeves","rival","장난","피브스가 맥고나걸을 괴롭힌다.",""],["hagrid","hermione","ally","친구","해그리드와 친한 친구.",""],["hagrid","maxime","romance","연인","해그리드와 막심 부인은 가까운 사이였다.","p12"],["hagrid","buckbeak","ally","반려","해그리드가 키운 히포그리프.","p9"],["hagrid","aragog","ally","키운 거미","해그리드가 어릴 때 키운 거미.","p8"],["hagrid","fluffy","ally","반려","해그리드가 기른 세 머리 개.","p10"],["hagrid","umbridge","rival","5권 대립","엄브리지가 해그리드를 공격했다.","p18"],["hagrid","vernon","ally","해리 데려오기","해그리드가 해리를 더즐리 집에서 데려왔다.","p5"],["hagrid","hedwig","ally","선물","해그리드가 해리에게 헤드위그를 선물했다.","p5"],["sirius","james","ally","평생의 친구","시리우스와 제임스는 평생의 친구다.",""],["sirius","lupin","ally","머라우더스","머라우더스의 두 친구.",""],["sirius","pettigrew","rival","배신","페티그루의 누명을 쓰고 아즈카반에 갇혔다.","p9"],["sirius","bellatrix","family","사촌","벨라트릭스는 시리우스의 사촌이다.",""],["sirius","bellatrix","rival","원수","벨라트릭스가 시리우스를 죽였다.","p19"],["sirius","molly","ally","기사단","피닉스 기사단 동료.",""],["sirius","moody","ally","기사단","피닉스 기사단 동료.",""],["sirius","kreacher","rival","집요정","크리처가 시리우스를 싫어했다.",""],["sirius","buckbeak","ally","도주","벅비크가 시리우스의 탈출을 도왔다.","p11"],["sirius","crookshanks","ally","3권","크룩섕크가 시리우스와 함께 페티그루를 지켜봤다.","p9"],["lupin","james","ally","머라우더스","머라우더스의 친구.",""],["lupin","pettigrew","rival","배신","페티그루의 배신으로 루핀의 삶이 무너졌다.","p9"],["lupin","moody","ally","기사단","피닉스 기사단 동료.",""],["lupin","bill","ally","기사단","피닉스 기사단 동료.",""],["lupin","hermione","mentor","교수","3권의 어둠의 마법 방어술 교수.","p9"],["james","pettigrew","ally","머라우더스","머라우더스의 일원.",""],["james","pettigrew","rival","배신","페티그루가 제임스 일가를 볼드모트에게 팔았다.","p3"],["james","voldemort","rival","원수","1981년 볼드모트에게 살해됐다.","p3"],["lily","petunia","family","자매","페투니아는 릴리의 언니다.",""],["lily","voldemort","rival","희생","해리를 지키려다 볼드모트에게 죽었다.","p3"],["moody","kingsley","ally","오로라 동료","오로라 동료.",""],["moody","crouchjr","rival","변장·감금","4권에서 크라우치 주니어가 무디를 감금하고 변장했다.","p12"],["moody","voldemort","rival","숙적","볼드모트 일파를 쫓는 베테랑 오로라.",""],["kingsley","umbridge","rival","5권 대립","5권에서 엄브리지와 맞섰다.","p18"],["kingsley","arthur","ally","기사단","피닉스 기사단 동료.",""],["aberforth","ariana","family","오빠·여동생","애버포스는 아리애나의 오빠다.","p26"],["aberforth","grindelwald","rival","아리애나의 죽음","아리애나의 죽음에 그린델왈드가 얽혀 있다.","p26"],["aberforth","harry","ally","7권 도움","7권에서 해리 일행을 숨겨 주고 호그와트 전투에 참전했다.","p25"],["figg","harry","ally","이웃","해리를 지켜본 머글 이웃.","p18"],["molly","arthur","romance","부부","몰리와 아서는 위즐리 가문의 부부다.",""],["molly","bill","family","모자","몰리는 빌의 어머니다.",""],["molly","bellatrix","rival","7권 결전","7권 호그와트 전투에서 벨라트릭스를 꺾었다.","p25"],["molly","hermione","ally","며느리","몰리는 헤르미온느를 며느리로 맞았다.","p27"],["molly","fleur","ally","며느리","몰리는 플뢰르를 며느리로 맞았다.","p24"],["arthur","lucius","rival","2권 말다툼","2권에서 아서와 루시우스가 몸싸움을 벌였다.","p8"],["bill","fleur","romance","부부","빌과 플뢰르는 6~7권에서 결혼한다.","p24"],["bill","arthur","family","부자","아서는 빌의 아버지다.",""],["bill","griphook","ally","그링고츠 동료","빌은 그링고츠의 저주해제사다.",""],["fleur","maxime","ally","보바통 교장","막심 부인은 보바통의 교장이다.","p12"],["fleur","krum","ally","챔피언 동료","4권 트라이위저드 챔피언.","p12"],["voldemort","bellatrix","ally","최측근","벨라트릭스는 볼드모트의 최측근이다.",""],["voldemort","lucius","ally","추종자","루시우스는 볼드모트의 추종자다.",""],["voldemort","pettigrew","ally","하수인","페티그루가 볼드모트의 부활을 도왔다.","p14"],["voldemort","crouchjr","ally","충성스러운 추종자","크라우치 주니어가 4권에서 볼드모트의 부활을 꾸몄다.","p14"],["voldemort","nagini","ally","반려 호크룩스","나가이니는 볼드모트의 호크룩스다.","p24"],["voldemort","yaxley","ally","마법부 침투","야크슬리가 마법부 장악을 도왔다.","p24"],["voldemort","dolohov","ally","추종자","도로호프는 아즈카반을 탈옥한 죽음을 먹는 자다.",""],["voldemort","macnair","ally","추종자","맥네어는 마법부에 잠입한 죽음을 먹는 자다.",""],["voldemort","carrows","ally","7권 호그와트","카로 남매가 7권에서 호그와트를 장악했다.","p24"],["voldemort","rookwood","ally","추종자","루크우드는 신비부에 잠입한 죽음을 먹는 자다.",""],["voldemort","karkaroff","rival","배신자","카르카로프는 재판에서 동료를 밀고했다.","p12"],["voldemort","merope","family","모자","메로페는 볼드모트의 어머니다.","p22"],["voldemort","umbridge","ally","7권 협력","7권에서 엄브리지가 볼드모트 정권에 협력했다.","p24"],["bellatrix","dobby","rival","도비를 죽였다","벨라트릭스가 도비에게 칼을 던져 죽였다.","p24"],["bellatrix","griphook","rival","금고","벨라트릭스의 금고에 해리 일행이 침입했다.","p24"],["lucius","harry","rival","2권 일기장","루시우스가 톰 리들의 일기장을 해리에게 흘려보냈다.","p8"],["lucius","snape","ally","동료 죽먹자","스네이프와 루시우스는 같은 편으로 알려져 있었다.",""],["lucius","dobby","rival","주인·집요정","도비는 루시우스의 집요정이었다.","p8"],["lucius","fudge","ally","뇌물","루시우스가 퍼지에게 뇌물을 줬다.","p8"],["crouchjr","crouchsr","family","부자","크라우치 주니어는 크라우치 시니어의 아들이다.","p14"],["crouchjr","dumbledore","rival","4권 속임","크라우치 주니어가 덤블도어를 속였다.","p14"],["crouchjr","harry","rival","4권","크라우치 주니어가 무디로 변장해 해리를 최종 시험으로 이끌었다.","p14"],["pettigrew","crookshanks","rival","정체를 눈치챔","크룩섕크가 페티그루의 정체를 눈치챘다.","p9"],["yaxley","thicknesse","ally","마법부 침투","7권에서 야크슬리와 피우스 티크니스가 마법부를 장악했다.","p24"],["yaxley","umbridge","ally","7권 마법부","7권에서 마법부 정권 아래 함께 움직였다.","p24"],["macnair","buckbeak","rival","처형 집행인","3권에서 맥네어가 벅비크의 처형을 맡았다.","p11"],["macnair","fudge","ally","마법부","맥네어는 마법부 처형 집행인이다.","p11"],["carrows","neville","rival","7권","카로 남매가 7권에서 네빌을 벌했다.","p24"],["karkaroff","dumbledore","ally","4권 심사위원","4권 트라이위저드 대회 심사위원.","p12"],["karkaroff","maxime","ally","교장 동료","막심 부인과 함께 심사위원으로 참석했다.","p12"],["karkaroff","krum","ally","교장·제자","크룸은 더름스트랑 학생이다.","p12"],["karkaroff","snape","rival","서로 의심","카르카로프와 스네이프는 전직 죽먹자 동료로 서로 경계했다.","p12"],["fudge","umbridge","ally","차관보·발탁","퍼지가 엄브리지를 차관보이자 호그와트 조사관으로 보냈다.","p18"],["fudge","scrimgeour","rival","후임","스크림저가 퍼지의 뒤를 이어 장관이 됐다.","p21"],["umbridge","thicknesse","ally","7권 마법부","7권 마법부 정권에서 함께 움직였다.","p24"],["scrimgeour","voldemort","rival","7권","스크림저는 볼드모트에게 고문당하다 살해됐다.","p24"],["scrimgeour","thicknesse","rival","후임","7권에서 피우스 티크니스가 장관이 됐다.","p24"],["scrimgeour","kingsley","ally","오로라","킹슬리는 오로라로 스크림저 밑에서 일했다.",""],["crouchsr","dumbledore","ally","4권 주관","4권 트라이위저드 대회를 주관했다.","p12"],["amos","harry","ally","7권 구조 작전","7권 ‘일곱 명의 해리 구조 작전’에 참여했다.","p24"],["amos","kingsley","ally","기사단","피닉스 기사단에 협력했다.","p24"],["amelia","fudge","ally","마법부","아멜리아는 마법집행부 장관이었다.","p18"],["amelia","voldemort","rival","살해","6권에서 볼드모트에게 살해당했다.","p21"],["amelia","kingsley","ally","마법부 동료","마법부 동료.",""],["bagman","krum","ally","퀴디치·심사위원","루도 배그먼은 전 퀴디치 선수이자 심사위원이었다.","p12"],["bagman","arthur","ally","마법부 동료","마법부 동료.",""],["bagman","dumbledore","ally","4권 심사위원","4권 트라이위저드 대회 심사위원.","p12"],["bagman","fudge","ally","마법부","마법부 동료.",""],["bagman","rita","ally","기자","리타가 배그먼의 도박 빚을 취재했다.","p12"],["thicknesse","voldemort","ally","꼭두각시","임페리우스 저주에 조종당한 장관.","p24"],["vernon","petunia","romance","부부","버논과 페투니아는 부부다.",""],["vernon","dudley","family","부자","다들리는 버논의 아들이다.",""],["vernon","marge","family","남매","마지는 버논의 누나다.",""],["vernon","hagrid","rival","해리 데려감","해그리드가 해리를 데려가자 화를 냈다.","p5"],["petunia","dudley","family","모자","다들리는 페투니아의 아들이다.",""],["marge","harry","rival","모욕","마지가 해리의 부모를 모욕해 해리가 분노했다.","p9"],["dobby","kreacher","rival","집요정","크리처와 도비는 서로 싫어했다.",""],["dobby","aberforth","ally","7권","도비가 애버포스의 도움으로 해리를 구했다.","p24"],["kreacher","harry","ally","주인·해리","7권에서 크리처가 해리를 따르게 됐다.","p24"],["griphook","ollivander","ally","포로","7권에서 그립훅과 올리반더가 말포이 저택에 함께 갇혀 있었다.","p24"],["nagini","neville","rival","호크룩스","7권에서 네빌이 나가이니를 베어 호크룩스를 없앴다.","p25"],["nagini","arthur","rival","5권 습격","5권에서 나가이니가 아서를 습격했다.","p18"],["aragog","harry","ally","2권 은인","2권에서 아라그크가 해리 일행을 놓아주었다.","p8"],["buckbeak","harry","ally","3권","벅비크가 해리와 헤르미온느를 태워 갔다.","p11"],["fawkes","voldemort","rival","5권 신비부","포크스가 볼드모트의 저주를 막았다.","p19"],["fluffy","dumbledore","ally","돌 수호","마법사의 돌을 지키는 첫 관문이었다.","p10"],["ollivander","voldemort","rival","7권 납치","7권에서 볼드모트에게 납치돼 지팡이의 비밀을 추궁당했다.","p24"],["rita","krum","rival","4권 기사","리타가 헤르미온느와 크룸의 사이를 과장 보도했다.","p12"],["xenophilius","dumbledore","ally","성물 전설","제노필리우스는 죽음의 성물 전설을 믿었다.","p24"],["maxime","krum","ally","4권 심사위원","4권 트라이위저드 대회에서 함께 심사했다.","p12"],["myrtle","harry","ally","2권 조언","2권에서 해리에게 비밀의 방의 단서를 줬다.","p8"],["myrtle","ron","ally","2권 조언","머틀의 이야기가 비밀의 방 단서가 됐다.","p8"],["myrtle","voldemort","rival","50년 전 비밀의 방","머틀은 톰 리들의 바실리스크에게 죽었다.","p8"],["peeves","umbridge","rival","5권 대립","피브스가 엄브리지를 괴롭혔다.","p18"],["peeves","dumbledore","ally","호그와트","피브스는 호그와트의 폴터가이스트다.",""],["grindelwald","harry","ally","7권 진실","그린델왈드가 7권에서 죽음의 성물의 진실을 말해 줬다.","p24"],["grindelwald","voldemort","rival","엘더 완드","볼드모트가 그린델왈드에게 엘더 완드를 추궁했다.","p24"],["grindelwald","ariana","rival","비극","아리애나의 죽음에 그린델왈드가 얽혀 있다.","p26"],["flamel","harry","ally","1권","니콜라스 플라멜의 마법사의 돌이 1권의 핵심이다.","p10"],["flamel","voldemort","rival","마법사의 돌","볼드모트가 마법사의 돌을 노렸다.","p10"],["merope","salazar","family","후손","메로페는 슬리데린의 후손 골런트 가문 출신이다.","p1"],["petunia","snape","ally","어린 시절 이웃","페투니아와 릴리는 스네이프와 같은 동네에서 자랐다.",""],["hermione","sprout","ally","허브학","스프라우트의 허브학 수업을 들었다.",""],["ron","dumbledore","ally","교장","덤블도어는 론에게 ‘전달자’를 맡겼다.","p24"]];
+const EVENTS = [{"id":"p1","year":"배경","era":"배경·제1차 전쟁","title":"볼드모트의 부상과 제1차 마법전쟁","sum":"톰 리들(볼드모트)이 호크룩스로 죽음을 피하고, 마법계를 공포로 몰아넣은 제1차 전쟁이 시작됐다.","bg":"고아원 출신 톰 마볼로 리들은 호그와트 슬리데린에서 두각을 드러냈다. 졸업 뒤 ‘볼드모트’로 이름을 바꾸고, 순혈 우월주의와 공포로 추종자를 모았다.","flow":"볼드모트는 7개의 호크룩스를 만들어 목숨을 나눠 두었고, 죽음을 먹는 자들을 이끌어 머글·머글 출신 마법사를 박해했다. 덤블도어가 이끄는 피닉스 기사단이 맞섰다.","result":"제1차 전쟁은 1981년 볼드모트가 해리에게 저주를 되돌려 받고 소멸할 때까지 이어졌다.","note":"호크룩스 7개는 일기장, 반지, 나가이니, 메달리언 목걸이, 컵, 머리띠, 그리고 해리 자신이었다.","people":["voldemort","dumbledore","merope","salazar","james","lily","sirius","lupin","pettigrew","snape"],"links":[{"t":"볼드모트 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%B3%BC%EB%93%9C%EB%AA%A8%ED%8A%B8"},{"t":"호크룩스 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%98%B8%ED%81%AC%EB%A3%A9%EC%8A%A4"}]},{"id":"p2","year":"1980","era":"배경·제1차 전쟁","title":"예언과 포터 가족의 은신","sum":"시빌 트릴로니의 예언이 해리와 볼드모트를 운명처럼 묶었다.","bg":"1980년 덤블도어의 면접을 앞둔 시빌 트릴로니가 “7월 말에 태어날 아이가 볼드모트를 꺾을 것이다”라고 예언했다.","flow":"예언의 조건(7월 말생, 부모가 볼드모트에게 세 번 도전한 가문)에 해리와 네빌이 모두 해당했다. 볼드모트는 해리를 지목했고, 포터 가족은 ‘충실한 비밀 유지자’ 아래 고드릭스 할로우에 숨었다.","result":"은신의 비밀 유지자가 페티그루로 바뀌면서 가족의 위치가 볼드모트에게 새어 나갔다.","note":"예언의 전문은 5권 신비부에서 확인된다.","people":["harry","voldemort","dumbledore","james","lily","pettigrew","neville"],"links":[{"t":"해리 포터 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0"},{"t":"시빌 트릴로니 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%9D%98_%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC_%EB%AA%A9%EB%A1%9D"}]},{"id":"p3","year":"1981.10.31","era":"배경·제1차 전쟁","title":"고드릭스 할로우의 비극","sum":"볼드모트가 포터 가족을 습격해 제임스와 릴리가 죽고, 해리는 살아남았다.","bg":"페티그루가 밝힌 비밀 유지자 정보로 볼드모트가 고드릭스 할로우의 포터 집을 찾았다.","flow":"제임스가 먼저 쓰러졌고, 릴리는 해리를 지키려 몸을 던지며 “해리를 해치지 마세요”라고 빌었다. 볼드모트의 죽음의 저주가 릴리의 희생을 관통하지 못하고 해리에게 되돌아가 볼드모트는 소멸했다.","result":"해리는 이마에 번개 모양 흉터만 남고 살아남아 ‘살아남은 아이’가 됐다. 릴리의 희생은 해리에게 강력한 보호를 남겼다.","note":"예언의 ‘7월 말생’ 아이가 해리였고, 네빌은 그 예언이 가리킬 수 있었던 또 다른 아이였다.","people":["harry","voldemort","james","lily","pettigrew","sirius","dumbledore"],"links":[{"t":"해리 포터 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0"},{"t":"릴리 포터 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A6%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0"}]},{"id":"p4","year":"1981.11.1","era":"배경·제1차 전쟁","title":"해리, 더즐리 집에 맡겨지다","sum":"덤블도어와 해그리드가 해리를 머글 이모 페투니아의 집에 맡겼다.","bg":"볼드모트가 사라진 뒤 해리를 지켜 줄 사람이 필요했다. 덤블도어는 릴리의 언니 페투니아의 집이 가장 안전하다고 판단했다.","flow":"해그리드가 해리를 데려왔고, 덤블도어가 더즐리 집 문 앞에 두고 ‘혈연 보호’의 주문을 걸었다. 해리는 마법을 모른 채 10년을 그곳에서 자랐다.","result":"해리는 11세 생일을 앞두고 호그와트의 편지를 받게 된다.","note":"더즐리 집 계단 밑 벽장이 해리의 방이었다.","people":["harry","dumbledore","hagrid","petunia","vernon","dudley","sirius"],"links":[{"t":"해리 포터 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0"}]},{"id":"p5","year":"1991.7","era":"1권","title":"편지와 해그리드 — 호그와트 입학","sum":"해그리드가 해리에게 호그와트 입학을 알리고, 해리는 마법 세계로 들어선다.","bg":"해리에게 보낸 호그와트 편지가 더즐리 가족의 방해로 계속 막혔다. 더즐리 가족은 바다 위 오두막으로 피신했다.","flow":"11세 생일, 해그리드가 오두막을 찾아와 해리가 마법사임을 알렸다. 둘은 다이애건 앨리에서 해리의 지팡이를 사고, 9월 1일 킹스크로스 9¾ 승강장에서 호그와트 특급을 탔다.","result":"해리는 기차 안에서 론을 만나고, 첫날 밤 분류모자를 쓰게 된다.","note":"해리가 호그와트 편지를 받은 것은 1991년 여름, 11살 생일 무렵이다.","people":["harry","hagrid","ron","hedwig","ollivander","vernon","petunia","dudley"],"links":[{"t":"해리 포터와 마법사의 돌 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%A7%88%EB%B2%95%EC%82%AC%EC%9D%98_%EB%8F%8C"}]},{"id":"p6","year":"1991.9.1","era":"1권","title":"분류모자와 그리핀도어","sum":"해리가 분류모자에게 그리핀도어를 배정받고, 드레이코와 첫 신경전을 벌인다.","bg":"호그와트 대연회에서 신입생들이 분류모자를 쓴다. 해리는 그날 밤 드레이코와 첫 맞대결을 한다.","flow":"해리는 분류모자와 대화 끝에 “그리핀도어 말고는 안 돼요”라고 말하고 그리핀도어가 된다. 첫 비행 수업에서 드레이코와 신경전이 시작됐다.","result":"해리는 그리핀도어의 새 식구가 됐고, 론·헤르미온느와 한 팀이 될 길이 열렸다.","note":"해리는 분류모자에게 슬리데린도 가능하다는 말을 들었지만 스스로 거부했다.","people":["harry","ron","hermione","draco","mcgonagall","dumbledore"],"links":[{"t":"분류 모자 — 위키백과","u":"https://en.wikipedia.org/wiki/Sorting_Hat"},{"t":"해리 포터와 마법사의 돌 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%A7%88%EB%B2%95%EC%82%AC%EC%9D%98_%EB%8F%8C"}]},{"id":"p7","year":"1991.10.31","era":"1권","title":"트롤 사건과 세 친구의 우정","sum":"할로윈 밤 트롤이 여자 화장실에 갇힌 헤르미온느를 덮쳤고, 해리와 론이 구해 냈다.","bg":"헤르미온느가 수업에서 자기 과시를 하다 론과 틀어졌고, 할로윈 연회 도중 퀴렐이 트롤을 들여보냈다.","flow":"해리와 론이 트롤을 막으러 가다 헤르미온느를 발견했다. 해리가 지팡이를 트롤의 코에 꽂아 기절시켰고, 세 사람은 함께 싸운 뒤 어엿한 친구가 됐다.","result":"헤르미온느가 해리·론과 어울리게 되며 ‘황금 트리오’가 탄생했다.","note":"트롤 사건은 1권 할로윈 연회 날 밤에 벌어졌다.","people":["harry","ron","hermione","mcgonagall"],"links":[{"t":"해리 포터와 마법사의 돌 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%A7%88%EB%B2%95%EC%82%AC%EC%9D%98_%EB%8F%8C"}]},{"id":"p10","year":"1991.11–1992.6","era":"1권","title":"마법사의 돌을 지켜라","sum":"해리 일행이 마법사의 돌을 노린 볼드모트의 음모를 막았다.","bg":"그링고츠에서 빼낸 마법사의 돌이 호그와트에 숨겨졌다. 볼드모트는 퀴렐의 몸을 빌려 돌을 노렸다.","flow":"해리·론·헤르미온느가 플러피, 악마의 덫, 날아다니는 열쇠, 체스판, 마법약 방을 차례로 통과했다. 해리는 거울 안에서 마법사의 돌을 손에 넣고, 퀴렐을 태워 물리쳤다.","result":"볼드모트는 다시 힘을 잃었고, 덤블도어는 릴리의 사랑이 해리를 지켰다고 설명했다.","note":"덤블도어의 친구 니콜라스 플라멜이 마법사의 돌을 만들었다.","people":["harry","ron","hermione","voldemort","dumbledore","flamel","fluffy"],"links":[{"t":"해리 포터와 마법사의 돌 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%A7%88%EB%B2%95%EC%82%AC%EC%9D%98_%EB%8F%8C"}]},{"id":"p8","year":"1992.9–1993.6","era":"2권","title":"비밀의 방과 바실리스크","sum":"호그와트에 비밀의 방이 열려 바실리스크가 학생들을 공격했고, 해리가 톰 리들의 일기장을 없앴다.","bg":"도비가 ‘비밀의 방’이 열린다며 해리를 막으려 했다. 루시우스 말포이는 톰 리들의 일기장을 학교에 흘려보냈다.","flow":"학생들이 석화되고 헤르미온느도 석화됐다. 해리는 파셀텅으로 비밀의 방을 열고 들어가 바실리스크를 잡았으며, 일기장에 바실리스크의 송곳니를 꽂아 호크룩스 하나를 없앴다.","result":"루시우스 말포이가 추방되고 도비는 자유를 얻었다. 그리핀도어의 검이 해리를 도왔다.","note":"도비의 경고는 2권의 시작이고, 일기장은 볼드모트의 첫 번째 호크룩스다.","people":["harry","ron","hermione","voldemort","dobby","lucius","draco","hagrid","aragog","myrtle","salazar","godric"],"links":[{"t":"해리 포터와 비밀의 방 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%B9%84%EB%B0%80%EC%9D%98_%EB%B0%A9"},{"t":"바실리스크 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%B0%94%EC%8B%A4%EB%A6%AC%EC%8A%A4%ED%81%AC"}]},{"id":"p9","year":"1993.8–1994.6","era":"3권","title":"아즈카반 탈옥과 시리우스 블랙","sum":"아즈카반을 탈옥한 시리우스 블랙이 해리를 노린다는 소문이 퍼졌지만, 진실은 반대였다.","bg":"마법부는 시리우스가 볼드모트의 편으로 해리를 노린다고 발표했다.","flow":"해리는 루핀의 도움으로 호그스미드와 비밀 통로를 오갔다. 시리우스의 진짜 목적은 페티그루(쥐 스캐버스)를 잡는 것이었고, 루핀은 늑대인간이었다.","result":"해리는 시리우스의 무죄를 알게 되고 그를 대부로 삼게 된다.","note":"시리우스 블랙의 탈옥은 1993년 여름이다.","people":["harry","sirius","lupin","pettigrew","snape","crookshanks","dumbledore","draco"],"links":[{"t":"해리 포터와 아즈카반의 죄수 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EC%95%84%EC%A6%88%EC%B9%B4%EB%B0%98%EC%9D%98_%EC%A3%84%EC%88%98"},{"t":"시리우스 블랙 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%8B%9C%EB%A6%AC%EC%9A%B0%EC%8A%A4_%EB%B8%94%EB%9E%99"}]},{"id":"p11","year":"1994.6","era":"3권","title":"시간돌리개와 시리우스의 도주","sum":"헤르미온느의 시간돌리개로 해리와 헤르미온느가 시간을 되돌려 시리우스와 벅비크를 구했다.","bg":"시리우스는 사형 위기에 몰렸고, 벅비크도 그날 저녁 처형될 예정이었다.","flow":"해리와 헤르미온느가 시간돌리개를 돌려 3시간 전으로 돌아가 시리우스를 옥탑에서 구하고 벅비크를 풀어 줬다. 둘은 함께 하늘로 도망쳤고, 해리는 디멘터들로부터 목숨을 구했다.","result":"시리우스는 해리의 대부가 됐고, 해리에게 처음으로 ‘가족’이 생겼다.","note":"시간돌리개는 3권의 핵심 장치다.","people":["harry","hermione","sirius","buckbeak","dumbledore","macnair"],"links":[{"t":"해리 포터와 아즈카반의 죄수 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EC%95%84%EC%A6%88%EC%B9%B4%EB%B0%98%EC%9D%98_%EC%A3%84%EC%88%98"}]},{"id":"p12","year":"1994.10–1995.6","era":"4권","title":"불의 잔 — 트라이위저드 대회","sum":"호그와트에서 세 학교가 겨루는 트라이위저드 대회가 열리고, 해리가 뜻밖의 챔피언이 됐다.","bg":"볼드모트가 부활을 준비하며 크라우치 주니어를 호그와트에 잠입시켰다. 불의 잔이 해리의 이름을 뽑았다.","flow":"해리는 세드릭 디고리, 플뢰르 델라쿠르, 빅터 크룸과 경쟁했다. 무디로 변장한 크라우치 주니어가 해리를 최종 시험까지 이끌었다.","result":"대회 마지막 시험에서 해리와 세드릭이 함께 포트키에 닿는다.","note":"트라이위저드 대회는 4권의 중심 줄거리다.","people":["harry","ron","hermione","cedric","fleur","krum","moody","crouchjr","dumbledore","maxime","karkaroff","bagman","cho","rita","lucius","arthur"],"links":[{"t":"해리 포터와 불의 잔 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%B6%88%EC%9D%98_%EC%9E%94"}]},{"id":"p13","year":"1994.12.25","era":"4권","title":"크리스마스 무도회","sum":"4권 크리스마스 무도회에서 네 사람의 짝이 엇갈리며 여러 감정이 드러났다.","bg":"4학년 크리스마스에는 트라이위저드 대회를 축하하는 무도회가 열렸다.","flow":"해리는 초 챙과, 론은 파드마와, 헤르미온느는 빅터 크룸과 춤을 췄다. 헤르미온느가 크룸과 춤추자 론은 속상해했고, 해리와 초 챙은 아직 서로 어색했다.","result":"무도회는 헤르미온느에 대한 론의 마음을 드러낸 계기가 됐다.","note":"4권 크리스마스 무도회는 영화에서도 비중 있게 그려졌다.","people":["harry","cho","ron","padma","parvati","hermione","krum","ginny","draco"],"links":[{"t":"해리 포터와 불의 잔 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%B6%88%EC%9D%98_%EC%9E%94"}]},{"id":"p14","year":"1995.6.24","era":"4권","title":"최종 시험 — 세드릭의 죽음과 볼드모트의 부활","sum":"트라이위저드 최종 시험에서 세드릭이 죽고 볼드모트가 육신을 되찾았다.","bg":"최종 시험의 목표는 미궁 깊숙이 숨겨진 트라이위저드 컵을 찾는 것이었다.","flow":"해리와 세드릭이 함께 컵을 만지자 묘지로 이동했다. 페티그루가 해리의 피로 볼드모트의 몸을 되살렸고, 볼드모트는 세드릭을 죽였다. 해리는 대부의 도움으로 묘지를 빠져나왔다.","result":"볼드모트가 부활했지만 마법부는 이를 믿지 않았다. 세드릭의 죽음은 해리와 초 챙에게 깊은 슬픔을 남겼다.","note":"세드릭은 17세의 나이로 죽었다.","people":["harry","cedric","voldemort","pettigrew","crouchjr","dumbledore","amos","cho","moody"],"links":[{"t":"해리 포터와 불의 잔 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%B6%88%EC%9D%98_%EC%9E%94"},{"t":"볼드모트 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%B3%BC%EB%93%9C%EB%AA%A8%ED%8A%B8"}]},{"id":"p15","year":"1995.8","era":"5권","title":"해리 재판과 마법부의 여론전","sum":"해리가 마법부 청문회에서 피고가 되고, 여론은 해리를 ‘정신이상’으로 몰았다.","bg":"볼드모트의 부활을 말하는 해리와 덤블도어를 퍼지 정부가 비웃었다. 해리는 디멘터에게 공격받아 패트로누스를 쓴 일로 청문회에 서게 됐다.","flow":"덤블도어의 변호로 해리는 기소를 면했다. 하지만 《일간 예언자》는 해리를 ‘불안정한 소년’으로 묘사했고, 엄브리지가 호그와트에 파견됐다.","result":"해리는 고립됐지만 덤블도어의 군대를 통해 친구들과 다시 뭉쳤다.","note":"5권의 여론전은 《일간 예언자》와 리타 스키터의 기사가 중심이다.","people":["harry","dumbledore","fudge","umbridge","rita","mcgonagall","hermione"],"links":[{"t":"해리 포터와 불사조 기사단 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%B6%88%EC%82%AC%EC%A1%B0_%EA%B8%B0%EC%82%AC%EB%8B%A8"}]},{"id":"p16","year":"1995.10","era":"5권","title":"덤블도어의 군대","sum":"해리가 ‘덤블도어의 군대(D.A.)’를 만들어 학생들에게 어둠의 마법 방어술을 가르쳤다.","bg":"엄브리지가 실전 마법을 금지한 수업을 내놓자, 헤르미온느가 해리에게 비밀 모임을 제안했다.","flow":"‘필요의 방’에서 해리·론·헤르미온느·지니·네빌·루나·초 챙 등이 모여 실전 주문을 연습했다. 엄브리지가 정체를 알아내 D.A.가 발각됐다.","result":"D.A.는 해리에게 친구와 자신감을 돌려줬고, 7권 호그와트 전투의 밑거름이 됐다.","note":"D.A.는 ‘Dumbledore’s Army’의 약자다.","people":["harry","hermione","ron","ginny","neville","luna","cho","fred","george","parvati","padma","dean","seamus","hannah","ernie","susan","colin","katie"],"links":[{"t":"덤블도어의 군대 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%8D%A4%EB%B8%94%EB%8F%84%EC%96%B4%EC%9D%98_%EA%B5%B0%EB%8C%80"},{"t":"해리 포터와 불사조 기사단 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%B6%88%EC%82%AC%EC%A1%B0_%EA%B8%B0%EC%82%AC%EB%8B%A8"}]},{"id":"p17","year":"1995.12","era":"5권","title":"겨울 방학과 나가이니의 습격","sum":"해리는 위즐리 가족과 크리스마스를 보내고, 아서 위즐리가 나가이니의 습격을 받는다.","bg":"해리는 시리우스와 편지를 주고받았고, 위즐리 가족은 해리를 아들처럼 맞았다.","flow":"아서 위즐리가 마법부에서 나가이니의 습격을 받고 병원에 실려 갔다. 위즐리 가족은 해리를 그리몰드 광장 12번지로 데려갔다.","result":"해리는 ‘가족 같은 위즐리 가족’을 다시금 의지하게 됐다.","note":"그리몰드 광장 12번지는 블랙 가문의 집이자 피닉스 기사단 본부다.","people":["harry","sirius","molly","arthur","nagini","ginny","ron","hermione","tonks"],"links":[{"t":"해리 포터와 불사조 기사단 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%B6%88%EC%82%AC%EC%A1%B0_%EA%B8%B0%EC%82%AC%EB%8B%A8"}]},{"id":"p18","year":"1995.9–1996.6","era":"5권","title":"엄브리지의 호그와트 장악","sum":"마법부 파견 교수 엄브리지가 최고조사관이 되어 학교를 통제하고 해리를 처벌했다.","bg":"퍼지 정부는 덤블도어를 경계하며 엄브리지를 호그와트에 보냈다.","flow":"엄브리지는 ‘피의 펜’으로 학생들을 처벌하고 교육령을 늘려 맥고나걸·해그리드 등을 견제했다. 해리는 매주 엄브리지에게 처벌을 받았다.","result":"엄브리지는 덤블도어를 몰아내고 교장 자리에 오르지만, D.A.와 학생들의 저항에 부딪혀 결국 사라진다.","note":"엄브리지의 ‘피의 펜’은 5권의 상징적인 장면이다.","people":["umbridge","harry","dumbledore","fudge","mcgonagall","snape","hagrid","hermione","rita","kingsley","percy","peeves"],"links":[{"t":"돌로레스 엄브리지 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EB%8F%8C%EB%A1%9C%EB%A0%88%EC%8A%A4_%EC%97%84%EB%B8%8C%EB%A6%AC%EC%A7%80"},{"t":"해리 포터와 불사조 기사단 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%B6%88%EC%82%AC%EC%A1%B0_%EA%B8%B0%EC%82%AC%EB%8B%A8"}]},{"id":"p19","year":"1996.6","era":"5권","title":"신비부 사건 — 시리우스의 죽음","sum":"해리가 신비부에서 예언을 지키려다 시리우스를 잃고, 덤블도어와 볼드모트가 맞선다.","bg":"볼드모트가 해리를 신비부로 유인하려 했고, 해리는 시리우스가 위험하다고 믿고 찾아갔다.","flow":"해리 일행은 신비부에서 죽음을 먹는 자들과 싸웠다. 시리우스가 벨라트릭스의 저주로 아치문 너머로 떨어져 죽었다. 덤블도어와 볼드모트가 대결했고, 볼드모트는 도망쳤다.","result":"마법부는 마침내 볼드모트의 부활을 인정했다. 해리는 시리우스를 잃고 큰 슬픔에 잠겼다.","note":"신비부 사건은 1996년 6월에 일어났다.","people":["harry","sirius","bellatrix","voldemort","dumbledore","hermione","ron","ginny","neville","luna","tonks","kingsley","moody","dolohov","fawkes"],"links":[{"t":"해리 포터와 불사조 기사단 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EB%B6%88%EC%82%AC%EC%A1%B0_%EA%B8%B0%EC%82%AC%EB%8B%A8"}]},{"id":"p20","year":"1996.7","era":"6권","title":"스피너스 엔드 — 나시사의 부탁","sum":"볼드모트의 부활이 공식화되고, 나시사가 스네이프에게 드레이코를 지켜 달라고 부탁한다.","bg":"마법부가 볼드모트의 부활을 인정하자 볼드모트 일파가 공개적으로 움직였다.","flow":"나시사가 스네이프에게 드레이코의 임무를 맡겨 달라고 찾아왔고, 스네이프는 벨라트릭스가 지켜보는 가운데 맹세를 했다. 덤블도어는 해리를 데리고 호그와트로 향한다.","result":"6권의 중심 갈등 — 드레이코의 임무와 스네이프의 진심 — 이 시작됐다.","note":"스피너스 엔드의 장면은 스네이프의 진짜 속내를 둘러싼 추측의 핵심이다.","people":["snape","narcissa","bellatrix","voldemort","draco","dumbledore","harry"],"links":[{"t":"해리 포터와 혼혈 왕자 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%ED%98%BC%ED%98%88_%EC%99%95%EC%9E%90"}]},{"id":"p21","year":"1996.9–1997.6","era":"6권","title":"슬러그혼의 기억과 호크룩스","sum":"해리가 슬러그혼의 기억을 얻어 호크룩스의 정체를 파헤치고, 덤블도어와 함께 호크룩스를 찾아 나선다.","bg":"덤블도어는 해리를 통해 볼드모트의 호크룩스가 7개라는 사실을 확인하려 했다.","flow":"해리는 슬러그혼 교수와 가까워지며 ‘진짜 기억’을 얻어냈다. 덤블도어와 해리는 볼드모트의 과거를 추적해 일기장·반지 등 호크룩스의 단서를 찾았다.","result":"호크룩스 찾기가 7권의 중심 줄거리가 된다.","note":"6권의 제목 ‘혼혈 왕자’는 스네이프의 별명이다.","people":["harry","dumbledore","slughorn","voldemort","hermione","ron","draco","snape"],"links":[{"t":"해리 포터와 혼혈 왕자 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%ED%98%BC%ED%98%88_%EC%99%95%EC%9E%90"}]},{"id":"p22","year":"1997.6","era":"6권","title":"천문탑 — 덤블도어의 죽음","sum":"천문탑에서 덤블도어가 스네이프의 지팡이 마법에 맞아 떨어져 죽는다.","bg":"드레이코가 ‘필요의 방’의 비밀 통로로 죽음을 먹는 자들을 들이고, 덤블도어와 해리가 호크룩스 단서를 찾아 돌아왔다.","flow":"드레이코가 덤블도어를 죽이지 못하자 스네이프가 나서 덤블도어에게 ‘죽음의 주문’을 쐈다. 해리는 스네이프를 쫓았으나 놓쳤다.","result":"호그와트는 덤블도어를 잃고, 해리는 볼드모트와의 최종 결전을 준비한다.","note":"덤블도어의 죽음은 6권의 마지막 장이다.","people":["dumbledore","snape","draco","harry","bellatrix","narcissa","voldemort","slughorn","mcgonagall"],"links":[{"t":"알버스 덤블도어 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%8C%EB%B2%84%EC%8A%A4_%EB%8D%A4%EB%B8%94%EB%8F%84%EC%96%B4"},{"t":"해리 포터와 혼혈 왕자 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%ED%98%BC%ED%98%88_%EC%99%95%EC%9E%90"}]},{"id":"p23","year":"1997.8","era":"7권","title":"결혼식과 마법부 장악","sum":"빌과 플뢰르의 결혼식이 열리고, 그날 밤 마법부가 볼드모트 일파에게 넘어간다.","bg":"해리는 17세가 되어 ‘성인’으로 인정받았고, 덤블도어의 유산을 받았다.","flow":"빌과 플뢰르의 결혼식 도중 마법부가 장악됐다는 소식이 전해지고, 해리·론·헤르미온느가 도피를 시작한다. 스크림저는 고문 끝에 살해되고, 피우스 티크니스가 장관이 된다.","result":"마법부는 ‘머글 출신 등록’을 시작했고, 해리 일행은 호크룩스 사냥에 나선다.","note":"7권은 17세가 된 해리에게 ‘성인’의 권한이 생기는 시점부터 시작된다.","people":["bill","fleur","harry","ron","hermione","scrimgeour","thicknesse","yaxley","umbridge","voldemort","snape"],"links":[{"t":"해리 포터와 죽음의 성물 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EC%A3%BD%EC%9D%8C%EC%9D%98_%EC%84%B1%EB%AC%BC"}]},{"id":"p26","year":"1997.7–8","era":"7권","title":"회상 — 덤블도어 가족의 비극","sum":"해리가 덤블도어의 과거를 알게 되며, 덤블도어가 완벽한 사람이 아니었음을 깨닫는다.","bg":"해리는 덤블도어가 남긴 책과 기억을 통해 과거를 들여다본다.","flow":"젊은 덤블도어는 그린델왈드와 ‘죽음의 성물’을 꿈꿨고, 여동생 아리애나가 가족의 다툼 속에서 죽었다. 애버포스는 그 일을 덤블도어에게 원망하고 있다.","result":"해리는 덤블도어에 대한 믿음이 흔들리지만, 끝내 그를 이해하고 나아간다.","note":"덤블도어 가족의 비극은 7권에서 회상 장면으로 나온다.","people":["dumbledore","grindelwald","aberforth","ariana","harry","hermione"],"links":[{"t":"알버스 덤블도어 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EC%95%8C%EB%B2%84%EC%8A%A4_%EB%8D%A4%EB%B8%94%EB%8F%84%EC%96%B4"},{"t":"겔러트 그린델왈드 — 위키백과","u":"https://ko.wikipedia.org/wiki/%EA%B2%94%EB%9F%AC%ED%8A%B8_%EA%B7%B8%EB%A6%B0%EB%8D%B8%EC%99%88%EB%93%9C"}]},{"id":"p24","year":"1997.9–1998.3","era":"7권","title":"호크룩스 사냥과 죽음의 성물","sum":"해리·론·헤르미온느가 호크룩스를 찾아 영국 곳곳을 떠돌고, 말포이 저택에서 도비를 잃는다.","bg":"볼드모트가 마법부와 호그와트를 장악한 가운데, 해리 일행은 호크룩스를 찾아야 했다.","flow":"메달리언을 찾아 그리핀도어의 검으로 호크룩스를 없앴다. 말포이 저택에 잡힌 해리 일행은 도비의 도움으로 탈출하지만, 벨라트릭스가 도비를 죽인다. 그립훅의 도움으로 벨라트릭스의 금고에서 컵 호크룩스를 꺼낸다.","result":"해리는 죽음의 성물(엘더 완드·부활의 돌·투명 망토)의 의미를 깨닫고 호그와트로 향한다.","note":"말포이 저택 탈출 장면에서 도비가 죽는다.","people":["harry","ron","hermione","dobby","bellatrix","griphook","xenophilius","luna","regulus","kreacher","voldemort","snape","nagini","ollivander","draco","lucius","narcissa","fleur","bill","lupin","tonks"],"links":[{"t":"해리 포터와 죽음의 성물 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EC%A3%BD%EC%9D%8C%EC%9D%98_%EC%84%B1%EB%AC%BC"}]},{"id":"p25","year":"1998.5.2","era":"7권","title":"호그와트 전투 — 볼드모트의 최후","sum":"호그와트 전투에서 해리가 볼드모트를 꺾고 마법 세계의 전쟁이 끝난다.","bg":"해리 일행이 호그와트에 도착하자 덤블도어의 군대와 교사들이 볼드모트의 군대에 맞섰다.","flow":"프레드·루핀·톤스 등이 전사했다. 네빌이 나가이니를 베었고, 해리는 ‘죽음’을 거쳐 돌아와 볼드모트의 저주를 되돌려 보냈다. 볼드모트는 스스로의 저주에 맞아 소멸했다.","result":"전쟁이 끝나고 생존자들이 새 세상을 시작한다.","note":"호그와트 전투는 1998년 5월 2일에 벌어졌다.","people":["harry","voldemort","ron","hermione","neville","ginny","luna","mcgonagall","snape","bellatrix","molly","fred","george","lupin","tonks","dumbledore","nagini","carrows","draco","narcissa","percy"],"links":[{"t":"해리 포터와 죽음의 성물 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EC%A3%BD%EC%9D%8C%EC%9D%98_%EC%84%B1%EB%AC%BC"}]},{"id":"p27","year":"2017.9.1","era":"7권","title":"에필로그 — 19년 후","sum":"19년 뒤, 해리와 친구들이 자기 아이들을 호그와트에 보내는 장면으로 이야기가 끝난다.","bg":"볼드모트의 시대가 끝나고 19년이 지났다.","flow":"해리는 지니와의 사이에서 낳은 제임스·알버스·릴리를, 론과 헤르미온느는 로즈와 휴고를 호그와트에 보낸다. 드레이코도 아들 스콜피우스와 함께 기차역에 모습을 드러낸다.","result":"해리와 친구들의 이야기는 다음 세대로 이어진다.","note":"에필로그는 2017년 9월 1일, 킹스크로스 9¾ 승강장을 배경으로 한다.","people":["harry","ginny","ron","hermione","draco","molly","arthur"],"links":[{"t":"해리 포터와 죽음의 성물 — 위키백과","u":"https://ko.wikipedia.org/wiki/%ED%95%B4%EB%A6%AC_%ED%8F%AC%ED%84%B0%EC%99%80_%EC%A3%BD%EC%9D%8C%EC%9D%98_%EC%84%B1%EB%AC%BC"}]}];
+
+const KINDS = {
+  family: { label:"가족", color:"#9db5e1", dash:"" },
+  ally: { label:"우정·동료", color:"#e9c86e", dash:"" },
+  mentor: { label:"스승·멘토", color:"#5fd3c6", dash:"3 3" },
+  rival: { label:"적대·대립", color:"#f0645a", dash:"6 4" },
+  romance: { label:"로맨스·사랑", color:"#e28ac2", dash:"" }
+};
+const KIND_ORDER = ["family", "ally", "mentor", "rival", "romance"];
+const FACTIONS = {
+  gryffindor: { label:"그리핀도어", full:"그리핀도어 · 용기와 기사도", color:"#e05a4f", icon:"🦁" },
+  slytherin: { label:"슬리데린", full:"슬리데린 · 야망과 교활함", color:"#3fae7a", icon:"🐍" },
+  ravenclaw: { label:"래번클로", full:"래번클로 · 지혜와 학구열", color:"#4f8fd8", icon:"🦅" },
+  hufflepuff: { label:"후플푸프", full:"후플푸프 · 성실과 우정", color:"#e8b93a", icon:"🦡" },
+  order: { label:"피닉스 기사단", full:"피닉스 기사단 · 덤블도어의 조직", color:"#f39244", icon:"🔥" },
+  deatheaters: { label:"죽음을 먹는 자", full:"죽음을 먹는 자 · 볼드모트의 추종자", color:"#9b6cf0", icon:"💀" },
+  ministry: { label:"마법부", full:"마법부 · 마법사 정부", color:"#5fd3c6", icon:"🏛" },
+  others: { label:"기타·머글·마법생물", full:"기타 · 머글·마법생물·상인", color:"#9aa7c7", icon:"✨" }
+};
+const COLS = [
+  { key:"gryffindor", title:"그리핀도어", sub:"용기와 기사도 · 해리, 론, 헤르미온느, 지니…", color:"#e05a4f", icon:"🦁" },
+  { key:"slytherin", title:"슬리데린", sub:"야망과 교활함 · 드레이코, 스네이프, 슬러그혼…", color:"#3fae7a", icon:"🐍" },
+  { key:"ravenclaw", title:"래번클로", sub:"지혜와 학구열 · 루나, 초 챙, 플리트윅…", color:"#4f8fd8", icon:"🦅" },
+  { key:"hufflepuff", title:"후플푸프", sub:"성실과 우정 · 세드릭, 톤스, 스프라우트…", color:"#e8b93a", icon:"🦡" },
+  { key:"order", title:"피닉스 기사단", sub:"덤블도어의 비밀 조직 · 덤블도어, 시리우스, 루핀…", color:"#f39244", icon:"🔥" },
+  { key:"deatheaters", title:"죽음을 먹는 자", sub:"볼드모트의 추종자들 · 벨라트릭스, 루시우스…", color:"#9b6cf0", icon:"💀" },
+  { key:"ministry", title:"마법부", sub:"퍼지, 엄브리지, 스크림저, 크라우치…", color:"#5fd3c6", icon:"🏛" },
+  { key:"others", title:"기타·머글·마법생물", sub:"더즐리 가문, 도비, 헤드위그, 올리반더…", color:"#9aa7c7", icon:"✨" }
+];
+const EV_ERAS = ["전체", "배경·제1차 전쟁", "1권", "2권", "3권", "4권", "5권", "6권", "7권"];
+const DEFAULT_CENTER = "harry";
+const SEARCH_BOOST = {"harry": 6, "voldemort": 6, "hermione": 5, "ron": 5, "dumbledore": 5, "snape": 5, "draco": 4, "hagrid": 4, "sirius": 4, "luna": 4, "ginny": 3, "bellatrix": 3, "mcgonagall": 3, "dobby": 3, "lupin": 3, "cedric": 3, "umbridge": 3};
+const LBL = {"f1i": "📚", "f1k": "등장", "f2i": "🏷", "f2k": "분류", "f3i": "🎖", "f3k": "역할", "f4i": "✨", "f4k": "별칭", "abilityTitle": "✨ 능력 · 특징", "eventsIn": "등장 사건", "eventView": "사건 보기", "eventShort": "사건", "bgTitle": "배경", "flowTitle": "줄거리", "resultTitle": "결과", "eventNo": "사건", "eventPeople": "등장 인물", "eventMore": "배경·줄거리·결과", "unit": "인물", "eventUnit": "사건"};
+
+function buildClusters(){
+  const n = COLS.length;
+  const cols = n <= 4 ? 2 : (n <= 6 ? 3 : (n <= 9 ? 3 : 4));
+  const rows = Math.ceil(n / cols);
+  const cellW = 1000 / cols, cellH = 1000 / rows;
+  return COLS.map((c, i) => {
+    const r = i % cols, q = Math.floor(i / cols);
+    const count = P.filter(p => p.fac === c.key).length;
+    const cx = cellW * (r + 0.5);
+    const cy = cellH * (q + 0.5) + (rows > 1 ? 6 : 0);
+    const base = Math.min(cellW, cellH);
+    const rad = Math.max(52, Math.min(base * 0.40, base * (0.20 + Math.sqrt(count) * 0.036)));
+    return { key: c.key, x: cx, y: cy, r: rad };
+  });
+}
+
+
+
+// ── 인덱스 ────────────────────────────────────────────────────
+const byId = {};
+P.forEach(p => { byId[p.id] = p; });
+const labelOf = id => { const p = byId[id]; return p ? p.ko : id; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function norm(s){ return (s || '').toLowerCase().replace(/[\s·\-_.,()\/\[\]]/g, ''); }
+P.forEach(p => {
+  const f = FACTIONS[p.fac] || { label:'', full:'' };
+  p._keys = [p.ko, p.en, p.alias, p.role, f.label, f.full].concat(p.alt || []).map(norm).filter(Boolean);
+});
+function ziText(p){ return p.alias || ''; }
+function enText(p){ return p.en && p.en !== p.ko ? p.en : ''; }
+function lifeText(p){ return p.appears || '—'; }
+
+// ── 관계(엣지) ────────────────────────────────────────────────
+const EDGES = RELS.map((r, i) => ({ idx:i, a:r[0], b:r[1], k:r[2], t:r[3], d:r[4], ev:r[5] || null, on:true }));
+let DEGREE = {};
+
+function activeEdges(){ return EDGES.filter(e => e.on); }
+function incidentByOther(id){
+  const map = new Map();
+  EDGES.forEach((e, idx) => {
+    if (!e.on) return;
+    if (e.a !== id && e.b !== id) return;
+    const other = e.a === id ? e.b : e.a;
+    if (!byId[other]) return;
+    let o = map.get(other);
+    if (!o) { o = { id: other, kinds: new Set(), labels: [], edges: [] }; map.set(other, o); }
+    o.edges.push(idx);
+    o.kinds.add(e.k);
+    if (e.t && !o.labels.includes(e.t)) o.labels.push(e.t);
+  });
+  return Array.from(map.values());
+}
+function mainKind(kinds){ for (const k of KIND_ORDER) if (kinds.has(k)) return k; return 'ally'; }
+function edgesBetween(a, b){
+  return EDGES.filter(e => (e.a === a && e.b === b) || (e.a === b && e.b === a));
+}
+function edgeTag(e){ return e.t || KINDS[e.k].label; }
+function edgeDesc(e, me){
+  const other = e.a === me ? e.b : e.a;
+  return labelOf(me) + ' ↔ ' + labelOf(other) + ' · ' + edgeTag(e);
+}
+
+// ── DOM 유틸 ──────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+function El(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function chipHtml(id){
+  const p = byId[id]; if (!p) return '';
+  const f = FACTIONS[p.fac];
+  return `<button type="button" class="chip" data-pid="${p.id}"><span class="dot" style="background:${f.color}"></span>${esc(p.ko)}</button>`;
+}
+function evChipHtml(id){
+  const ev = EVENTS.find(x => x.id === id); if (!ev) return '';
+  return `<button type="button" class="chip evChip" data-ev="${ev.id}"><span class="eraDot">📜</span>${esc(ev.title)}</button>`;
+}
+
+// ── 상태 ──────────────────────────────────────────────────────
+const state = { tab:'board', sheet:null, stack:[], open:false, fac:'all', kinds:new Set(KIND_ORDER) };
+
+function applyKindFilter(){
+  EDGES.forEach(e => { e.on = state.kinds.has(e.k); });
+  DEGREE = {};
+  EDGES.forEach(e => { if (e.on){ DEGREE[e.a] = (DEGREE[e.a] || 0) + 1; DEGREE[e.b] = (DEGREE[e.b] || 0) + 1; } });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  분류별 인물 (열)
+// ══════════════════════════════════════════════════════════════
+const colEls = {};
+function renderLegend(){
+  $('facLegend').innerHTML = COLS.map(c => `<span class="lg"><i style="background:${c.color}"></i>${esc(c.title)}</span>`).join('')
+    + KIND_ORDER.map(k => `<span class="lg"><i style="background:${KINDS[k].color}"></i>${esc(KINDS[k].label)}</span>`).join('');
+}
+function renderFacFilter(){
+  const box = $('facFilter');
+  const items = [{ key:'all', label:'전체', color:'#a9b7d1' }].concat(COLS.map(c => ({ key:c.key, label:c.title, color:c.color })));
+  box.innerHTML = items.map(it => `<button type="button" class="fchip${state.fac === it.key ? ' on' : ''}" data-fac="${it.key}"><i style="background:${it.color}"></i>${esc(it.label)}</button>`).join('');
+}
+function renderKindChips(){
+  ['kindFilter','kindFilterGraph'].forEach(id => {
+    const box = $(id); if (!box) return;
+    box.innerHTML = KIND_ORDER.map(k => { const d = KINDS[k]; const on = state.kinds.has(k);
+      return `<button type="button" class="fchip kchip${on ? ' on' : ' dim'}" data-kind="${k}" aria-pressed="${on}"><i style="background:${d.color}"></i>${esc(d.label)}</button>`; }).join('');
+  });
+}
+function buildBoard(){
+  const board = $('board');
+  board.innerHTML = '';
+  COLS.forEach(def => {
+    const list = P.filter(p => p.fac === def.key);
+    const col = El('section', 'col');
+    col.dataset.col = def.key;
+    col.style.setProperty('--cc', def.color);
+    col.hidden = !(state.fac === 'all' || state.fac === def.key);
+    const head = El('div', 'colHead');
+    head.appendChild(El('span', 'colIcon', def.icon));
+    const tw = El('div', 'colTw');
+    tw.appendChild(El('div', 'colTitle', def.title));
+    tw.appendChild(El('div', 'colSub', def.sub));
+    head.appendChild(tw);
+    head.appendChild(El('span', 'colCount', list.length + '명'));
+    const fold = El('button', 'foldBtn', '접기 ▾');
+    fold.type = 'button';
+    fold.setAttribute('aria-label', def.title + ' 열 접기/펼치기');
+    fold.addEventListener('click', () => {
+      const c = col.classList.toggle('collapsed');
+      fold.textContent = c ? '펼치기 ▸' : '접기 ▾';
+    });
+    head.appendChild(fold);
+    col.appendChild(head);
+
+    const body = El('div', 'colBody');
+    list.forEach((p, i) => body.appendChild(makeCard(p, i)));
+    col.appendChild(body);
+    board.appendChild(col);
+    colEls[def.key] = { col, fold };
+  });
+  board.classList.toggle('single', state.fac !== 'all');
+}
+function makeCard(p, idx){
+  const f = FACTIONS[p.fac];
+  const card = El('div', 'card');
+  card.dataset.id = p.id;
+  card.style.setProperty('--tc', f.color);
+  card.style.setProperty('--i', Math.min(idx * 10, 420));
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', p.ko + ' 상세 보기');
+
+  const em = El('div', 'em', p.sym);
+  em.setAttribute('aria-hidden', 'true');
+  card.appendChild(em);
+
+  const body = El('div', 'cbody');
+  const nm = El('div', 'nm');
+  nm.appendChild(El('span', 'nmk', p.ko));
+  if (ziText(p)) nm.appendChild(El('span', 'subn', ziText(p)));
+  const badge = El('span', 'badge', f.label);
+  nm.appendChild(badge);
+  body.appendChild(nm);
+  const enT = enText(p) ? enText(p) + ' · ' : '';
+  body.appendChild(El('div', 'sym', enT + p.role));
+  body.appendChild(El('div', 'dom', p.blurb));
+
+  const rels = EDGES.filter(e => e.on && (e.a === p.id || e.b === p.id));
+  if (rels.length){
+    const kb = El('button', 'kidsBtn', '관계 ' + rels.length + ' ▾');
+    kb.type = 'button';
+    kb.setAttribute('aria-expanded', 'false');
+    kb.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const open = card.classList.toggle('open');
+      kb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      kb.textContent = '관계 ' + rels.length + (open ? ' ▴' : ' ▾');
+    });
+    body.appendChild(kb);
+  }
+  card.appendChild(body);
+
+  if (rels.length){
+    const kd = El('div', 'kids');
+    const seen = new Set();
+    rels.forEach(e => {
+      const other = e.a === p.id ? e.b : e.a;
+      if (seen.has(other) || !byId[other]) return;
+      seen.add(other);
+      const pp = byId[other];
+      const c = El('button', 'chip kid');
+      c.type = 'button';
+      c.dataset.pid = other;
+      const dot = El('span', 'dot');
+      dot.style.background = KINDS[e.k].color;
+      c.appendChild(dot);
+      c.appendChild(document.createTextNode(pp.ko));
+      c.addEventListener('click', ev => { ev.stopPropagation(); openPerson(other); });
+      kd.appendChild(c);
+    });
+    card.appendChild(kd);
+  }
+
+  card.addEventListener('click', () => openPerson(p.id));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPerson(p.id); }
+  });
+  return card;
+}
+function setAllCols(collapsed){
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.classList.toggle('collapsed', collapsed);
+    o.fold.textContent = collapsed ? '펼치기 ▸' : '접기 ▾';
+  });
+}
+function highlightCard(id){
+  const card = document.querySelector('.card[data-id="' + id + '"]');
+  if (!card) return;
+  if (state.tab === 'board' && !state.open){
+    try { card.scrollIntoView({ behavior:'smooth', block:'center', inline:'center' }); } catch(e) { card.scrollIntoView(); }
+  }
+  card.classList.remove('flash');
+  void card.offsetWidth;
+  card.classList.add('flash');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  상세 시트 (인물 / 작품)
+// ══════════════════════════════════════════════════════════════
+const overlayEl = $('overlay');
+const sheetEl = $('sheet');
+
+function openSheet(){
+  overlayEl.hidden = false;
+  sheetEl.hidden = false;
+  state.open = true;
+  document.body.classList.add('noScroll');
+  requestAnimationFrame(() => { overlayEl.classList.add('show'); sheetEl.classList.add('show'); });
+}
+function closeSheet(){
+  overlayEl.classList.remove('show');
+  sheetEl.classList.remove('show');
+  state.open = false;
+  state.sheet = null;
+  state.stack = [];
+  document.body.classList.remove('noScroll');
+  setTimeout(() => { if (!state.open){ overlayEl.hidden = true; sheetEl.hidden = true; } }, 230);
+}
+function pushState(){ if (state.open && state.sheet) state.stack.push(state.sheet); }
+function openPerson(id){
+  if (!byId[id]) return;
+  if (state.open) pushState();
+  state.sheet = { type:'person', id };
+  renderPerson();
+  openSheet();
+  highlightCard(id);
+}
+function openEvent(id){
+  if (!EVENTS.find(e => e.id === id)) return;
+  if (state.open) pushState();
+  state.sheet = { type:'event', id };
+  renderEvent();
+  openSheet();
+}
+function goBack(){
+  const st = state.stack.pop();
+  if (!st) return;
+  state.sheet = st;
+  if (st.type === 'person') renderPerson(); else renderEvent();
+}
+function backBtnHtml(){
+  if (!state.stack.length) return '';
+  return '<button type="button" class="backBtn" data-back aria-label="뒤로">←</button>';
+}
+function sectionTitle(t){ return `<div class="secTitle">${t}</div>`; }
+function relCardHtml(e, me){
+  const other = e.a === me ? e.b : e.a;
+  const kd = KINDS[e.k];
+  const evBtn = e.ev ? `<button type="button" class="lnk" data-ev="${e.ev}">${LBL.eventView} ▸</button>` : '';
+  return `<div class="relCard k-${e.k}" style="border-left-color:${kd.color}"><div class="relTop"><span class="tag k-${e.k}">${esc(kd.label)}</span><span class="relLab">${esc(e.t)}</span>${chipHtml(other)}${evBtn}</div><p class="desc">${esc(e.d)}</p></div>`;
+}
+
+function renderPerson(){
+  const p = byId[state.sheet.id];
+  const f = FACTIONS[p.fac];
+  const rels = EDGES.filter(e => e.a === p.id || e.b === p.id);
+  const evs = EVENTS.filter(ev => ev.people.includes(p.id));
+  const zt = ziText(p);
+
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:${f.color}">${p.sym}</div>`;
+  html += `<div class="sheetTitleWrap"><h2 class="sheetName">${esc(p.ko)}${enText(p) ? ` <small>${esc(enText(p))}</small>` : ''}</h2>`;
+  html += `<div class="sheetSub">${zt ? esc(zt) + (p.alt && p.alt.length ? ' · ' : '') : ''}${esc((p.alt || []).join(' · '))}</div>`;
+  html += `<div class="sheetBadges"><span class="badge" style="--tc:${f.color}">${f.icon} ${esc(f.full)}</span></div></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+
+  html += `<div class="sheetTop"><span class="fact">${LBL.f1i} <b>${LBL.f1k}</b> ${esc(lifeText(p))}</span><span class="fact">${LBL.f2i} <b>${LBL.f2k}</b> ${esc(f.label)}</span><span class="fact">${LBL.f3i} <b>${LBL.f3k}</b> ${esc(p.role)}</span>${zt ? `<span class="fact">${LBL.f4i} <b>${LBL.f4k}</b> ${esc(zt)}</span>` : ''}</div>`;
+  html += `<p class="blurb">${esc(p.blurb)}</p>`;
+  if (p.ability) html += `<div class="abilityBox"><div class="abTitle">${LBL.abilityTitle}</div><p>${esc(p.ability)}</p></div>`;
+
+  if (rels.length){
+    html += sectionTitle('관계 · ' + rels.length);
+    KIND_ORDER.forEach(k => {
+      const list = rels.filter(e => e.k === k);
+      if (!list.length) return;
+      const kd = KINDS[k];
+      html += `<div class="relGroupTitle"><i style="background:${kd.color}"></i>${esc(kd.label)}<span>${list.length}</span></div>`;
+      html += list.map(e => relCardHtml(e, p.id)).join('');
+    });
+  }
+  if (evs.length){
+    html += sectionTitle(LBL.eventsIn + ' · ' + evs.length);
+    html += `<div class="chips">${evs.map(ev => evChipHtml(ev.id)).join('')}</div>`;
+  }
+  if (p.note){
+    html += sectionTitle('알아 두기');
+    html += `<p class="note">${esc(p.note)}</p>`;
+  }
+  if (p.wiki){
+    html += `<div class="evLinks"><a class="evLink" href="${esc(p.wiki)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.ko)} — 출처 문서 새 창에서 열기"><span class="evLinkIc" aria-hidden="true">📖</span><span class="evLinkBody"><span class="evLinkT">출처 — 위키백과 · ${esc(p.en || p.ko)}</span><span class="evLinkK">2026-12-27 확인 · 문서 새 창에서 열기</span></span><span class="evLinkGo" aria-hidden="true">↗</span></a></div>`;
+  }
+  html += `<div class="sheetActions"><button type="button" class="btn gold" data-center="${p.id}">🕸 관계 지도에서 보기</button></div>`;
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+function evStoryHtml(ev){
+  const secs = [
+    { k:'bg',     t:LBL.bgTitle,       p: ev.bg },
+    { k:'flow',   t:LBL.flowTitle,   p: ev.flow },
+    { k:'result', t:LBL.resultTitle,   p: ev.result },
+  ].filter(s => s.p);
+  if (!secs.length) return '';
+  return '<div class="evStory">' + secs.map(s => `<section class="evSec ${s.k}"><h3 class="evSecTitle"><i aria-hidden="true"></i>${s.t}</h3><p>${esc(s.p)}</p></section>`).join('') + '</div>';
+}
+function evNoteHtml(ev){
+  if (!ev.note) return '';
+  return `<div class="evNote"><span class="evNoteTag">알아 두기 · 참고</span><p>${esc(ev.note)}</p></div>`;
+}
+function evLinksHtml(ev){
+  const links = ev.links || [];
+  if (!links.length) return '';
+  return '<div class="evLinks">' + links.map((l, i) => `<a class="evLink" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.t)} — 출처 문서 새 창에서 열기"><span class="evLinkIc" aria-hidden="true">📖</span><span class="evLinkBody"><span class="evLinkT">${esc(l.t)}</span><span class="evLinkK">${i === 0 ? '출처 문서 열기' : '관련 문서'}</span></span><span class="evLinkGo" aria-hidden="true">↗</span></a>`).join('') + '</div>';
+}
+function renderEvent(){
+  const ev = EVENTS.find(e => e.id === state.sheet.id);
+  const rels = EDGES.filter(e => e.ev === ev.id);
+  const idx = EVENTS.findIndex(e => e.id === ev.id) + 1;
+  let html = '';
+  html += '<div class="sheetGrab"></div>';
+  html += '<div class="sheetHead">' + backBtnHtml();
+  html += `<div class="sheetEm" style="--tc:#e9c86e">📜</div>`;
+  html += `<div class="sheetTitleWrap"><div class="evTopLine"><span class="evNo">${LBL.eventNo} ${String(idx).padStart(2,'0')}</span><span class="evEra">${esc(ev.year)}</span><span class="evEra">${esc(ev.era)}</span></div>`;
+  html += `<h2 class="sheetName evSheetTitle">${esc(ev.title)}</h2></div>`;
+  html += '<button type="button" class="closeBtn" data-close aria-label="닫기">✕</button></div>';
+  html += `<p class="blurb">${esc(ev.sum)}</p>`;
+  html += evStoryHtml(ev);
+  html += evNoteHtml(ev);
+  html += evLinksHtml(ev);
+  if (ev.people.length){
+    html += sectionTitle(LBL.eventPeople + ' · ' + ev.people.length);
+    html += `<div class="chips">${ev.people.map(chipHtml).join('')}</div>`;
+  }
+  if (rels.length){
+    html += sectionTitle('엮인 관계 · ' + rels.length);
+    html += rels.map(e => {
+      const kd = KINDS[e.k];
+      return `<div class="relCard k-${e.k}" style="border-left-color:${kd.color}"><div class="relTop"><span class="tag k-${e.k}">${esc(kd.label)}</span><span class="relLab">${esc(e.t)}</span>${chipHtml(e.a)}${chipHtml(e.b)}</div><p class="desc">${esc(e.d)}</p></div>`;
+    }).join('');
+  }
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = 0;
+}
+
+sheetEl.addEventListener('click', e => {
+  const t = e.target.closest('[data-pid],[data-ev],[data-close],[data-back],[data-center]');
+  if (!t) return;
+  if (t.hasAttribute('data-close')) closeSheet();
+  else if (t.hasAttribute('data-back')) goBack();
+  else if (t.hasAttribute('data-pid')) openPerson(t.getAttribute('data-pid'));
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+  else if (t.hasAttribute('data-center')) { const id = t.getAttribute('data-center'); closeSheet(); goGraph(id); }
+});
+overlayEl.addEventListener('click', closeSheet);
+document.addEventListener('click', e => {
+  const b = e.target.closest('.gChipLink[data-pid]');
+  if (b){ e.preventDefault(); openPerson(b.getAttribute('data-pid')); }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  검색
+// ══════════════════════════════════════════════════════════════
+const qEl = $('q');
+const resEl = $('results');
+const clearEl = $('qclear');
+let resList = [];
+let resSel = -1;
+
+function runSearch(){
+  const raw = qEl.value.trim();
+  if (!raw){ resEl.hidden = true; resEl.innerHTML = ''; resList = []; resSel = -1; return; }
+  const terms = raw.split(/\s+/).map(norm).filter(Boolean);
+  const hits = [];
+  P.forEach(p => {
+    if (!terms.every(t => p._keys.some(k => k.includes(t)))) return;
+    let score = 0;
+    terms.forEach(t => {
+      if (p._keys.some(k => k === t)) score += 100;
+      else if (p._keys.some(k => k.startsWith(t))) score += 40;
+      else score += 5;
+      const big = SEARCH_BOOST[p.id] || 0;
+      score += big;
+    });
+    hits.push({ p, score });
+  });
+  hits.sort((a, b) => b.score - a.score || a.p.ko.localeCompare(b.p.ko));
+  resList = hits.slice(0, 16).map(h => h.p);
+  resSel = resList.length ? 0 : -1;
+  renderResults();
+}
+function renderResults(){
+  if (!resList.length){ resEl.innerHTML = '<div class="noRes">일치하는 인물이 없습니다.</div>'; resEl.hidden = false; return; }
+  resEl.innerHTML = resList.map((p, i) => {
+    const f = FACTIONS[p.fac];
+    const sub = [ziText(p), p.role].filter(Boolean).join(' · ');
+    return `<button type="button" class="resItem${i === resSel ? ' sel' : ''}" data-pid="${p.id}"><span class="e">${p.sym}</span><span class="rtxt"><span class="rname">${esc(p.ko)}${enText(p) ? ` <small>${esc(enText(p))}</small>` : ''} <span class="badge" style="--tc:${f.color}">${esc(f.label)}</span></span><span class="rsub">${esc(sub)}</span></span></button>`;
+  }).join('');
+  resEl.hidden = false;
+}
+function chooseResult(id){
+  resEl.hidden = true;
+  qEl.blur();
+  openPerson(id);
+}
+resEl.addEventListener('click', e => {
+  const b = e.target.closest('.resItem');
+  if (b) chooseResult(b.dataset.pid);
+});
+qEl.addEventListener('input', () => { clearEl.hidden = !qEl.value; runSearch(); });
+qEl.addEventListener('focus', () => { if (qEl.value.trim()) runSearch(); });
+qEl.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown'){ e.preventDefault(); if (resList.length){ resSel = (resSel + 1) % resList.length; renderResults(); } }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); if (resList.length){ resSel = (resSel - 1 + resList.length) % resList.length; renderResults(); } }
+  else if (e.key === 'Enter'){ e.preventDefault(); if (resList.length){ const p = resList[resSel >= 0 ? resSel : 0]; chooseResult(p.id); } }
+  else if (e.key === 'Escape'){ resEl.hidden = true; qEl.blur(); }
+});
+clearEl.addEventListener('click', () => { qEl.value = ''; clearEl.hidden = true; resEl.hidden = true; qEl.focus(); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('.searchWrap')) resEl.hidden = true;
+});
+
+// ══════════════════════════════════════════════════════════════
+//  작품 연표 탭
+// ══════════════════════════════════════════════════════════════
+let evFilter = '전체';
+function buildEventsFilter(){
+  const wrap = $('eventsFilter');
+  wrap.innerHTML = EV_ERAS.map(era => `<button type="button" class="eraBtn${era === evFilter ? ' on' : ''}" data-era="${era}">${era}</button>`).join('');
+  wrap.addEventListener('click', e => {
+    const b = e.target.closest('.eraBtn'); if (!b) return;
+    evFilter = b.dataset.era;
+    wrap.querySelectorAll('.eraBtn').forEach(x => x.classList.toggle('on', x.dataset.era === evFilter));
+    renderEvents();
+  });
+}
+function renderEvents(){
+  const box = $('events');
+  const list = EVENTS.filter(ev => evFilter === '전체' || ev.era === evFilter);
+  box.innerHTML = list.map(ev => {
+    const n = EVENTS.indexOf(ev) + 1;
+    const relCount = EDGES.filter(s => s.ev === ev.id).length;
+    const wl = (ev.links && ev.links[0]) ? `<a class="evWiki" href="${esc(ev.links[0].u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ev.links[0].t)} — 출처 문서 새 창에서 열기">📖 출처 ↗</a>` : '';
+    return `<article class="evCard" data-ev="${ev.id}" tabindex="0" role="button" aria-label="${esc(ev.title)} ${LBL.eventView}">
+      <div class="evHead"><span class="evNo">${String(n).padStart(2,'0')}</span><h3 class="evTitle">${esc(ev.title)}</h3><span class="evEra">${esc(ev.year)} · ${esc(ev.era)}</span></div>
+      <p class="evSum">${esc(ev.sum)}</p>
+      <div class="evMeta">${ev.people.length ? `<span>👥 ${ev.people.length}명 등장</span>` : ''}<span>🔗 관계 ${relCount}</span>${wl}<span class="evMore">${LBL.eventMore} ▸</span></div>
+    </article>`;
+  }).join('');
+}
+$('events').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const c = e.target.closest('.evCard'); if (c) openEvent(c.dataset.ev);
+});
+$('events').addEventListener('keydown', e => {
+  if (e.target.closest('a')) return;
+  if (e.key === 'Enter' || e.key === ' '){ const c = e.target.closest('.evCard'); if (c){ e.preventDefault(); openEvent(c.dataset.ev); } }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  관계 지도 (SVG)
+// ══════════════════════════════════════════════════════════════
+const NS = 'http://www.w3.org/2000/svg';
+const gSvg = $('graph');
+const graph = {
+  mode: 'ego',       // 'ego' | 'all'
+  center: DEFAULT_CENTER,
+  fullSel: null,
+  vb: { x:0, y:0, w:1000, h:1000 },
+  fitSize: 1000,
+  fullPos: null,
+  rendered: false,
+};
+function S(tag, attrs, text){
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs){ if (attrs[k] !== '' && attrs[k] != null) e.setAttribute(k, attrs[k]); }
+  if (text != null) e.textContent = text;
+  return e;
+}
+function clearSvg(){ while (gSvg.firstChild) gSvg.removeChild(gSvg.firstChild); }
+function applyVB(){
+  const vb = graph.vb;
+  gSvg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+}
+function fitView(){ graph.vb = { x:0, y:0, w:graph.fitSize, h:graph.fitSize }; applyVB(); }
+function zoomAt(f, sx, sy){
+  const vb = graph.vb;
+  const minW = Math.max(120, graph.fitSize * 0.10);
+  const maxW = graph.fitSize * 1.8;
+  const nw = Math.min(maxW, Math.max(minW, vb.w / f));
+  const k = nw / vb.w;
+  graph.vb = { x: sx - (sx - vb.x) * k, y: sy - (sy - vb.y) * k, w: nw, h: nw };
+  applyVB();
+}
+function zoomByCenter(f){
+  const vb = graph.vb;
+  zoomAt(f, vb.x + vb.w / 2, vb.y + vb.h / 2);
+}
+function clientToSvg(cx, cy, vb){
+  const r = gSvg.getBoundingClientRect();
+  const v = vb || graph.vb;
+  const s = Math.min(r.width / v.w, r.height / v.h);
+  const ox = (r.width - v.w * s) / 2;
+  const oy = (r.height - v.h * s) / 2;
+  return { x: v.x + (cx - r.left - ox) / s, y: v.y + (cy - r.top - oy) / s };
+}
+
+// 포인터 팬·줌
+const ptrs = new Map();
+let dragState = null, pinchState = null, dragMoved = false;
+gSvg.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  dragMoved = false;
+  if (ptrs.size === 1){
+    dragState = { x: e.clientX, y: e.clientY, vb: { ...graph.vb } };
+  } else if (ptrs.size === 2){
+    const a = Array.from(ptrs.values());
+    pinchState = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, vb: { ...graph.vb } };
+    dragState = null;
+  }
+});
+function onPtrMove(e){
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2 && pinchState){
+    const a = Array.from(ptrs.values());
+    const nd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1;
+    const f = nd / pinchState.d;
+    const mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
+    const vb0 = pinchState.vb;
+    const base = clientToSvg(mx, my, vb0);
+    const minW = Math.max(120, graph.fitSize * 0.10);
+    const maxW = graph.fitSize * 1.8;
+    const nw = Math.min(maxW, Math.max(minW, vb0.w / f));
+    const k = nw / vb0.w;
+    graph.vb = { x: base.x - (base.x - vb0.x) * k, y: base.y - (base.y - vb0.y) * k, w: nw, h: nw };
+    applyVB();
+    dragMoved = true;
+  } else if (ptrs.size === 1 && dragState){
+    const dx = e.clientX - dragState.x, dy = e.clientY - dragState.y;
+    if (Math.abs(dx) + Math.abs(dy) > 5) dragMoved = true;
+    if (dragMoved){
+      const r = gSvg.getBoundingClientRect();
+      const s = Math.max(0.0001, Math.min(r.width / dragState.vb.w, r.height / dragState.vb.h));
+      graph.vb = { x: dragState.vb.x - dx / s, y: dragState.vb.y - dy / s, w: dragState.vb.w, h: dragState.vb.h };
+      applyVB();
+    }
+  }
+}
+function onPtrEnd(e){
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinchState = null;
+  if (ptrs.size === 0) dragState = null;
+}
+window.addEventListener('pointermove', onPtrMove);
+window.addEventListener('pointerup', onPtrEnd);
+window.addEventListener('pointercancel', onPtrEnd);
+gSvg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const pt = clientToSvg(e.clientX, e.clientY);
+  zoomAt(e.deltaY < 0 ? 1.15 : 0.87, pt.x, pt.y);
+}, { passive: false });
+
+// ── 인물 중심 레이아웃 (충돌 회피 원형) ───────────────────────
+function seeded(i){ const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function layoutEgo(neigh, size){
+  const cx = size / 2, cy = size / 2, n = neigh.length;
+  const pts = neigh.map((o, i) => {
+    const a = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
+    const rr = size * (0.30 + 0.05 * seeded(i + 1));
+    return { id: o.id, x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr };
+  });
+  const k = size * (n <= 10 ? 0.125 : n <= 22 ? 0.092 : n <= 40 ? 0.068 : 0.052);
+  const rest = size * (n > 20 ? 0.34 : 0.30);
+  const margin = size * 0.075;
+  const iters = 300;
+  for (let it = 0; it < iters; it++){
+    const cool = Math.max(0.2, 1 - it / iters);
+    for (let i = 0; i < pts.length; i++){
+      for (let j = i + 1; j < pts.length; j++){
+        let dx = pts[j].x - pts[i].x, dy = pts[j].y - pts[i].y;
+        let d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        if (d < k){
+          const push = (k - d) * 0.5 * cool;
+          const ux = dx / d, uy = dy / d;
+          pts[i].x -= ux * push; pts[i].y -= uy * push;
+          pts[j].x += ux * push; pts[j].y += uy * push;
+        }
+        const rep = (k * k * 0.03) / d * cool;
+        const ux2 = dx / d, uy2 = dy / d;
+        pts[i].x -= ux2 * rep; pts[i].y -= uy2 * rep;
+        pts[j].x += ux2 * rep; pts[j].y += uy2 * rep;
+      }
+    }
+    pts.forEach(p => {
+      let dx = p.x - cx, dy = p.y - cy;
+      let d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      const f = (d - rest) * 0.02 * cool;
+      p.x -= (dx / d) * f; p.y -= (dy / d) * f;
+      p.x = Math.min(size - margin, Math.max(margin, p.x));
+      p.y = Math.min(size - margin, Math.max(margin, p.y));
+    });
+  }
+  return { cx, cy, pts };
+}
+
+function nodeGroup(id, x, y, r, fsEm, fsName, opts){
+  opts = opts || {};
+  const p = byId[id];
+  const f = FACTIONS[p.fac];
+  const g = S('g', { class: 'g-node', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  g.dataset.pid = id;
+  g.appendChild(S('title', null, p.ko + (ziText(p) ? ' (' + ziText(p) + ')' : '') + ' · ' + p.role));
+  if (opts.center){
+    g.appendChild(S('circle', { r: r * 1.35, fill: 'rgba(233,200,110,.07)', stroke: 'rgba(233,200,110,.22)', 'stroke-width': r * 0.06 }));
+  }
+  g.appendChild(S('circle', {
+    r: r,
+    fill: opts.dim ? 'rgba(20,30,52,.7)' : 'rgba(16,26,46,.92)',
+    stroke: opts.highlight ? '#f8e4ac' : (opts.center ? '#e9c86e' : f.color),
+    'stroke-width': opts.center ? r * 0.13 : (opts.highlight ? r * 0.12 : r * 0.09),
+    'fill-opacity': opts.dim ? 0.45 : 1,
+    opacity: opts.dim ? 0.35 : 1
+  }));
+  g.appendChild(S('text', { y: fsEm * 0.35, 'text-anchor': 'middle', 'font-size': fsEm, opacity: opts.dim ? 0.5 : 1 }, p.sym));
+  g.appendChild(S('text', {
+    y: r + fsName * 1.02, 'text-anchor': 'middle', 'font-size': fsName,
+    fill: opts.center ? '#f8e4ac' : (opts.highlight ? '#fff4d6' : '#dbe3f3'),
+    stroke: '#070d1b', 'stroke-width': fsName * 0.32, 'paint-order': 'stroke',
+    'font-weight': opts.center || opts.highlight ? 700 : 500,
+    opacity: opts.dim ? 0.3 : 1
+  }, p.ko));
+  return g;
+}
+
+function edgeLabelGroup(x, y, text, fs, color, otherId, maxChars){
+  let tx = text;
+  if (tx.length > maxChars) tx = tx.slice(0, maxChars - 1) + '…';
+  const w = tx.split('').reduce((a, ch) => a + (ch.charCodeAt(0) > 255 ? 1.0 : 0.58), 0) * fs + fs * 0.9;
+  const g = S('g', { class: 'g-edge-label', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` });
+  if (otherId) g.dataset.other = otherId;
+  g.appendChild(S('rect', { x: -w / 2, y: -fs * 0.92, width: w, height: fs * 1.84, rx: fs * 0.55, fill: '#0b1428', stroke: color, 'stroke-opacity': 0.55, 'stroke-width': fs * 0.08, opacity: 0.94 }));
+  g.appendChild(S('text', { y: fs * 0.02, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fs, fill: '#f4e7c8', 'font-weight': 600 }, tx));
+  return g;
+}
+
+function renderEgo(){
+  const centerId = byId[graph.center] ? graph.center : DEFAULT_CENTER;
+  graph.center = centerId;
+  const p = byId[centerId];
+  const neigh = incidentByOther(centerId);
+  const n = neigh.length;
+  const size = Math.max(760, Math.round(300 + n * 46));
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const { cx, cy, pts } = layoutEgo(neigh, size);
+  const fsName = size * 0.029, fsEdge = size * (n > 24 ? 0.0195 : 0.023), fsEm = size * 0.031, rNode = size * 0.028, rCenter = size * 0.047;
+
+  const bg = S('g');
+  bg.appendChild(S('circle', { cx: cx, cy: cy, r: size * 0.48, fill: 'rgba(233,200,110,.02)' }));
+  gSvg.appendChild(bg);
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g');
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mk = mainKind(o.kinds);
+    const kd = KINDS[mk];
+    const line = S('line', {
+      x1: cx, y1: cy, x2: pt.x.toFixed(1), y2: pt.y.toFixed(1),
+      stroke: kd.color, 'stroke-width': size * 0.0028, 'stroke-opacity': 0.66,
+      'stroke-dasharray': kd.dash ? `${size * 0.008} ${size * 0.007}` : '',
+      'stroke-linecap': 'round'
+    });
+    line.dataset.other = o.id;
+    line.style.cursor = 'pointer';
+    eLayer.appendChild(line);
+  });
+  gSvg.appendChild(eLayer);
+
+  neigh.forEach((o, i) => {
+    const pt = pts[i];
+    const mk = mainKind(o.kinds);
+    const kd = KINDS[mk];
+    const ts = n > 20 ? [0.46, 0.62, 0.78, 0.93] : n > 12 ? [0.50, 0.68, 0.84] : [0.56, 0.72];
+    const t = ts[i % ts.length];
+    const lx = cx + (pt.x - cx) * t, ly = cy + (pt.y - cy) * t;
+    const maxC = n > 28 ? 8 : n > 18 ? 10 : n > 12 ? 11 : 13;
+    lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), fsEdge, kd.color, o.id, maxC));
+  });
+  gSvg.appendChild(lLayer);
+
+  neigh.forEach((o, i) => nLayer.appendChild(nodeGroup(o.id, pts[i].x, pts[i].y, rNode, fsEm, fsName, {})));
+  nLayer.appendChild(nodeGroup(centerId, cx, cy, rCenter, fsEm * 1.35, fsName * 1.12, { center: true }));
+  gSvg.appendChild(nLayer);
+
+  const f = FACTIONS[p.fac];
+  const gi = $('graphInfo');
+  gi.innerHTML = `<span class="who">${p.sym} ${esc(p.ko)}</span><span class="whoSub">${esc(f.full)} · ${esc(p.role)}</span>
+    <button type="button" class="miniBtn gold" data-open="${centerId}">상세 카드</button>
+    <span class="gHint">인물을 누르면 중심이 바뀜 · 선/라벨을 누르면 관계 설명 · 핀치·휠로 확대</span>`;
+  buildRelList(centerId);
+}
+
+// 전체 지도 — 분류별 8개 군집(나선 배치)
+const CLUSTERS = buildClusters();
+function computeFullPositions(){
+  const pos = {};
+  CLUSTERS.forEach(c => {
+    const list = P.filter(p => p.fac === c.key);
+    const n = list.length;
+    list.forEach((p, i) => {
+      const ang = i * 2.39996323 + (c.key.length * 1.3);
+      const rr = n > 1 ? c.r * Math.sqrt(i / (n - 1)) : 0;
+      pos[p.id] = {
+        x: Math.min(975, Math.max(25, c.x + Math.cos(ang) * rr)),
+        y: Math.min(975, Math.max(25, c.y + Math.sin(ang) * rr)),
+      };
+    });
+  });
+  return pos;
+}
+function renderFull(){
+  if (!graph.fullPos) graph.fullPos = computeFullPositions();
+  const pos = graph.fullPos;
+  const size = 1000;
+  graph.fitSize = size;
+  graph.vb = { x:0, y:0, w:size, h:size };
+  applyVB();
+  clearSvg();
+
+  const sel = graph.fullSel && byId[graph.fullSel] ? graph.fullSel : null;
+  const neighMap = sel ? new Map(incidentByOther(sel).map(o => [o.id, o])) : null;
+
+  const eLayer = S('g'), lLayer = S('g'), nLayer = S('g'), bLayer = S('g');
+
+  CLUSTERS.forEach(c => {
+    const f = FACTIONS[c.key];
+    bLayer.appendChild(S('circle', { cx: c.x, cy: c.y, r: c.r + 18, fill: 'rgba(255,255,255,.018)', stroke: f.color, 'stroke-opacity': 0.28, 'stroke-width': 1.4, 'stroke-dasharray': '4 6' }));
+    bLayer.appendChild(S('text', { x: c.x, y: c.y - c.r - 26, 'text-anchor': 'middle', 'font-size': 21, fill: f.color, opacity: 0.9, 'font-weight': 700, style: 'font-family:serif' }, f.full));
+  });
+  gSvg.appendChild(bLayer);
+
+  const pairDrawn = new Set();
+  activeEdges().forEach(e => {
+    const pa = pos[e.a], pb = pos[e.b]; if (!pa || !pb) return;
+    const key = [e.a, e.b].sort().join('|');
+    const related = sel && (e.a === sel || e.b === sel);
+    const kd = KINDS[e.k];
+    const baseOp = sel ? (related ? 0.85 : 0.035) : 0.10;
+    if (pairDrawn.has(key) && !related) return;
+    pairDrawn.add(key);
+    eLayer.appendChild(S('line', {
+      x1: pa.x.toFixed(1), y1: pa.y.toFixed(1), x2: pb.x.toFixed(1), y2: pb.y.toFixed(1),
+      stroke: related ? kd.color : kd.color,
+      'stroke-width': related ? 2.8 : 1,
+      'stroke-opacity': baseOp,
+      'stroke-dasharray': kd.dash ? '5 4' : '',
+      'stroke-linecap': 'round'
+    }));
+  });
+  gSvg.appendChild(eLayer);
+
+  if (sel && neighMap){
+    const me = sel;
+    const listed = Array.from(neighMap.values()).sort((a, b) => (DEGREE[b.id] || 0) - (DEGREE[a.id] || 0));
+    const maxLab = listed.length > 22 ? 14 : listed.length;
+    listed.slice(0, maxLab).forEach((o, i) => {
+      const a = pos[me], b = pos[o.id]; if (!a || !b) return;
+      const t = [0.58, 0.42, 0.72][i % 3];
+      const lx = a.x + (b.x - a.x) * t, ly = a.y + (b.y - a.y) * t;
+      const mk = mainKind(o.kinds);
+      lLayer.appendChild(edgeLabelGroup(lx, ly, o.labels.join(' · '), 11.5, KINDS[mk].color, o.id, 11));
+    });
+  }
+  gSvg.appendChild(lLayer);
+
+  const major = id => (DEGREE[id] || 0) >= 10;
+  P.forEach(p => {
+    const pt = pos[p.id]; if (!pt) return;
+    const isSel = sel === p.id;
+    const isNeigh = neighMap && neighMap.has(p.id);
+    const dim = sel && !isSel && !isNeigh;
+    const r = isSel ? 20 : isNeigh ? 17 : 13.5;
+    const g = nodeGroup(p.id, pt.x, pt.y, r, isSel ? 20 : 14.5, 11.5, { center: isSel, highlight: isNeigh, dim });
+    if (!major(p.id) && !isSel && !isNeigh){
+      const texts = g.querySelectorAll('text');
+      if (texts.length > 1) texts[1].remove();
+    }
+    nLayer.appendChild(g);
+  });
+  gSvg.appendChild(nLayer);
+
+  graphRenderedCommonFull(sel);
+}
+function graphRenderedCommonFull(sel){
+  const gi = $('graphInfo');
+  if (sel){
+    const p = byId[sel]; const f = FACTIONS[p.fac];
+    gi.innerHTML = `<span class="who">${p.sym} ${esc(p.ko)}</span><span class="whoSub">${esc(f.full)} · ${esc(p.role)}</span>
+      <button type="button" class="miniBtn gold" data-open="${sel}">상세 카드</button>
+      <button type="button" class="miniBtn" data-ego="${sel}">인물 중심으로 ▸</button>
+      <span class="gHint">${esc(f.label)} · 관계 ${incidentByOther(sel).length}명</span>`;
+    buildRelList(sel);
+  } else {
+    gi.innerHTML = '<span class="whoSub">인물을 누르면 연결된 관계와 설명이 표시됩니다. · 핀치/휠로 확대, 드래그로 이동</span>';
+    $('graphList').innerHTML = '';
+  }
+}
+
+// 관계 목록 (그래프 아래)
+function buildRelList(id){
+  const all = EDGES.map((e, idx) => ({ e, idx })).filter(o => o.e.on && (o.e.a === id || o.e.b === id));
+  const byK = {}; KIND_ORDER.forEach(k => byK[k] = 0);
+  all.forEach(o => { byK[o.e.k] = (byK[o.e.k] || 0) + 1; });
+  const ordered = [];
+  KIND_ORDER.forEach(k => all.filter(o => o.e.k === k).forEach(o => ordered.push(o)));
+  const box = $('graphList');
+  if (!ordered.length){ box.innerHTML = ''; return; }
+  const cnt = KIND_ORDER.filter(k => byK[k]).map(k => `${KINDS[k].label} ${byK[k]}`).join(' · ');
+  const rows = ordered.map(({ e, idx }) => {
+    const other = e.a === id ? e.b : e.a;
+    const otherP = byId[other];
+    const kd = KINDS[e.k];
+    return `<div class="relRow k-${e.k}" style="border-left-color:${kd.color}" data-eidx="${idx}">
+      <div class="top"><span class="tag k-${e.k}">${esc(kd.label)}</span><span class="relLab">${esc(e.t)}</span>${chipHtml(other)}<span class="rowArrow">${otherP ? otherP.sym : ''}</span></div>
+      <p class="desc">${esc(e.d)}${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">${LBL.eventShort} ▸</button>` : ''}</p>
+    </div>`;
+  }).join('');
+  box.innerHTML = `<div class="relHead"><span>관계 <b>${all.length}</b> · ${cnt}</span><span class="relHeadHint">줄을 누르면 관계 설명이 위에 표시</span></div>` + rows;
+}
+function showPairInfo(aId, bId){
+  if (!aId || !bId) return;
+  const list = edgesBetween(aId, bId).filter(e => e.on);
+  const a = byId[aId], b = byId[bId];
+  if (!a || !b || !list.length) return;
+  const gi = $('graphInfo');
+  const rows = list.map(e => {
+    const kd = KINDS[e.k];
+    return `<span class="tag k-${e.k}">${esc(kd.label)}</span> <span class="relLab">${esc(e.t)}</span> <span class="pairDesc">${esc(e.d)}</span>${e.ev ? ` <button type="button" class="lnk" data-ev="${e.ev}">${LBL.eventView} ▸</button>` : ''}`;
+  });
+  gi.innerHTML = `<span class="who">${a.sym} ${esc(a.ko)}</span><span class="pairDash">—</span><span class="who">${b.sym} ${esc(b.ko)}</span>
+    <button type="button" class="miniBtn" data-open="${aId}">${esc(a.ko)} 카드</button>
+    <button type="button" class="miniBtn" data-open="${bId}">${esc(b.ko)} 카드</button>
+    <div class="pairLines">${rows.map(r => `<div class="pairLine">${r}</div>`).join('')}</div>`;
+}
+
+// 그래프 위임 클릭 (노드·라벨·버튼)
+gSvg.addEventListener('click', e => {
+  if (dragMoved){ dragMoved = false; return; }
+  const node = e.target.closest('.g-node');
+  if (node){
+    const id = node.dataset.pid;
+    if (graph.mode === 'ego'){
+      if (id === graph.center) openPerson(id);
+      else { graph.center = id; renderEgo(); }
+    } else {
+      graph.fullSel = id;
+      graph.center = id;
+      renderFull();
+    }
+    return;
+  }
+  const lbl = e.target.closest('[data-other]');
+  if (lbl){
+    const other = lbl.dataset.other;
+    const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+    showPairInfo(a, other);
+  }
+});
+$('graphInfo').addEventListener('click', e => {
+  const t = e.target.closest('[data-open],[data-ego],[data-ev]');
+  if (!t) return;
+  if (t.hasAttribute('data-open')) openPerson(t.getAttribute('data-open'));
+  else if (t.hasAttribute('data-ego')){ goGraph(t.getAttribute('data-ego')); }
+  else if (t.hasAttribute('data-ev')) openEvent(t.getAttribute('data-ev'));
+});
+$('graphList').addEventListener('click', e => {
+  const evb = e.target.closest('[data-ev]');
+  if (evb){ e.stopPropagation(); openEvent(evb.getAttribute('data-ev')); return; }
+  const chip = e.target.closest('.chip[data-pid]');
+  if (chip){ openPerson(chip.getAttribute('data-pid')); return; }
+  const row = e.target.closest('.relRow');
+  if (row){
+    const edge = EDGES[+row.dataset.eidx];
+    if (edge){
+      const a = graph.mode === 'ego' ? graph.center : graph.fullSel;
+      if (a) showPairInfo(a, edge.a === a ? edge.b : edge.a);
+    }
+  }
+});
+
+function renderGraph(){
+  if (graph.mode === 'ego') renderEgo(); else renderFull();
+}
+function goGraph(id){
+  if (id && byId[id]){ graph.center = id; graph.fullSel = id; }
+  graph.mode = 'ego';
+  updateGraphCtrl();
+  showTab('graph');
+  renderEgo();
+}
+function updateGraphCtrl(){
+  $('modeEgo').classList.toggle('on', graph.mode === 'ego');
+  $('modeAll').classList.toggle('on', graph.mode === 'all');
+}
+$('modeEgo').addEventListener('click', () => { graph.mode = 'ego'; updateGraphCtrl(); renderEgo(); });
+$('modeAll').addEventListener('click', () => { graph.mode = 'all'; graph.fullSel = null; updateGraphCtrl(); renderFull(); });
+$('zoomIn').addEventListener('click', () => zoomByCenter(1.25));
+$('zoomOut').addEventListener('click', () => zoomByCenter(0.8));
+$('zoomFit').addEventListener('click', fitView);
+$('graphReset').addEventListener('click', () => {
+  graph.fullSel = null;
+  if (graph.mode === 'ego') graph.center = DEFAULT_CENTER;
+  renderGraph();
+});
+
+// ══════════════════════════════════════════════════════════════
+//  필터 · 탭 전환 · 초기화
+// ══════════════════════════════════════════════════════════════
+$('facFilter').addEventListener('click', e => {
+  const b = e.target.closest('.fchip'); if (!b) return;
+  state.fac = b.dataset.fac;
+  renderFacFilter();
+  COLS.forEach(def => {
+    const o = colEls[def.key]; if (!o) return;
+    o.col.hidden = !(state.fac === 'all' || state.fac === def.key);
+    o.col.classList.remove('collapsed');
+    o.fold.textContent = '접기 ▾';
+  });
+  $('board').classList.toggle('single', state.fac !== 'all');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+function onKindClick(e){
+  const b = e.target.closest('.kchip'); if (!b) return;
+  const k = b.dataset.kind;
+  if (state.kinds.has(k)){
+    if (state.kinds.size <= 1) return;   // 최소 하나는 켜 둠
+    state.kinds.delete(k);
+  } else {
+    state.kinds.add(k);
+  }
+  applyKindFilter();
+  renderKindChips();
+  buildBoard();
+  if (state.tab === 'graph') renderGraph();
+}
+$('kindFilter').addEventListener('click', onKindClick);
+$('kindFilterGraph').addEventListener('click', onKindClick);
+
+const tabBtns = Array.from(document.querySelectorAll('.tab'));
+function showTab(name){
+  state.tab = name;
+  tabBtns.forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  ['board','graph','events','guide'].forEach(k => {
+    const pane = $('tab-' + k);
+    if (pane) pane.hidden = (k !== name);
+  });
+  if (name === 'graph') renderGraph();
+  if (name === 'events') renderEvents();
+  window.scrollTo({ top: 0 });
+}
+tabBtns.forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+$('expandAll').addEventListener('click', () => setAllCols(false));
+$('collapseAll').addEventListener('click', () => setAllCols(true));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (!resEl.hidden){ resEl.hidden = true; qEl.blur(); }
+    else if (state.open) closeSheet();
+  }
+});
+
+function init(){
+  applyKindFilter();
+  renderLegend();
+  renderFacFilter();
+  renderKindChips();
+  buildBoard();
+  buildEventsFilter();
+  renderEvents();
+  const stat = $('statLine');
+  if (stat) stat.textContent = `${P.length}명 ${LBL.unit} · 관계 ${EDGES.length} · ${LBL.eventUnit} ${EVENTS.length}`;
+  updateGraphCtrl();
+}
+init();
+</script>
+</body>
+</html>
